@@ -4,6 +4,8 @@ import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { DEF, today } from '../../lib'
 import type { State } from '../../lib'
 import EditorialBooks from './EditorialBooks'
+import { accessOf, picksOfDay } from './daily'
+import { FICHE_SCHEMA, FicheModel, FicheRequest, lookupKey } from '../../../supabase/functions/_shared/fiche'
 import { BOOKS } from '../academy/content'
 import { MiniPlayer, playTrack, savedPos, stopPlayer } from '../media/player'
 import { BookForm, MediaForm } from '../admin/ContentTab'
@@ -21,15 +23,30 @@ describe('Fiches de lecture', () => {
     fireEvent.click(screen.getAllByRole('button', { name: 'Lire la fiche' })[0])
     for (const h of ['Points clés', 'À retenir', 'Axes de débat', 'Et aujourd’hui']) expect(screen.getByRole('heading', { name: h })).toBeTruthy()
   })
-  it('offre gratuite : une fiche par mois, la suivante ouvre le paywall', () => {
+  it('offre gratuite : sélection du jour (une par domaine), une fiche au choix par jour, gardée ensuite ; le reste ouvre le paywall', () => {
     const st = live(), pw = vi.fn()
     const p = () => ({ S: st.get(), upd: st.upd, m: null, setM: () => undefined, sub: '', account: { available: true, session: null } as Account, ent: free, paywall: pw })
     const { rerender } = render(<EditorialBooks {...p()} />)
-    fireEvent.click(screen.getAllByRole('button', { name: 'Lire la fiche' })[0])
-    expect(st.get().libUnlock).toEqual({ month: today().slice(0, 7), id: BOOKS[0].id })
+    const picks = picksOfDay(BOOKS, today())
+    expect(picks.length).toBe(new Set(BOOKS.map(b => b.domain)).size)
+    const choose = screen.getAllByRole('button', { name: 'Choisir cette fiche' })
+    expect(choose).toHaveLength(picks.length)
+    fireEvent.click(choose[0])
+    expect(st.get().libDay).toEqual({ day: today(), id: picks[0].id }); expect(st.get().libKept).toEqual([picks[0].id])
     rerender(<EditorialBooks {...p()} />)
-    fireEvent.click(screen.getAllByRole('button', { name: 'Lire la fiche' })[0]) // l'autre fiche
+    expect(screen.queryAllByRole('button', { name: 'Choisir cette fiche' })).toHaveLength(0)
+    fireEvent.click(screen.getAllByRole('button', { name: 'Lire la fiche' })[1]) // une autre fiche du jour
     expect(pw).toHaveBeenCalledWith('library')
+  })
+  it('le lendemain : nouvelle sélection, nouveau choix possible, la fiche d’hier reste dans « Mes fiches »', () => {
+    const d1 = '2026-12-01', d2 = '2026-12-02'
+    const a = picksOfDay(BOOKS, d1).map(b => b.id), b = picksOfDay(BOOKS, d2).map(b => b.id)
+    expect(a).not.toEqual(b)
+    expect(picksOfDay(BOOKS, d1).map(x => x.id)).toEqual(a) // stable toute la journée
+    expect(accessOf({ gated: true, id: a[0], day: d2, picks: b, chosen: { day: d1, id: a[0] }, kept: [a[0]] })).toBe('kept')
+    expect(accessOf({ gated: true, id: b[1], day: d2, picks: b, chosen: { day: d1, id: a[0] }, kept: [a[0]] })).toBe('choose')
+    expect(accessOf({ gated: true, id: b[1], day: d2, picks: b, chosen: { day: d2, id: b[0] }, kept: [a[0], b[0]] })).toBe('locked')
+    expect(accessOf({ gated: false, id: b[1], day: d2, picks: b, kept: [] })).toBe('open')
   })
 })
 
@@ -57,3 +74,20 @@ describe('Publication (Back-Office)', () => {
     expect(MediaForm.safeParse({ type: 'podcast', title: 'Épisode 1', author: null, audio_or_video_url: 'http://x/e1.mp3', duration_seconds: 600, is_premium: false }).success).toBe(false)
   })
 })
+
+describe('Fiche pour n’importe quel livre (Believe Pro)', () => {
+  it('clé de recherche normalisée : même œuvre = même fiche', () => {
+    expect(lookupKey('Le Petit Prince', 'Antoine de Saint-Exupéry')).toBe(lookupKey(' le petit prince ', 'ANTOINE DE SAINT EXUPERY'))
+    expect(lookupKey('Les Misérables', 'Victor Hugo')).not.toBe(lookupKey('Les Misérables', 'Autre'))
+  })
+  it('réponse du modèle strictement validée : livre inconnu signalé, aucune citation demandée', () => {
+    const ok = { known: true, title: 'Les Misérables', author: 'Victor Hugo', domain: 'Littérature', summary: 'Jean Valjean, ancien forçat, devient un homme bon grâce au pardon d’un évêque, dans la France du XIXe siècle.', key_points: ['Le pardon transforme.', 'La misère sociale.', 'La justice et la loi.'], takeaways: ['La miséricorde change une vie.', 'Voir la dignité de chacun.'], debate_topics: ['La loi est-elle toujours juste ?'], current_events_link: 'Pauvreté, réinsertion et justice restent des débats actuels.' }
+    expect(FicheModel.safeParse(ok).success).toBe(true)
+    expect(FicheModel.safeParse({ ...ok, domain: 'Magie' }).success).toBe(false)
+    expect(FicheModel.safeParse({ ...ok, key_points: ['un'] }).success).toBe(false)
+    expect(JSON.stringify(FICHE_SCHEMA)).not.toMatch(/quote|citation/i)
+    expect(FicheRequest.safeParse({ title: 'X', author: 'Y' }).success).toBe(false)
+    expect(FicheRequest.safeParse({ title: 'Titre', author: 'Auteur', extra: 1 }).success).toBe(false)
+  })
+})
+

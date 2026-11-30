@@ -1,13 +1,16 @@
 // Bibliothèque enrichie : fiches éditoriales structurées (résumé, points clés, à retenir, axes de débat, lien avec l'actualité).
-// Offre gratuite : 1 fiche débloquée par mois (règle appliquée aussi par la base : unlock_library_book) ; Believe Pro : tout le catalogue.
+// Offre gratuite : une sélection qui change chaque jour, une fiche au choix par jour, gardée ensuite (règle appliquée aussi par la base :
+// unlock_library_book) ; Believe Pro : tout le catalogue, et une fiche pour n'importe quel livre (fonction serveur library-fiche).
 import { useState } from 'react'
-import { useQuery } from '@tanstack/react-query'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { z } from 'zod'
 import { today } from '../../lib'
 import type { P } from '../../ui'
 import { getSupabase } from '../../infra/supabase'
 import { InfoButton } from '../../components/ui/kit'
 import { BOOKS, Book } from '../academy/content'
+import { accessOf, picksOfDay } from './daily'
+import { FICHE_ERR, requestFiche } from './fiche'
 
 const Row = z.object({ id: z.string().uuid(), title: z.string(), author: z.string(), domain: z.string().default('Culture générale'), summary: z.string(), key_points_json: z.array(z.string()), takeaways_json: z.array(z.string()), debate_topics_json: z.array(z.string()), quotes_json: z.array(z.object({ text: z.string(), source: z.string() })).default([]), current_events_link: z.string().nullable(), is_premium: z.boolean() })
 
@@ -51,40 +54,83 @@ function Online(p: P) {
 
 function Shelf({ S, upd, account, ent, paywall, books }: P & { books: readonly Book[] }) {
   const signed = !!account?.session
-  const [open, setOpen] = useState<string | null>(null), [dom, setDom] = useState<string>('Tous')
-  const domains = ['Tous', ...[...new Set(books.map(b => b.domain))].sort((a, b) => a.localeCompare(b, 'fr'))]
-  const shown = dom === 'Tous' ? books : books.filter(b => b.domain === dom)
-  const month = today().slice(0, 7), unlocked = S.libUnlock?.month === month ? S.libUnlock.id : null
+  const day = today()
+  const [open, setOpen] = useState<string | null>(null), [dom, setDom] = useState<string>('Tous'), [all, setAll] = useState(false)
   const gated = !!account?.available && !!ent && !!paywall && !ent.isPro && (ent.status === 'ready' || ent.status === 'signed_out')
+  const picks = picksOfDay(books, day), pickIds = picks.map(b => b.id)
+  const kept = S.libKept ?? []
+  const acc = (b: Book) => accessOf({ gated, id: b.id, day, picks: pickIds, chosen: S.libDay, kept })
+  const domains = ['Tous', ...[...new Set(books.map(b => b.domain))].sort((a, b) => a.localeCompare(b, 'fr'))]
+  const byDom = (l: readonly Book[]) => (dom === 'Tous' ? l : l.filter(b => b.domain === dom))
   const read = async (b: Book) => {
-    if (!gated || !b.is_premium || unlocked === b.id) return setOpen(open === b.id ? null : b.id)
-    if (unlocked) return paywall?.('library')
+    const a = acc(b)
+    if (a === 'open' || a === 'today' || a === 'kept') return setOpen(open === b.id ? null : b.id)
+    if (a === 'locked') return paywall?.('library')
     const sb = getSupabase()
     if (sb && signed) {
       const { data } = await sb.rpc('unlock_library_book', { p_book: b.id })
       if (data === false) return paywall?.('library')
     }
-    upd(s => { s.libUnlock = { month, id: b.id } }, 'Fiche du mois débloquée : « ' + b.title + ' ».')
+    upd(s => { s.libDay = { day, id: b.id }; s.libKept = [...new Set([...(s.libKept ?? []), b.id])].slice(-5000) }, 'Ta fiche du jour : « ' + b.title + ' ». Elle reste dans « Mes fiches ».')
     setOpen(b.id)
   }
+  const label = (b: Book) => { const a = acc(b); return a === 'today' ? ' · ta fiche du jour' : a === 'kept' ? ' · dans mes fiches' : a === 'choose' ? ' · au choix aujourd’hui' : a === 'locked' ? ' · Believe Pro' : '' }
+  const card = (b: Book) => (
+    <li key={b.id} style={{ display: 'block' }}>
+      <div className="card book">
+        <h3>{b.title}</h3>
+        <p className="mut"><span className="chip-dom">{b.domain}</span> {b.author}{label(b)}</p>
+        <button className="btn alt" aria-expanded={open === b.id} onClick={() => void read(b)}>{open === b.id ? 'Refermer la fiche' : acc(b) === 'choose' ? 'Choisir cette fiche' : 'Lire la fiche'}</button>
+        {open === b.id && <BookFiche b={b} />}
+      </div>
+    </li>
+  )
+  const mine = books.filter(b => kept.includes(b.id) || (S.libDay?.day === day && S.libDay.id === b.id))
   return (
     <section aria-label="Fiches de lecture">
       <div className="ti"><h2>Fiches de lecture</h2>
-        <InfoButton topic="Fiches de lecture"><p>Des fiches rédigées pour Believe, dans tous les domaines et corps de métier (santé, droit, éducation, économie, management, agriculture, arts, communication, sciences, gastronomie, spiritualité…) : l’essentiel du livre, les points clés, ce qu’il faut retenir, des axes de débat et un lien avec l’actualité.</p><p>Offre gratuite : une fiche à débloquer chaque mois. Believe Pro : toutes les fiches.</p></InfoButton>
+        <InfoButton topic="Fiches de lecture"><p>Des fiches rédigées pour Believe, dans tous les domaines et corps de métier (santé, droit, éducation, économie, management, agriculture, arts, communication, sciences, gastronomie, spiritualité…) : l’essentiel du livre, les points clés, ce qu’il faut retenir, des citations, des axes de débat et un lien avec l’actualité.</p><p>Offre gratuite : chaque jour, une nouvelle sélection dans tous les domaines ; tu choisis ta fiche du jour et tu la gardes. Believe Pro : toutes les fiches, et une fiche pour n’importe quel livre ou auteur.</p></InfoButton>
       </div>
       <div className="chips wrap" role="group" aria-label="Domaine ou métier">{domains.map(x => <button key={x} className="chip" aria-pressed={dom === x} onClick={() => setDom(x)}>{x}</button>)}</div>
-      <ul className="th">
-        {shown.map(b => (
-          <li key={b.id} style={{ display: 'block' }}>
-            <div className="card book">
-              <h3>{b.title}</h3>
-              <p className="mut"><span className="chip-dom">{b.domain}</span> {b.author}{b.is_premium && gated ? (unlocked === b.id ? ' · fiche du mois' : ' · Believe Pro') : ''}</p>
-              <button className="btn alt" aria-expanded={open === b.id} onClick={() => void read(b)}>{open === b.id ? 'Refermer la fiche' : 'Lire la fiche'}</button>
-              {open === b.id && <BookFiche b={b} />}
-            </div>
-          </li>
-        ))}
-      </ul>
+      {!gated ? (
+        <>
+          {signed && ent?.isPro && <AnyBook onReady={id => setOpen(id)} />}
+          <ul className="th">{byDom(books).map(card)}</ul>
+        </>
+      ) : (
+        <>
+          <h3>Sélection du jour</h3>
+          <p className="mut">{S.libDay?.day === day ? 'Ta fiche du jour est choisie. Demain, une nouvelle sélection t’attend.' : 'Choisis ta fiche du jour, dans le domaine que tu veux.'}</p>
+          <ul className="th">{byDom(picks).map(card)}</ul>
+          {mine.length > 0 && <><h3>Mes fiches</h3><ul className="th">{byDom(mine).filter(b => !pickIds.includes(b.id)).map(card)}</ul></>}
+          {!all ? <button className="btn alt" onClick={() => setAll(true)}>Voir toutes les fiches ({books.length})</button> : <><h3>Toutes les fiches</h3><ul className="th">{byDom(books.filter(b => !pickIds.includes(b.id) && !kept.includes(b.id))).map(card)}</ul></>}
+        </>
+      )}
     </section>
+  )
+}
+
+/** Believe Pro : une fiche pour n'importe quel livre ou auteur, créée à la demande puis mise en commun. */
+function AnyBook({ onReady }: { onReady: (id: string) => void }) {
+  const qc = useQueryClient()
+  const [t, setT] = useState(''), [a, setA] = useState(''), [busy, setBusy] = useState(false), [msg, setMsg] = useState<{ t: string; e?: 1 } | null>(null)
+  const go = async () => {
+    const sb = getSupabase(); if (!sb) return
+    if (t.trim().length < 2 || a.trim().length < 2) return setMsg({ e: 1, t: 'Indique le titre et l’auteur.' })
+    setBusy(true); setMsg(null)
+    const r = await requestFiche(sb, { title: t.trim(), author: a.trim() })
+    setBusy(false)
+    if (r.kind === 'ok') { await qc.invalidateQueries({ queryKey: ['library-books'] }); setMsg({ t: 'Fiche prête : « ' + r.title + ' ».' }); setT(''); setA(''); onReady(r.id) }
+    else setMsg({ e: 1, t: FICHE_ERR[r.code] ?? 'La fiche n’a pas pu être préparée. Réessaie dans un moment.' })
+  }
+  return (
+    <form className="card any-book" onSubmit={e => { e.preventDefault(); void go() }}>
+      <h3>Une fiche pour n’importe quel livre</h3>
+      <p className="mut">Believe Pro : indique un titre et son auteur, dans le domaine de ton choix. La fiche est préparée pour toi puis ajoutée à la Bibliothèque.</p>
+      <label className="fld">Titre<input value={t} maxLength={160} onChange={e => setT(e.target.value)} /></label>
+      <label className="fld">Auteur<input value={a} maxLength={120} onChange={e => setA(e.target.value)} /></label>
+      <button className="btn" disabled={busy} aria-busy={busy}>{busy ? 'Préparation de la fiche…' : 'Préparer la fiche'}</button>
+      {msg && <p className={msg.e ? 'ko' : 'ok'} role="status">{msg.t}</p>}
+    </form>
   )
 }

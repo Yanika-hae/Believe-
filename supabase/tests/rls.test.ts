@@ -234,13 +234,16 @@ describe('Contenus, tables système et Storage', () => {
     await rows(db, service, "UPDATE public.profiles SET role = 'user' WHERE id = $1", [B])
   })
 
-  it('bibliothèque : 1 fiche premium débloquée par mois en gratuit', async () => {
+  it('bibliothèque : 1 fiche débloquée par jour en gratuit (gardée ensuite), un autre jour = un autre choix', async () => {
     const [b1] = await rows<{ id: string }>(db, service, "INSERT INTO public.library_books (title, author, summary) VALUES ('L1', 'X', 'r') RETURNING id")
     const [b2] = await rows<{ id: string }>(db, service, "INSERT INTO public.library_books (title, author, summary) VALUES ('L2', 'X', 'r') RETURNING id")
     expect(await rows(db, user(A), 'SELECT id FROM public.library_books WHERE is_premium')).toEqual([])
     expect((await rows<{ ok: boolean }>(db, user(A), 'SELECT public.unlock_library_book($1) AS ok', [b1.id]))[0].ok).toBe(true)
     expect((await rows<{ ok: boolean }>(db, user(A), 'SELECT public.unlock_library_book($1) AS ok', [b2.id]))[0].ok).toBe(false)
     expect(await rows(db, user(A), 'SELECT id FROM public.library_books WHERE is_premium')).toEqual([{ id: b1.id }])
+    await rows(db, service, "UPDATE public.library_unlocks SET unlock_day = unlock_day - 1 WHERE user_id = $1", [A]) // c'était hier
+    expect((await rows<{ ok: boolean }>(db, user(A), 'SELECT public.unlock_library_book($1) AS ok', [b2.id]))[0].ok).toBe(true)
+    expect((await rows(db, user(A), 'SELECT id FROM public.library_books WHERE is_premium ORDER BY title'))).toHaveLength(2)
   })
 
   it('tables système inaccessibles au client', async () => {

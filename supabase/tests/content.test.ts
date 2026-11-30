@@ -23,7 +23,7 @@ describe('Contenus de départ', () => {
   it('gratuit : A1 visible, A2 réservé à Pro ; fiches de lecture réservées (1 par mois à débloquer)', async () => {
     const lv = async (uid: string) => (await rows<{ cefr_level: string }>(db, user(uid), 'SELECT DISTINCT cefr_level FROM public.language_lessons ORDER BY 1')).map(r => r.cefr_level)
     expect(await lv(A)).toEqual(['A1']); expect(await lv(C)).toEqual(['A1', 'A2'])
-    expect(await rows(db, user(A), 'SELECT id FROM public.library_books WHERE is_premium')).toEqual([]); expect(await rows(db, user(A), 'SELECT id FROM public.library_books')).toHaveLength(9)
+    expect(await rows(db, user(A), 'SELECT id FROM public.library_books WHERE is_premium')).toEqual([]); expect(await rows(db, user(A), 'SELECT id FROM public.library_books')).toHaveLength(0)
     expect(await rows(db, user(C), 'SELECT id FROM public.library_books')).toHaveLength(20)
   })
   it('shop : produits beauté reliés aux leçons (étiquettes) et tenues avec composition, liens https', async () => {
