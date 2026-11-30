@@ -28,6 +28,7 @@ import { RemindBanner, useReminders } from './Reminders'
 import { hasPin, readPin } from './pin'
 import { resetP, usePomo } from './pomo'
 import { wipeIDB } from './idb'
+import { QueryProvider, wipeQueryCache } from './infra/query'
 import { clock } from './geo'
 import { left } from './cal'
 
@@ -37,7 +38,8 @@ const L = (f: () => Promise<{ default: ComponentType<any> }>) => ({ load: f, C: 
 /** Pages chargées à la demande (une par rubrique, hors accueil) : le premier affichage reste léger. */
 const PG: Record<string, ReturnType<typeof L>> = {
   1: L(() => import('./Profil')), 3: L(() => import('./AIPage')), 5: L(() => import('./DataPage')), 6: L(() => import('./Habits')), 7: L(() => import('./Sport')),
-  8: L(() => import('./Sante')), 9: L(() => import('./Pro')), 10: L(() => import('./MediaPage')), 11: L(() => import('./Notes')), 12: L(() => import('./Library')), 13: L(() => import('./Academy')), legal: L(() => import('./LegalPage'))
+  8: L(() => import('./Sante')), 9: L(() => import('./Pro')), 10: L(() => import('./MediaPage')), 11: L(() => import('./Notes')), 12: L(() => import('./Library')), 13: L(() => import('./Academy')), legal: L(() => import('./LegalPage')),
+  recettes: L(() => import('./features/shopping/RecipesPage')), shopping: L(() => import('./features/shopping/ShoppingPage')), scanner: L(() => import('./features/scanner/ScannerPage'))
 }
 
 /** Page affichée. `will-change` n'est posé que le temps de l'animation d'entrée : posé en permanence, il garderait un calque par page et ancrerait à la page les éléments en position fixe. */
@@ -91,7 +93,12 @@ const NB: [string, LucideIcon, 'nav.home' | 'nav.academy' | 'nav.lifestyle' | 'n
 /** Rubriques rattachées à chaque pilier : le pilier reste signalé comme actif quand on ouvre l'une d'elles. */
 const PILLAR_OF: Record<string, string> = { 4: '4', 6: '4', 12: 'academie', 13: 'academie', 10: 'academie', 7: 'lifestyle', 8: 'lifestyle', 9: 'lifestyle', 11: 'lifestyle', recettes: 'lifestyle', shopping: 'lifestyle', scanner: 'lifestyle', 5: 'communaute' }
 
+/** L'application entière partage un client de requêtes avec cache hors ligne (IndexedDB). */
 export default function App() {
+  return <QueryProvider><Shell /></QueryProvider>
+}
+
+function Shell() {
   const { t } = useTranslation()
   const [S, setS] = useState<State>(boot.s), [err, setErr] = useState<string | null>(boot.err), [m, setM] = useState<Msg>(null), [h, setH] = useState(hashOf()), [ip, setIp] = useState<Event & { prompt?: () => void } | null>(null)
   const [sheet, setSheet] = useState(false), [vm, setVm] = useState(() => boot.s.ui.onboard && boot.s.ui.verseDay !== today() && !hasPin()), [dir, setDir] = useState(0)
@@ -111,6 +118,7 @@ export default function App() {
   const purge = async () => {
     abortRun(); resetP(); discardRec()
     const a = wipeLocal(), b = await wipeIDB()
+    await wipeQueryCache() // cache hors ligne des contenus en ligne (aucune donnée personnelle, effacé aussi)
     const n = DEF(); n.ui.onboard = true // l'écran « Données » reste affiché pour annoncer le résultat vérifié ; l'accueil guidé reviendra au prochain lancement, le stockage étant vide
     ref.current = n; setS(n); setVm(false); setSheet(false); lock(false); setPinV(v => v + 1)
     return a && b

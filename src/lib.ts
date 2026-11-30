@@ -54,6 +54,8 @@ export interface State {
   calm?: string[]
   /** Trois rappels quotidiens des habitudes (08 h, 13 h, 20 h) : activés ou non, dernier créneau donné (« AAAA-MM-JJ@H »). */
   nudge?: { on: boolean; last: string | null }
+  /** Liste de courses (Espace Courses) : gardée sur l'appareil. */
+  groceries?: { id: string; t: string; done: boolean }[]
   v: 2; profile: Profile | null; habits: Habit[]; checks: Record<string, string[]>; weekStart: string | null
   archives: Archive[]; discret: boolean; verse: { d: string; i: number } | null; consents: Consents
   workouts: Workout[]; steps: Record<string, number>
@@ -157,6 +159,7 @@ const schema = V.obj({
   settings: V.obj({ theme: V.lit('auto', 'light', 'dark', 'oled'), motion: V.lit('auto', 'reduced'), haptics: V.bool, sounds: V.bool, remind: V.lit(0, 10, 30, 60, 120) }),
   ui: V.obj({ onboard: V.bool, verseDay: V.nul(V.day), covers: V.bool, goal: V.opt(V.lit('elegance', 'discipline', 'sport', 'spiritualite')) }),
   calm: V.opt(V.arr(V.day, 400)),
+  groceries: V.opt(V.arr(V.obj({ id: V.str(80, 1), t: V.str(120, 1), done: V.bool }), 300)),
   nudge: V.opt(V.obj({ on: V.bool, last: V.nul(V.pat(/^\d{4}-\d{2}-\d{2}@\d{1,2}$/, 20)) })),
   art9: V.opt(V.strict({
     health_sport: V.opt(V.obj({ g: V.bool, at: V.stamp, v: V.str(20, 1) })),
@@ -191,7 +194,8 @@ export function convert(o: unknown): { s: State | null; err: string | null } {
   for (const k of Object.keys(base)) if (k !== 'v' && o[k] !== undefined) out[k] = o[k]
   if (o.art9 !== undefined) out.art9 = o.art9
   if (o.calm !== undefined) out.calm = o.calm
-  if (o.nudge !== undefined) out.nudge = o.nudge // champ facultatif (absent de DEF) : conservé tel quel, validé par le schéma
+  if (o.nudge !== undefined) out.nudge = o.nudge
+  if (o.groceries !== undefined) out.groceries = o.groceries // champ facultatif (absent de DEF) : conservé tel quel, validé par le schéma
   for (const k of NEST) if (V.isObj(o[k])) out[k] = { ...(base[k] as object), ...(o[k] as object) }
   if (o.v === 1 || V.isObj(out.profile)) out.ui = { ...(out.ui as object), onboard: true } // données existantes (ancienne version, import, profil déjà rempli) : pas d'accueil guidé
   if (Array.isArray(out.habits)) out.habits = JSON.parse(JSON.stringify(out.habits)) // copie : le document d'origine n'est jamais modifié

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { dayPct, today } from './lib'
 import type { State } from './lib'
+import { InfoButton } from './components/ui/kit'
 import { MODES, askAI, errText, setCode } from './ai'
 import type { Mode, Msg as AMsg } from './ai'
 import { canSay, say } from './ui'
@@ -37,7 +38,7 @@ export default function AIPage({ S, upd }: P) {
   const last = ms[ms.length - 1]
   if (!S.consents.ai) return (
     <>
-      <h1>Compagnon Believe</h1>
+      <div className="ti"><h1>Compagnon Believe</h1><InfoButton topic="Compagnon Believe"><p>Le Compagnon Believe repose sur un traitement automatisé par intelligence artificielle (règlement européen sur l’IA). Ses réponses sont indicatives : gardez votre discernement.</p><p>Il ne remplace ni un médecin, ni un diététicien, ni un coach diplômé. Vos messages ne servent pas à entraîner de modèle.</p></InfoButton></div>
       <div className="card"><h2>Consentement</h2>
         <p>Vos messages (et, si vous cochez la case, un contexte minimal : âge, taille, poids, niveau, habitudes du jour) sont envoyés à votre serveur Believe, qui les transmet à Google (API Gemini) pour générer une réponse. Rien n’est envoyé sans action de votre part. Believe ne conserve pas ces échanges ; la conservation côté fournisseur relève de sa politique, et selon le niveau d’usage de la clé (gratuit ou payant) Google peut ou non réutiliser ces échanges (voir README). Vous pouvez retirer ce consentement à tout moment (rubrique 5).</p>
         <p className="mut">Les réponses sont générées par IA et peuvent contenir des erreurs. Le Compagnon Believe n’est ni médecin, ni diététicien, ni psychologue, ni autorité spirituelle.</p>
@@ -46,7 +47,7 @@ export default function AIPage({ S, upd }: P) {
   )
   return (
     <>
-      <h1>Compagnon Believe</h1>
+      <div className="ti"><h1>Compagnon Believe</h1><InfoButton topic="Compagnon Believe"><p>Le Compagnon Believe repose sur un traitement automatisé par intelligence artificielle (règlement européen sur l’IA). Ses réponses sont indicatives : gardez votre discernement.</p><p>Il ne remplace ni un médecin, ni un diététicien, ni un coach diplômé. Vos messages ne servent pas à entraîner de modèle.</p></InfoButton></div>
       <div className="chips" role="group" aria-label="Mode">{MODES.map(x => <button key={x.k} className="chip" aria-pressed={mode === x.k} onClick={() => setMode(x.k)}>{x.t}</button>)}</div>
       <div className="chips">{MODES.find(x => x.k === mode)!.q.map(q => <button key={q} className="chip" onClick={() => setInp(q)}>{q}</button>)}</div>
       {ms.map((x, i) => (

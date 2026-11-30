@@ -498,7 +498,8 @@ await T('vercel.json : la CSP autorise les images des domaines de BOOK_HOSTS et 
   const dir = n => (csp.split(';').map(x => x.trim()).find(x => x.startsWith(n + ' ')) ?? '').split(/\s+/).slice(1)
   const BH = [...readFileSync('src/data.ts', 'utf8').split('\n').find(l => l.startsWith('export const BOOK_HOSTS')).matchAll(/'([a-z0-9.-]+\.[a-z]+)'/g)].map(m => m[1]), img = dir('img-src')
   for (const host of BH) yes(img.includes('https://' + host), host + ' absent de img-src')
-  for (const x of img.filter(y => y.startsWith('https://'))) yes(BH.includes(x.replace('https://', '').replace('*.', '')), 'domaine hors liste dans img-src : ' + x)
+  // Images : domaines des catalogues de livres, plus le stockage Believe (Supabase : visuels Shopping et Recettes), et aucun autre.
+  for (const x of img.filter(y => y.startsWith('https://'))) yes(x === 'https://*.supabase.co' || BH.includes(x.replace('https://', '').replace('*.', '')), 'domaine hors liste dans img-src : ' + x)
   // connect-src : le compte en ligne (Supabase) est le seul tiers autorisé.
   eq(dir('script-src'), ["'self'"]); eq(dir('connect-src'), ["'self'", 'https://*.supabase.co', 'wss://*.supabase.co']); eq(dir('object-src'), ["'none'"]); eq(dir('frame-ancestors'), ["'none'"]); eq(dir('base-uri'), ["'self'"]); eq(dir('form-action'), ["'self'"]); eq(dir('default-src'), ["'self'"])
   yes(!/unsafe-eval|http:\/\/|data:\s*;?$/.test(csp.replace(/img-src[^;]*/, '')), 'CSP trop permissive hors images : ' + csp)

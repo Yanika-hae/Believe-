@@ -252,3 +252,12 @@ a.hub-it:hover{border-color:var(--ink)}
 .th{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}.th li{display:flex;align-items:center;gap:12px}
 .tbl{width:100%;border-collapse:collapse;margin-top:10px}.tbl th,.tbl td{text-align:left;padding:6px 4px;border-bottom:1px solid var(--line)}
 .wk{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}.wk>li{padding:8px 0;border-bottom:1px solid var(--line)}.wk ul{margin:4px 0 0;padding-left:18px}.wk time{font-variant-numeric:tabular-nums;color:var(--mut)}
+/* Lot 3 : Shopping Élégance, Recettes, Scanner. */
+.shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:12px 0}
+.shop{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.shop img,.shop-ph{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:var(--soft)}
+.shop-tx{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px}.shop-tx h3{margin:0;font-family:"Playfair Display",Georgia,serif;font-weight:600;font-size:1.1rem}.shop-tx p{margin:0}
+.comp{font-size:.9rem}.aff{font-size:.85rem}
+.rc img{width:100%;height:auto;border-radius:12px;aspect-ratio:16/10;object-fit:cover}.rc h3{margin:.6em 0 .1em;font-family:"Playfair Display",Georgia,serif}
+.scan .cam{width:100%;max-height:60vh;border-radius:12px;background:#000;object-fit:cover;display:block;margin:10px 0}
+.alt-ways{margin-top:10px;align-items:center}
