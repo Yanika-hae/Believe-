@@ -1,0 +1,8 @@
+node_modules
+dist
+.vercel
+e2e-shots
+__pycache__
+.env
+.env.*
+!.env.example
