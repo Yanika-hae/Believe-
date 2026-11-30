@@ -1,6 +1,6 @@
 // Bibliothèque enrichie : fiches éditoriales structurées (résumé, points clés, à retenir, axes de débat, lien avec l'actualité).
-// Offre gratuite : une sélection qui change chaque jour, une fiche au choix par jour, gardée ensuite (règle appliquée aussi par la base :
-// unlock_library_book) ; Believe Pro : tout le catalogue, et une fiche pour n'importe quel livre (fonction serveur library-fiche).
+// Offre gratuite : une fiche par mois, au choix dans tous les domaines, gardée ensuite (règle appliquée aussi par la base :
+// unlock_library_book) ; des suggestions qui changent chaque jour ; Believe Pro : tout le catalogue, et une fiche pour n'importe quel livre (fonction serveur library-fiche).
 import { useState } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { z } from 'zod'
@@ -54,27 +54,28 @@ function Online(p: P) {
 
 function Shelf({ S, upd, account, ent, paywall, books }: P & { books: readonly Book[] }) {
   const signed = !!account?.session
-  const day = today()
+  const day = today(), month = day.slice(0, 7)
   const [open, setOpen] = useState<string | null>(null), [dom, setDom] = useState<string>('Tous'), [all, setAll] = useState(false)
   const gated = !!account?.available && !!ent && !!paywall && !ent.isPro && (ent.status === 'ready' || ent.status === 'signed_out')
   const picks = picksOfDay(books, day), pickIds = picks.map(b => b.id)
   const kept = S.libKept ?? []
-  const acc = (b: Book) => accessOf({ gated, id: b.id, day, picks: pickIds, chosen: S.libDay, kept })
+  const chosen = S.libUnlock
+  const acc = (b: Book) => accessOf({ gated, id: b.id, month, chosen, kept })
   const domains = ['Tous', ...[...new Set(books.map(b => b.domain))].sort((a, b) => a.localeCompare(b, 'fr'))]
   const byDom = (l: readonly Book[]) => (dom === 'Tous' ? l : l.filter(b => b.domain === dom))
   const read = async (b: Book) => {
     const a = acc(b)
-    if (a === 'open' || a === 'today' || a === 'kept') return setOpen(open === b.id ? null : b.id)
+    if (a === 'open' || a === 'month' || a === 'kept') return setOpen(open === b.id ? null : b.id)
     if (a === 'locked') return paywall?.('library')
     const sb = getSupabase()
     if (sb && signed) {
       const { data } = await sb.rpc('unlock_library_book', { p_book: b.id })
       if (data === false) return paywall?.('library')
     }
-    upd(s => { s.libDay = { day, id: b.id }; s.libKept = [...new Set([...(s.libKept ?? []), b.id])].slice(-5000) }, 'Ta fiche du jour : « ' + b.title + ' ». Elle reste dans « Mes fiches ».')
+    upd(s => { s.libUnlock = { month, id: b.id }; s.libKept = [...new Set([...(s.libKept ?? []), b.id])].slice(-5000) }, 'Ta fiche du mois : « ' + b.title + ' ». Elle reste dans « Mes fiches ».')
     setOpen(b.id)
   }
-  const label = (b: Book) => { const a = acc(b); return a === 'today' ? ' · ta fiche du jour' : a === 'kept' ? ' · dans mes fiches' : a === 'choose' ? ' · au choix aujourd’hui' : a === 'locked' ? ' · Believe Pro' : '' }
+  const label = (b: Book) => { const a = acc(b); return a === 'month' ? ' · ta fiche du mois' : a === 'kept' ? ' · dans mes fiches' : a === 'choose' ? ' · au choix ce mois-ci' : a === 'locked' ? ' · Believe Pro' : '' }
   const card = (b: Book) => (
     <li key={b.id} style={{ display: 'block' }}>
       <div className="card book">
@@ -85,11 +86,11 @@ function Shelf({ S, upd, account, ent, paywall, books }: P & { books: readonly B
       </div>
     </li>
   )
-  const mine = books.filter(b => kept.includes(b.id) || (S.libDay?.day === day && S.libDay.id === b.id))
+  const mine = books.filter(b => kept.includes(b.id) || (chosen?.month === month && chosen.id === b.id))
   return (
     <section aria-label="Fiches de lecture">
       <div className="ti"><h2>Fiches de lecture</h2>
-        <InfoButton topic="Fiches de lecture"><p>Des fiches rédigées pour Believe, dans tous les domaines et corps de métier (santé, droit, éducation, économie, management, agriculture, arts, communication, sciences, gastronomie, spiritualité…) : l’essentiel du livre, les points clés, ce qu’il faut retenir, des citations, des axes de débat et un lien avec l’actualité.</p><p>Offre gratuite : chaque jour, une nouvelle sélection dans tous les domaines ; tu choisis ta fiche du jour et tu la gardes. Believe Pro : toutes les fiches, et une fiche pour n’importe quel livre ou auteur.</p></InfoButton>
+        <InfoButton topic="Fiches de lecture"><p>Des fiches rédigées pour Believe, dans tous les domaines et corps de métier (santé, droit, éducation, économie, management, agriculture, arts, communication, sciences, gastronomie, spiritualité…) : l’essentiel du livre, les points clés, ce qu’il faut retenir, des citations, des axes de débat et un lien avec l’actualité.</p><p>Offre gratuite : une fiche par mois, au choix dans tous les domaines, que tu gardes ensuite ; chaque jour, de nouvelles suggestions. Believe Pro : toutes les fiches, et une fiche pour n’importe quel livre ou auteur.</p></InfoButton>
       </div>
       <div className="chips wrap" role="group" aria-label="Domaine ou métier">{domains.map(x => <button key={x} className="chip" aria-pressed={dom === x} onClick={() => setDom(x)}>{x}</button>)}</div>
       {!gated ? (
@@ -99,8 +100,8 @@ function Shelf({ S, upd, account, ent, paywall, books }: P & { books: readonly B
         </>
       ) : (
         <>
-          <h3>Sélection du jour</h3>
-          <p className="mut">{S.libDay?.day === day ? 'Ta fiche du jour est choisie. Demain, une nouvelle sélection t’attend.' : 'Choisis ta fiche du jour, dans le domaine que tu veux.'}</p>
+          <p className="mut">{chosen?.month === month ? 'Ta fiche du mois est choisie. Le mois prochain, tu en choisiras une nouvelle.' : 'Choisis ta fiche du mois, dans le domaine que tu veux.'}</p>
+          <h3>Suggestions du jour</h3>
           <ul className="th">{byDom(picks).map(card)}</ul>
           {mine.length > 0 && <><h3>Mes fiches</h3><ul className="th">{byDom(mine).filter(b => !pickIds.includes(b.id)).map(card)}</ul></>}
           {!all ? <button className="btn alt" onClick={() => setAll(true)}>Voir toutes les fiches ({books.length})</button> : <><h3>Toutes les fiches</h3><ul className="th">{byDom(books.filter(b => !pickIds.includes(b.id) && !kept.includes(b.id))).map(card)}</ul></>}

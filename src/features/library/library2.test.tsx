@@ -23,30 +23,30 @@ describe('Fiches de lecture', () => {
     fireEvent.click(screen.getAllByRole('button', { name: 'Lire la fiche' })[0])
     for (const h of ['Points clés', 'À retenir', 'Axes de débat', 'Et aujourd’hui']) expect(screen.getByRole('heading', { name: h })).toBeTruthy()
   })
-  it('offre gratuite : sélection du jour (une par domaine), une fiche au choix par jour, gardée ensuite ; le reste ouvre le paywall', () => {
+  it('offre gratuite : une fiche par mois au choix (tous domaines), gardée ensuite ; une autre fiche ouvre le paywall', () => {
     const st = live(), pw = vi.fn()
     const p = () => ({ S: st.get(), upd: st.upd, m: null, setM: () => undefined, sub: '', account: { available: true, session: null } as Account, ent: free, paywall: pw })
     const { rerender } = render(<EditorialBooks {...p()} />)
     const picks = picksOfDay(BOOKS, today())
-    expect(picks.length).toBe(new Set(BOOKS.map(b => b.domain)).size)
-    const choose = screen.getAllByRole('button', { name: 'Choisir cette fiche' })
-    expect(choose).toHaveLength(picks.length)
-    fireEvent.click(choose[0])
-    expect(st.get().libDay).toEqual({ day: today(), id: picks[0].id }); expect(st.get().libKept).toEqual([picks[0].id])
+    expect(picks.length).toBe(new Set(BOOKS.map(b => b.domain)).size) // suggestions : une par domaine
+    fireEvent.click(screen.getByRole('button', { name: /Voir toutes les fiches/ }))
+    expect(screen.getAllByRole('button', { name: 'Choisir cette fiche' })).toHaveLength(BOOKS.length) // tout est au choix
+    const last = screen.getAllByRole('button', { name: 'Choisir cette fiche' }).at(-1)!
+    fireEvent.click(last)
+    const id = st.get().libUnlock?.id
+    expect(st.get().libUnlock?.month).toBe(today().slice(0, 7)); expect(st.get().libKept).toEqual([id])
     rerender(<EditorialBooks {...p()} />)
     expect(screen.queryAllByRole('button', { name: 'Choisir cette fiche' })).toHaveLength(0)
-    fireEvent.click(screen.getAllByRole('button', { name: 'Lire la fiche' })[1]) // une autre fiche du jour
+    fireEvent.click(screen.getAllByRole('button', { name: 'Lire la fiche' }).find(b => !b.closest('li')?.textContent?.includes('ta fiche du mois'))!)
     expect(pw).toHaveBeenCalledWith('library')
   })
-  it('le lendemain : nouvelle sélection, nouveau choix possible, la fiche d’hier reste dans « Mes fiches »', () => {
-    const d1 = '2026-12-01', d2 = '2026-12-02'
-    const a = picksOfDay(BOOKS, d1).map(b => b.id), b = picksOfDay(BOOKS, d2).map(b => b.id)
-    expect(a).not.toEqual(b)
-    expect(picksOfDay(BOOKS, d1).map(x => x.id)).toEqual(a) // stable toute la journée
-    expect(accessOf({ gated: true, id: a[0], day: d2, picks: b, chosen: { day: d1, id: a[0] }, kept: [a[0]] })).toBe('kept')
-    expect(accessOf({ gated: true, id: b[1], day: d2, picks: b, chosen: { day: d1, id: a[0] }, kept: [a[0]] })).toBe('choose')
-    expect(accessOf({ gated: true, id: b[1], day: d2, picks: b, chosen: { day: d2, id: b[0] }, kept: [a[0], b[0]] })).toBe('locked')
-    expect(accessOf({ gated: false, id: b[1], day: d2, picks: b, kept: [] })).toBe('open')
+  it('le mois suivant : nouveau choix possible, la fiche précédente reste dans « Mes fiches » ; suggestions différentes chaque jour', () => {
+    expect(picksOfDay(BOOKS, '2026-12-01').map(b => b.id)).not.toEqual(picksOfDay(BOOKS, '2026-12-02').map(b => b.id))
+    const [a, b] = [BOOKS[0].id, BOOKS[1].id]
+    expect(accessOf({ gated: true, id: a, month: '2027-01', chosen: { month: '2026-12', id: a }, kept: [a] })).toBe('kept')
+    expect(accessOf({ gated: true, id: b, month: '2027-01', chosen: { month: '2026-12', id: a }, kept: [a] })).toBe('choose')
+    expect(accessOf({ gated: true, id: b, month: '2026-12', chosen: { month: '2026-12', id: a }, kept: [a] })).toBe('locked')
+    expect(accessOf({ gated: false, id: b, month: '2026-12', kept: [] })).toBe('open')
   })
 })
 
