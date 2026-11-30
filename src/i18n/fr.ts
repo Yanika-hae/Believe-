@@ -26,7 +26,8 @@ export const fr = {
     },
     community: {
       title: 'Communauté', lead: 'Avancer ensemble, avec bienveillance.',
-      share: { t: 'Partage d’évolution', d: 'Votre bilan et vos badges, à partager si vous le souhaitez' },
+      evolution: { t: 'Ma lionne & Invitations', d: 'Votre carte d’évolution à partager, et 14 jours Pro offerts pour vous et une proche' },
+      share: { t: 'Partage avec des amis', d: 'Votre bilan et vos badges, à partager si vous le souhaitez' },
       friends: { t: 'Amis & Stories', d: 'Bientôt : vos proches et leurs stories du jour' },
       messages: { t: 'Messagerie', d: 'Bientôt : conversations privées et groupes' },
       challenges: { t: 'Jeux & Défis', d: 'Bientôt : défis de 7 jours et quiz à deux' },

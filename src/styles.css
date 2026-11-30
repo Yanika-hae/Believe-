@@ -367,3 +367,24 @@ nav.bot .lion-nav[aria-current=page]{background:transparent}
 .lion--success_habit .lion-paw{animation:lion-cheer .7s ease-in-out infinite alternate}
 @keyframes lion-wave2{0%,100%{transform:rotate(0)}50%{transform:rotate(16deg)}}
 @keyframes lion-cheer{from{transform:translateY(0)}to{transform:translateY(-4px)}}
+/* Lot 4 : Académie (leçons, mots, révisions, shadowing). */
+.lesson h2{margin:.3em 0}.lesson ul{padding-left:20px}.keep{padding:10px 12px;border-radius:14px;background:var(--soft)}
+.tip{padding:10px 12px;border-radius:14px;border:1.5px dashed var(--deco);font-weight:600}
+.chip-cat{display:inline-block;font-size:.78rem;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--soft);color:var(--pri)}
+.words{list-style:none;padding:0;margin:10px 0;display:grid;gap:8px}.words li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:var(--soft)}
+.flash{text-align:center}.flash .term{font-size:1.8rem;font-weight:800;margin:.2em 0;display:flex;justify-content:center;align-items:center;gap:8px}.flash .trans{font-size:1.3rem;font-weight:700;color:var(--pri)}
+.shadow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.shadow audio{max-width:100%}
+/* Lot 4 : fiches de lecture, mini-lecteur audio persistant. */
+.book h3{margin:0}.fiche h4{margin:.9em 0 .2em}.fiche ul{padding-left:20px;margin:0}
+.mini-player{position:fixed;left:8px;right:8px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:14;display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:18px;background:var(--card);border:1.5px solid var(--line);box-shadow:0 10px 26px rgba(0,0,0,.25);overflow:hidden}
+.mini-player .mp-tx{flex:1;min-width:0;display:flex;flex-direction:column}.mini-player .mp-tx b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mini-player small{color:var(--mut)}
+.mini-player .mp-bar{position:absolute;left:0;bottom:0;height:3px;background:var(--deco)}
+@media (min-width:768px){.mini-player{left:auto;right:20px;bottom:20px;width:360px}}
+/* Lot 4 — carte d'évolution et invitations */
+.evo-prev{display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center;max-width:300px;margin-inline:auto;padding:16px;margin:10px 0 14px;border-radius:18px;background:linear-gradient(180deg,#1B1036,#0B0D1A);color:#F5F3FF}
+.evo-lion{flex:0 0 auto}
+.evo-rows{list-style:none;margin:0;padding:0;font-size:.92rem;color:#C9CBE0}
+.evo-rows .evo-name{font:700 1.35rem/1.2 "Playfair Display",Georgia,serif;color:#F5F3FF;margin-bottom:4px}
+.inv-link{overflow-wrap:anywhere}.inv-link code{font-size:.9rem;padding:6px 8px;border-radius:8px;background:var(--soft);display:inline-block}
+.fiche ul{list-style:disc;padding-left:1.3em;margin:4px 0 10px}.fiche li{margin:6px 0;padding-left:2px}.fiche li::marker{color:var(--gold)}.fiche h4{margin:14px 0 4px}
+.fiche li,.th .fiche li{display:list-item;list-style:disc outside}

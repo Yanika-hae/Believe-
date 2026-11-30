@@ -27,6 +27,7 @@ export const en: Messages = {
     },
     community: {
       title: 'Community', lead: 'Moving forward together, with kindness.',
+      evolution: { t: 'My lioness & Invites', d: 'Your progress card to share, and 14 free Pro days for you and a friend' },
       share: { t: 'Share your progress', d: 'Your summary and badges, to share if you wish' },
       friends: { t: 'Friends & Stories', d: 'Coming soon: your loved ones and their daily stories' },
       messages: { t: 'Messages', d: 'Coming soon: private conversations and groups' },

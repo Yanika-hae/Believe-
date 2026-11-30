@@ -1,3 +1,4 @@
+import MediaLibrary from './features/media/MediaLibrary'
 import { useRef, useState } from 'react'
 import type { Habit, State } from './lib'
 import type { Role } from './data'
@@ -7,7 +8,7 @@ import { FILTERS, embed, ytId, ytQuery } from './media'
 import type { Kind } from './media'
 
 type Mg = { e?: 1; t: string } | null
-interface SP { S: State; upd: (f: (s: State) => void, ok?: string) => void; m: Mg; setM: (m: Mg) => void }
+interface SP { S: State; upd: (f: (s: State) => void, ok?: string) => void; m: Mg; setM: (m: Mg) => void; account?: import('./features/auth/useAccount').Account }
 interface Hit { id: string; t: string; ch: string }
 const EM: Record<string, string> = {
   not_configured: 'Recherche non configurée (variable YOUTUBE_API_KEY, voir README). Vous pouvez coller une adresse YouTube ci-dessous.',
@@ -15,7 +16,7 @@ const EM: Record<string, string> = {
   code: 'Code d’accès requis ou incorrect (saisissez-le dans la rubrique 3).'
 }
 
-export default function MediaPage({ S, upd, m, setM }: SP) {
+export default function MediaPage({ S, upd, m, setM, account }: SP) {
   const [kind, setKind] = useState<Kind>('danse'), [flt, setFlt] = useState(FILTERS.danse[0]), [q, setQ] = useState(''), [hits, setHits] = useState<Hit[]>([]), [busy, setBusy] = useState(false), [er, setEr] = useState('')
   const [cur, setCur] = useState<{ id: string; t: string } | null>(null), [url, setUrl] = useState(''), ac = useRef<AbortController | null>(null)
   const query = ytQuery(kind, flt, q), list = S.playlist.filter(p => p.k === kind), idx = cur ? list.findIndex(p => p.id === cur.id) : -1
@@ -37,7 +38,8 @@ export default function MediaPage({ S, upd, m, setM }: SP) {
   }
   return (
     <>
-      <h1>Danse et louange</h1>
+      <h1>Élan, Louange & Podcasts</h1>
+      <MediaLibrary account={account} />
       {m && <p className={m.e ? 'ko' : 'ok'} role="status">{m.t}</p>}
       <div className="chips" role="group" aria-label="Section">{(['danse', 'louange'] as const).map(k => <button key={k} className="chip" aria-pressed={kind === k} onClick={() => pick(k)}>{k === 'danse' ? 'Danse' : 'Louange'}</button>)}</div>
       <div className="chips" role="group" aria-label="Filtre">{FILTERS[kind].map(f => <button key={f} className="chip" aria-pressed={flt === f} onClick={() => setFlt(f)}>{f}</button>)}</div>

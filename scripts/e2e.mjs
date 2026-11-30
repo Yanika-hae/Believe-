@@ -386,10 +386,10 @@ await T('Fiche de synthèse IA : serveur non déployé (page HTML à la place) �
 })
 
 await T('Balayage tactile réel entre les onglets de la bibliothèque (et du catalogue), rangée d’onglets visible en alternative', async () => {
-  EXT.mode = 'ok'; await lib('#/12/en-ligne'); const { y, w } = await swipeArea(pb, 'main h2')
+  EXT.mode = 'ok'; await lib('#/12/en-ligne'); const { y, w } = await swipeArea(pb, 'main h2:not(.ti h2)')
   eq(await pressed(pb), ['En ligne']); await swipe(pb, w - 40, y, 40, y); await pb.getByRole('button', { name: /^Mes livres \(/ }).and(pb.locator('[aria-pressed=true]')).waitFor(); yes((await pressed(pb))[0].startsWith('Mes livres'), 'balayage vers la gauche')
   const y2 = (await swipeArea(pb, 'article h3')).y; await swipe(pb, 40, y2, w - 40, y2); await pb.getByRole('button', { name: /^En ligne/ }).and(pb.locator('[aria-pressed=true]')).waitFor()
-  const y4 = (await swipeArea(pb, 'main h2')).y; await swipe(pb, w - 40, y4, 40, y4 > 330 ? y4 - 280 : y4 + 280); await wait(300); eq(await pressed(pb), ['En ligne'], 'un geste trop vertical a changé d’onglet')
+  const y4 = (await swipeArea(pb, 'main h2:not(.ti h2)')).y; await swipe(pb, w - 40, y4, 40, y4 > 330 ? y4 - 280 : y4 + 280); await wait(300); eq(await pressed(pb), ['En ligne'], 'un geste trop vertical a changé d’onglet')
   await pb.getByRole('button', { name: /^Catalogue \(/ }).click(); const y3 = (await swipeArea(pb, 'article[aria-label^="Livre :"] h3')).y
   await swipe(pb, w - 40, y3, 40, y3); await wait(300); eq(await pb.evaluate(() => [...document.querySelectorAll('[aria-label="Filtrer le catalogue par catégorie"] .chip[aria-pressed=true]')].map(b => b.textContent?.split(' (')[0])), ['Classique'], 'le geste doit d’abord changer de catégorie')
 })

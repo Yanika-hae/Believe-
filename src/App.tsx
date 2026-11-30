@@ -13,6 +13,7 @@ import { Gem, GraduationCap, Home as HomeIcon, Plus, Users } from 'lucide-react'
 import { Icon } from './components/ui/kit'
 import { Lion } from './components/ui/Lion'
 import { LionMoment, celebrateLevel, setLionStage } from './components/ui/LionMoment'
+import { MiniPlayer, setPlayerUser } from './features/media/player'
 import { stageOf, xpFrom } from './features/lioness/growth'
 import { Hub } from './features/hubs/Hubs'
 import { applyStarters } from './features/habits/habits'
@@ -31,6 +32,7 @@ import { hasPin, readPin } from './pin'
 import { resetP, usePomo } from './pomo'
 import { wipeIDB } from './idb'
 import { QueryProvider, wipeQueryCache } from './infra/query'
+import { useReferral } from './features/share/useReferral'
 import { clock } from './geo'
 import { left } from './cal'
 
@@ -41,7 +43,9 @@ const L = (f: () => Promise<{ default: ComponentType<any> }>) => ({ load: f, C: 
 const PG: Record<string, ReturnType<typeof L>> = {
   1: L(() => import('./Profil')), 3: L(() => import('./AIPage')), 5: L(() => import('./DataPage')), 6: L(() => import('./Habits')), 7: L(() => import('./Sport')),
   8: L(() => import('./Sante')), 9: L(() => import('./Pro')), 10: L(() => import('./MediaPage')), 11: L(() => import('./Notes')), 12: L(() => import('./Library')), 13: L(() => import('./Academy')), legal: L(() => import('./LegalPage')),
-  recettes: L(() => import('./features/shopping/RecipesPage')), shopping: L(() => import('./features/shopping/ShoppingPage')), scanner: L(() => import('./features/scanner/ScannerPage')), admin: L(() => import('./features/admin/AdminPage'))
+  recettes: L(() => import('./features/shopping/RecipesPage')), shopping: L(() => import('./features/shopping/ShoppingPage')), scanner: L(() => import('./features/scanner/ScannerPage')), admin: L(() => import('./features/admin/AdminPage')),
+  elegance: L(() => import('./features/academy/ElegancePage')), langues: L(() => import('./features/academy/LanguagesPage')),
+  evolution: L(() => import('./features/share/EvolutionPage'))
 }
 
 /** Page affichée. `will-change` n'est posé que le temps de l'animation d'entrée : posé en permanence, il garderait un calque par page et ancrerait à la page les éléments en position fixe. */
@@ -79,7 +83,7 @@ const R: Rub[] = [
   { i: 7, t: 'Sport, GPS et podomètre', s: 'P', d: 'Séance GPS (chrono, tours, Haversine, allure, vitesse, dénivelé, kcal estimées, tracé, annonces par km), 6 programmes avec séries et repos, podomètre réglable validant les 10 000 pas.', m: 'Pas de suivi en arrière-plan, rien testé sur appareil réel.' },
   { i: 8, t: 'Santé, scanner et recettes', s: 'P', d: 'Pesées datées avec courbe et jauge, hydratation, sommeil, suivi du cycle (phase, énergie) ou de la récupération (récupération, force, vitalité) activable et effaçable, journal alimentaire, scanner de plat par photo, 3 recettes avec image du plat à la demande, ajout au journal après validation.', m: 'Scanner, recettes et image du plat : configuration requise (serveur IA). L’image du plat (service payant de Google) n’a jamais été essayée avec une vraie clé : à tester après le déploiement. Le suivi du cycle donne des repères moyens, ni diagnostic ni contraception.' },
   { i: 9, t: 'Professionnel et calendrier', s: 'P', d: 'Matrice d’Eisenhower P1 à P4, tâches avec échéance, Pomodoro 25/45 min persistant entre rubriques, rappels locaux (bandeau dans l’application, notification du système, texte neutre en mode discret ou sous le PIN), export .ics avec alarme, lien Google Agenda par tâche.', m: 'Un rappel n’est donné que pendant que Believe est ouvert (pas de notification envoyée par un serveur) : application fermée, seul l’export .ics fait alerter votre agenda. Pas de synchronisation automatique (elle n’est jamais annoncée).' },
-  { i: 10, t: 'Danse et louange', s: 'P', d: 'Filtres Danse et Louange, lecteur YouTube intégré sans lecture automatique, playlist locale, ajout par adresse collée, validation déclarative des habitudes.', m: 'Recherche : configuration requise (YOUTUBE_API_KEY).' },
+  { i: 10, t: 'Élan, Louange & Podcasts', s: 'P', d: 'Filtres Danse et Louange, lecteur YouTube intégré sans lecture automatique, playlist locale, ajout par adresse collée, validation déclarative des habitudes.', m: 'Recherche : configuration requise (YOUTUBE_API_KEY).' },
   { i: 11, t: 'Notes, dictaphone, prompteur', s: 'P', d: 'Notes en 5 catégories avec recherche plein texte (sans accents) et surlignage, apaisement et prière par IA pour les cauchemars (texte exact montré avant envoi), dictaphone (MediaRecorder, IndexedDB, relu au démarrage, suppression vérifiée, copie téléchargeable), prompteur (vitesse et taille réglables, plein écran), métronome (30 à 240, 2 à 6 temps, frappe du tempo).', m: 'Apaisement IA : configuration requise (serveur IA). Micro, son, vibration et écran maintenu allumé non testés sur appareil réel. Un navigateur peut effacer les audios si la place manque : installez l’application et téléchargez les audios importants.' },
   { i: 12, t: 'Bibliothèque et recherche de livres', s: 'P', d: 'Catalogue intégré en 5 catégories avec filtre FR/EN et recherche instantanée (titre, auteur, thème, mot-clé, langue), résumés originaux, citations courtes vérifiées (domaine public seulement), liens légaux de lecture et d’écoute, lecture vocale ; recherche en ligne (Open Library, Google Books, Project Gutenberg, LibriVox) par la fonction serveur api/ext, couvertures désactivées par défaut ; Mes livres reliés au marque-page « 20 pages de mon livre » ; fiche de synthèse par IA après accord, texte exact montré avant l’envoi.', m: 'Appels réels aux catalogues non exécutés depuis cet environnement (réponses simulées d’après leur documentation). Fiche IA : configuration requise (serveur IA).' },
   { i: 13, t: 'Académie d’éloquence et quiz', s: 'P', d: '5 exercices d’éloquence par jour, de familles différentes (diction, articulation, souffle, figures de style, répartie, posture vocale), sans retour avant 11 jours, chacun avec son chrono et une auto-écoute (micro demandé au clic, enregistrement supprimé sauf si vous le gardez) ; quiz inédits en 5 thèmes avec anti-répétition (identifiant et empreinte du texte), explications, score, historique et révision ; improvisation infinie avec minuteur, note de difficulté sous chaque sujet et conseil Compagnon Believe sur demande (texte exact montré avant l’envoi).', m: 'La banque intégrée compte 136 questions (une trentaine de quiz inédits) : ensuite, révision ou nouvelles questions écrites par l’IA (configuration requise : serveur IA, réponses à vérifier). Conseil IA : configuration requise. Micro, son et vibration non testés sur appareil réel.' }
@@ -93,7 +97,7 @@ const MAIN = ['4', 'academie', 'lifestyle', 'communaute']
 /** Les 4 piliers fixes de la barre du bas (cahier des charges 6.2). */
 const NB: [string, LucideIcon, 'nav.home' | 'nav.academy' | 'nav.lifestyle' | 'nav.community'][] = [['4', HomeIcon, 'nav.home'], ['academie', GraduationCap, 'nav.academy'], ['lifestyle', Gem, 'nav.lifestyle'], ['communaute', Users, 'nav.community']]
 /** Rubriques rattachées à chaque pilier : le pilier reste signalé comme actif quand on ouvre l'une d'elles. */
-const PILLAR_OF: Record<string, string> = { 4: '4', 6: '4', 12: 'academie', 13: 'academie', 10: 'academie', 7: 'lifestyle', 8: 'lifestyle', 9: 'lifestyle', 11: 'lifestyle', recettes: 'lifestyle', shopping: 'lifestyle', scanner: 'lifestyle', 5: 'communaute' }
+const PILLAR_OF: Record<string, string> = { 4: '4', 6: '4', elegance: 'academie', langues: 'academie', 12: 'academie', 13: 'academie', 10: 'academie', 7: 'lifestyle', 8: 'lifestyle', 9: 'lifestyle', 11: 'lifestyle', recettes: 'lifestyle', shopping: 'lifestyle', scanner: 'lifestyle', 5: 'communaute', evolution: 'communaute' }
 
 /** L'application entière partage un client de requêtes avec cache hors ligne (IndexedDB). */
 export default function App() {
@@ -158,6 +162,8 @@ function Shell() {
   }, [stage, S.ui.onboard])
   const account = useAccount(S, locked)
   const ent = useEntitlement(account)
+  useReferral(account, ent)
+  setPlayerUser(account.session?.user.id ?? null)
   const [pw, setPw] = useState<PaywallContext | null>(null)
   /** Verrouillage automatique : retour dans l'application après le délai choisi, ou inactivité (au moins 1 minute). */
   useEffect(() => {
@@ -246,6 +252,7 @@ function Shell() {
       <VerseModal S={S} upd={upd} open={vm} onClose={closeVerse} />
       {pw && <Paywall context={pw} account={account} ent={ent} onClose={() => setPw(null)} />}
       <LionMoment />
+      <MiniPlayer />
     </>
   )
 }

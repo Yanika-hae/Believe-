@@ -1,0 +1,502 @@
+{
+ "elegance": [
+  {
+   "id": "fa2dfa34-304d-564d-bbd5-6cfd5e7d936c",
+   "category": "bienseance",
+   "title": "Saluer avec élégance",
+   "content": "Un salut réussi tient en trois gestes : regarder la personne, sourire, dire son prénom.\n• Levez-vous pour saluer quelqu’un qui arrive, si vous êtes assise.\n• Une poignée de main brève et franche, ni molle ni écrasante.\n• Répétez le prénom entendu : « Ravie de vous rencontrer, Claire. » Vous le retiendrez mieux.\nÀ retenir : la politesse est une attention, pas une performance.",
+   "daily_order": 1,
+   "is_premium": false
+  },
+  {
+   "id": "9b371a8f-927c-5b79-b29d-f0c7cd41649a",
+   "category": "art_table",
+   "title": "Dresser une table simple et soignée",
+   "content": "Une belle table n’exige pas de vaisselle précieuse, seulement de l’ordre.\n• Les fourchettes à gauche, les couteaux à droite, lame tournée vers l’assiette.\n• Les verres en haut à droite, du plus grand au plus petit.\n• La serviette pliée à gauche ou posée sur l’assiette.\nÀ retenir : on utilise les couverts de l’extérieur vers l’intérieur, au fil des plats.",
+   "daily_order": 2,
+   "is_premium": false
+  },
+  {
+   "id": "c6307c4c-fa15-573d-ac9d-82af5a9f50b8",
+   "category": "vestimentaire",
+   "title": "La règle des trois couleurs",
+   "content": "Une tenue harmonieuse se limite souvent à trois couleurs.\n• Une couleur de base neutre (marine, beige, gris, noir).\n• Une couleur secondaire qui l’accompagne.\n• Une touche d’accent, en petite surface : un foulard, un sac, un bijou.\nÀ retenir : les matières et les coupes comptent autant que les couleurs.",
+   "daily_order": 3,
+   "is_premium": false
+  },
+  {
+   "id": "4e062e40-8708-59be-b1cc-9135281ad6c2",
+   "category": "soin_corps",
+   "title": "Une routine du soir en cinq minutes",
+   "content": "Le soir, la peau se répare : une routine courte et régulière suffit.\n• Démaquiller et nettoyer doucement, sans frotter.\n• Hydrater avec un soin adapté à votre peau.\n• Poser le téléphone un peu avant de dormir : le sommeil est le premier soin.\nÀ retenir : la régularité compte plus que le nombre de produits.",
+   "daily_order": 4,
+   "is_premium": false
+  },
+  {
+   "id": "90c3da9a-5e03-5a8f-80ab-543667e1765e",
+   "category": "bienseance",
+   "title": "L’art de la conversation : écouter d’abord",
+   "content": "Une conversation élégante commence par l’écoute.\n• Posez des questions ouvertes : « Qu’est-ce qui vous a amenée ici ? »\n• Laissez l’autre finir ses phrases, même si vous avez hâte de répondre.\n• Évitez de parler de vous plus que de l’autre.\nÀ retenir : on se souvient de qui nous a écoutés.",
+   "daily_order": 5,
+   "is_premium": false
+  },
+  {
+   "id": "8a98e539-c7ab-55b6-ac83-9bd19666e363",
+   "category": "art_table",
+   "title": "Tenir ses couverts et poser sa serviette",
+   "content": "Les gestes à table se remarquent sans qu’on y pense.\n• Pendant une pause, posez les couverts croisés sur l’assiette ; à la fin, parallèles.\n• Portez la fourchette à la bouche, et non la bouche vers l’assiette.\n• En quittant la table, laissez la serviette dépliée à gauche de l’assiette.\nÀ retenir : la discrétion est la meilleure des manières.",
+   "daily_order": 6,
+   "is_premium": false
+  },
+  {
+   "id": "e7675125-4906-58c7-8190-4429cfb187fd",
+   "category": "vestimentaire",
+   "title": "Nouer une écharpe : le nœud parisien",
+   "content": "Un nœud simple, chic et chaud.\n• Pliez l’écharpe en deux dans la longueur.\n• Posez-la autour du cou, la boucle d’un côté, les deux pans de l’autre.\n• Glissez les deux pans dans la boucle, puis ajustez sans serrer.\nÀ retenir : une matière naturelle (laine, cachemire, soie) tombe mieux et dure plus longtemps.",
+   "daily_order": 7,
+   "is_premium": false
+  },
+  {
+   "id": "af605a13-40c5-5a77-aa7f-1182162d2eae",
+   "category": "soin_corps",
+   "title": "Prendre soin de ses cheveux selon leur texture",
+   "content": "Chaque texture a ses besoins.\n• Cheveux bouclés et crépus : hydratation et nutrition, peu de shampoing, démêlage sur cheveux humides.\n• Cheveux fins : soins légers, rinçage soigné, pas d’excès d’huile.\n• Pour tous : limiter la chaleur et protéger les longueurs la nuit (taie en satin, foulard).\nÀ retenir : observez vos cheveux, ils vous disent ce dont ils ont besoin.",
+   "daily_order": 8,
+   "is_premium": false
+  },
+  {
+   "id": "11146a64-2b66-5b89-b8d8-df7618ef3bdc",
+   "category": "bienseance",
+   "title": "Remercier par écrit",
+   "content": "Un mot de remerciement écrit laisse une trace durable.\n• Envoyez-le dans les deux jours qui suivent l’attention reçue.\n• Soyez précise : nommez le cadeau ou le moment partagé.\n• Trois phrases suffisent : merci, ce que cela vous a apporté, un vœu pour la personne.\nÀ retenir : la gratitude exprimée nourrit les relations.",
+   "daily_order": 9,
+   "is_premium": false
+  },
+  {
+   "id": "36bb8973-be03-5da1-a888-54fce1d18aec",
+   "category": "art_table",
+   "title": "Recevoir chez soi sans stress",
+   "content": "Recevoir, c’est d’abord accueillir.\n• Préparez à l’avance un plat simple, que vous maîtrisez.\n• Mettez la table la veille si possible.\n• Accueillez vos invités vous-même, avec quelque chose à boire dès leur arrivée.\nÀ retenir : vos invités se souviendront de votre présence, pas de la perfection du repas.",
+   "daily_order": 10,
+   "is_premium": false
+  },
+  {
+   "id": "9fe061d1-2555-5742-947f-2b387df17d3d",
+   "category": "vestimentaire",
+   "title": "Bâtir une garde-robe capsule",
+   "content": "Moins de pièces, mieux choisies, toutes assorties.\n• Choisissez deux ou trois couleurs de base qui vont ensemble.\n• Privilégiez des coupes intemporelles et des matières de qualité.\n• Avant chaque achat, demandez-vous avec combien de pièces il s’accorde.\nÀ retenir : une garde-robe pensée simplifie les matins et respecte le budget.",
+   "daily_order": 11,
+   "is_premium": false
+  },
+  {
+   "id": "c7bb8b14-c2f4-5a00-84d1-6aef4e1c450e",
+   "category": "soin_corps",
+   "title": "L’hydratation commence dans le verre d’eau",
+   "content": "La peau, l’énergie et la concentration dépendent de l’eau.\n• Gardez une bouteille ou un verre à portée de main.\n• Buvez un verre au réveil et un à chaque repas.\n• Les tisanes et les fruits riches en eau comptent aussi.\nÀ retenir : prendre soin de soi passe par des gestes simples et répétés.",
+   "daily_order": 12,
+   "is_premium": false
+  }
+ ],
+ "languages": [
+  {
+   "id": "a2ae4f0d-0fc5-55b5-93ce-9c906173c61d",
+   "language_code": "en",
+   "cefr_level": "A1",
+   "title": "Se présenter",
+   "is_premium": false,
+   "audio_url": null,
+   "content_json": {
+    "intro": "Les premières phrases pour dire bonjour et faire connaissance en anglais."
+   },
+   "words": [
+    {
+     "id": "79a2faf4-af3c-5e09-a4db-17517539089a",
+     "term": "Hello",
+     "translation": "Bonjour",
+     "phonetic": "/həˈləʊ/",
+     "context_sentence": "Hello, I am Marie."
+    },
+    {
+     "id": "207e33cf-a76d-534a-8028-c72d5ada6435",
+     "term": "Thank you",
+     "translation": "Merci",
+     "phonetic": "/ˈθæŋk juː/",
+     "context_sentence": "Thank you for your help."
+    },
+    {
+     "id": "f04d0c51-0d6e-5858-ab1a-2ea43bab585a",
+     "term": "Please",
+     "translation": "S’il vous plaît",
+     "phonetic": "/pliːz/",
+     "context_sentence": "A glass of water, please."
+    },
+    {
+     "id": "06be69a8-99e3-5682-871d-536bc6be73cc",
+     "term": "Goodbye",
+     "translation": "Au revoir",
+     "phonetic": "/ɡʊdˈbaɪ/",
+     "context_sentence": "Goodbye, see you tomorrow."
+    },
+    {
+     "id": "eed1ca66-22a5-5dfc-82d1-91eab23b6b4e",
+     "term": "My name is",
+     "translation": "Je m’appelle",
+     "phonetic": null,
+     "context_sentence": "My name is Grace."
+    },
+    {
+     "id": "4229bc4c-9a51-5212-bcf8-a8f21e0af1f7",
+     "term": "Nice to meet you",
+     "translation": "Ravie de vous rencontrer",
+     "phonetic": null,
+     "context_sentence": "Nice to meet you, John."
+    },
+    {
+     "id": "c5135a92-3b81-5dbb-9a00-9c5e288b9305",
+     "term": "How are you?",
+     "translation": "Comment allez-vous ?",
+     "phonetic": null,
+     "context_sentence": "Hello Anna, how are you?"
+    },
+    {
+     "id": "a061c62e-55ef-5a40-95e0-968c7acfd479",
+     "term": "I'm fine",
+     "translation": "Je vais bien",
+     "phonetic": null,
+     "context_sentence": "I'm fine, thank you."
+    }
+   ]
+  },
+  {
+   "id": "fc5ff45a-4659-5ca0-823e-284e2532a0be",
+   "language_code": "en",
+   "cefr_level": "A1",
+   "title": "Au café",
+   "is_premium": false,
+   "audio_url": null,
+   "content_json": {
+    "intro": "Commander une boisson et demander l’addition avec assurance."
+   },
+   "words": [
+    {
+     "id": "a02640ff-09fd-5072-9136-f3641f408259",
+     "term": "Coffee",
+     "translation": "Café",
+     "phonetic": "/ˈkɒfi/",
+     "context_sentence": "A coffee, please."
+    },
+    {
+     "id": "6c5328e0-97c3-5ca4-9ae3-37390d65d239",
+     "term": "Tea",
+     "translation": "Thé",
+     "phonetic": "/tiː/",
+     "context_sentence": "I would like a tea."
+    },
+    {
+     "id": "75e9da6e-6666-5cf6-aa5b-67fb4e4fda63",
+     "term": "Water",
+     "translation": "Eau",
+     "phonetic": "/ˈwɔːtə/",
+     "context_sentence": "Can I have some water?"
+    },
+    {
+     "id": "260ff6a9-a0d1-5c14-9373-c576af526d68",
+     "term": "The bill",
+     "translation": "L’addition",
+     "phonetic": null,
+     "context_sentence": "Can I have the bill, please?"
+    },
+    {
+     "id": "613c1473-df1f-53ca-b0ea-b5063ab64822",
+     "term": "How much is it?",
+     "translation": "Combien ça coûte ?",
+     "phonetic": null,
+     "context_sentence": "How much is it?"
+    },
+    {
+     "id": "548a06d8-9875-5e1b-a491-6067c2054eed",
+     "term": "I would like",
+     "translation": "Je voudrais",
+     "phonetic": null,
+     "context_sentence": "I would like a croissant."
+    }
+   ]
+  },
+  {
+   "id": "057b7759-ab3b-55a0-88fa-b6fdf0907ba7",
+   "language_code": "en",
+   "cefr_level": "A2",
+   "title": "Raconter sa journée",
+   "is_premium": true,
+   "audio_url": null,
+   "content_json": {
+    "intro": "Parler de ses activités avec le passé simple anglais (prétérit)."
+   },
+   "words": [
+    {
+     "id": "8fb71e4f-ac45-5b12-9210-e77140f15e49",
+     "term": "Yesterday",
+     "translation": "Hier",
+     "phonetic": "/ˈjestədeɪ/",
+     "context_sentence": "Yesterday I went to the gym."
+    },
+    {
+     "id": "1e9bdc71-cea0-56c3-a848-6bfcc792f277",
+     "term": "Morning",
+     "translation": "Matin",
+     "phonetic": "/ˈmɔːnɪŋ/",
+     "context_sentence": "This morning I prayed."
+    },
+    {
+     "id": "e24ba255-b417-534d-a0d4-e9d7903690ca",
+     "term": "I worked",
+     "translation": "J’ai travaillé",
+     "phonetic": null,
+     "context_sentence": "I worked from home."
+    },
+    {
+     "id": "36eef244-b3e8-5b55-b0f3-ee5dfc9502e1",
+     "term": "I went",
+     "translation": "Je suis allée",
+     "phonetic": null,
+     "context_sentence": "I went to church on Sunday."
+    },
+    {
+     "id": "d470e74c-4f47-5139-aca2-76021a147021",
+     "term": "Then",
+     "translation": "Ensuite",
+     "phonetic": "/ðen/",
+     "context_sentence": "Then I read a book."
+    },
+    {
+     "id": "5d50bcd2-b5b7-556f-8898-a523ccb42857",
+     "term": "Tired",
+     "translation": "Fatiguée",
+     "phonetic": "/ˈtaɪəd/",
+     "context_sentence": "I was tired but happy."
+    }
+   ]
+  },
+  {
+   "id": "fce0da80-86fb-5502-ae5f-d09324af4d36",
+   "language_code": "fr",
+   "cefr_level": "A1",
+   "title": "Introducing yourself",
+   "is_premium": false,
+   "audio_url": null,
+   "content_json": {
+    "intro": "Your first French phrases to greet people and get acquainted."
+   },
+   "words": [
+    {
+     "id": "5c06da31-60ad-5eac-9312-e28bee9f3bad",
+     "term": "Bonjour",
+     "translation": "Hello",
+     "phonetic": "/bɔ̃.ʒuʁ/",
+     "context_sentence": "Bonjour, je suis Marie."
+    },
+    {
+     "id": "ab65a748-69eb-547e-a8c0-dd62fd2b0537",
+     "term": "Merci",
+     "translation": "Thank you",
+     "phonetic": "/mɛʁ.si/",
+     "context_sentence": "Merci pour votre aide."
+    },
+    {
+     "id": "0d190a4c-dc1f-5231-88d8-84009204a751",
+     "term": "S’il vous plaît",
+     "translation": "Please",
+     "phonetic": "/sil vu plɛ/",
+     "context_sentence": "Un verre d’eau, s’il vous plaît."
+    },
+    {
+     "id": "46ad36ea-2346-5aca-bd8e-6b86f14d4a20",
+     "term": "Au revoir",
+     "translation": "Goodbye",
+     "phonetic": "/o ʁə.vwaʁ/",
+     "context_sentence": "Au revoir, à demain."
+    },
+    {
+     "id": "406ad29b-58f9-570c-a441-36eae7f51dcd",
+     "term": "Je m’appelle",
+     "translation": "My name is",
+     "phonetic": "/ʒə ma.pɛl/",
+     "context_sentence": "Je m’appelle Grace."
+    },
+    {
+     "id": "31617e06-0873-556b-b206-dbafe125c67c",
+     "term": "Enchantée",
+     "translation": "Nice to meet you",
+     "phonetic": "/ɑ̃.ʃɑ̃.te/",
+     "context_sentence": "Enchantée, Jean."
+    },
+    {
+     "id": "efce7916-e779-5e6b-bd03-76c83aee8be1",
+     "term": "Comment allez-vous ?",
+     "translation": "How are you?",
+     "phonetic": null,
+     "context_sentence": "Bonjour Anna, comment allez-vous ?"
+    },
+    {
+     "id": "d31b493f-07fa-5310-90e0-09b90bc05e50",
+     "term": "Je vais bien",
+     "translation": "I'm fine",
+     "phonetic": null,
+     "context_sentence": "Je vais bien, merci."
+    }
+   ]
+  },
+  {
+   "id": "f99e1e44-12e8-5488-aeed-958943ce0ec8",
+   "language_code": "fr",
+   "cefr_level": "A1",
+   "title": "At the café",
+   "is_premium": false,
+   "audio_url": null,
+   "content_json": {
+    "intro": "Order a drink and ask for the bill with confidence."
+   },
+   "words": [
+    {
+     "id": "0322b822-e972-5bda-8d80-47e68e6dbebd",
+     "term": "Un café",
+     "translation": "A coffee",
+     "phonetic": "/œ̃ ka.fe/",
+     "context_sentence": "Un café, s’il vous plaît."
+    },
+    {
+     "id": "01bbfb86-b366-594b-bc2e-578d0658b4e6",
+     "term": "Un thé",
+     "translation": "A tea",
+     "phonetic": "/œ̃ te/",
+     "context_sentence": "Je voudrais un thé."
+    },
+    {
+     "id": "614365ef-600b-56c0-88f0-c2af00a12f75",
+     "term": "De l’eau",
+     "translation": "Some water",
+     "phonetic": "/də lo/",
+     "context_sentence": "Je peux avoir de l’eau ?"
+    },
+    {
+     "id": "ec022114-8f36-595b-a58e-a4d50d4db60f",
+     "term": "L’addition",
+     "translation": "The bill",
+     "phonetic": "/la.di.sjɔ̃/",
+     "context_sentence": "L’addition, s’il vous plaît."
+    },
+    {
+     "id": "896ff0b5-23a4-5dd5-baeb-2c1a022763e5",
+     "term": "Combien ?",
+     "translation": "How much?",
+     "phonetic": "/kɔ̃.bjɛ̃/",
+     "context_sentence": "Combien ça coûte ?"
+    },
+    {
+     "id": "8d571ae7-3476-5902-bc4e-bcc7c4081e1e",
+     "term": "Je voudrais",
+     "translation": "I would like",
+     "phonetic": "/ʒə vu.dʁɛ/",
+     "context_sentence": "Je voudrais un croissant."
+    }
+   ]
+  },
+  {
+   "id": "09753ae2-d36c-55fb-b5c8-14133f928f25",
+   "language_code": "fr",
+   "cefr_level": "A2",
+   "title": "Telling your day",
+   "is_premium": true,
+   "audio_url": null,
+   "content_json": {
+    "intro": "Talk about your activities with the French past tense (passé composé)."
+   },
+   "words": [
+    {
+     "id": "79caa699-5d4f-5b41-8287-e6050e11fb20",
+     "term": "Hier",
+     "translation": "Yesterday",
+     "phonetic": "/jɛʁ/",
+     "context_sentence": "Hier, je suis allée à la salle de sport."
+    },
+    {
+     "id": "d323beb6-2422-5a82-aaa9-3bc41ac6c1bf",
+     "term": "Le matin",
+     "translation": "In the morning",
+     "phonetic": "/lə ma.tɛ̃/",
+     "context_sentence": "Le matin, je prie."
+    },
+    {
+     "id": "ec81ee14-ca0d-5e43-b0a7-9335b7fa725d",
+     "term": "J’ai travaillé",
+     "translation": "I worked",
+     "phonetic": "/ʒe tʁa.va.je/",
+     "context_sentence": "J’ai travaillé à la maison."
+    },
+    {
+     "id": "d48818a6-7eaa-542b-94d2-4a3eedad65b8",
+     "term": "Je suis allée",
+     "translation": "I went",
+     "phonetic": null,
+     "context_sentence": "Je suis allée à l’église dimanche."
+    },
+    {
+     "id": "0e4e77df-f2a5-5561-8738-bb1565a4dc02",
+     "term": "Ensuite",
+     "translation": "Then",
+     "phonetic": "/ɑ̃.sɥit/",
+     "context_sentence": "Ensuite, j’ai lu un livre."
+    },
+    {
+     "id": "7363c50c-070d-5377-bfd7-af04b7668066",
+     "term": "Fatiguée",
+     "translation": "Tired",
+     "phonetic": "/fa.ti.ɡe/",
+     "context_sentence": "J’étais fatiguée mais heureuse."
+    }
+   ]
+  }
+ ],
+ "books": [
+  {
+   "id": "8dfeadcd-7eeb-529c-ab4a-ab515892edcc",
+   "title": "L’Imitation de Jésus-Christ",
+   "author": "Thomas a Kempis (attribuée), XVe siècle",
+   "is_premium": true,
+   "summary": "Un classique de la spiritualité chrétienne, en quatre livres, qui invite à une vie intérieure simple, humble et tournée vers le Christ.",
+   "key_points": [
+    "La vraie grandeur se trouve dans l’humilité, et non dans le savoir ou l’apparence.",
+    "La vie intérieure se nourrit du silence, de la prière et du détachement des choses passagères.",
+    "Les épreuves peuvent devenir un chemin de croissance lorsqu’on les vit avec confiance."
+   ],
+   "takeaways": [
+    "Prendre chaque jour un moment de silence intérieur.",
+    "Préférer servir plutôt qu’être remarquée."
+   ],
+   "debate_topics": [
+    "Le détachement prôné par le livre est-il compatible avec l’ambition professionnelle d’aujourd’hui ?"
+   ],
+   "current_events_link": "À l’heure des notifications permanentes, le livre résonne comme un plaidoyer pour l’attention et le silence."
+  },
+  {
+   "id": "32c61962-a124-5b97-a232-d45f4952d325",
+   "title": "Lettres à un jeune poète",
+   "author": "Rainer Maria Rilke, 1929 (posthume)",
+   "is_premium": true,
+   "summary": "Dix lettres adressées à un jeune homme qui doutait de sa vocation : un appel à la patience, à la solitude féconde et à l’écoute de soi.",
+   "key_points": [
+    "Chercher en soi-même la nécessité de ce que l’on veut accomplir.",
+    "Accepter la solitude comme un espace où l’on grandit.",
+    "Être patient avec ce qui n’est pas encore résolu, et apprendre à aimer les questions elles-mêmes."
+   ],
+   "takeaways": [
+    "Avant de se lancer, se demander : est-ce que je le ferais même sans être vue ?",
+    "Laisser du temps au temps dans ses projets."
+   ],
+   "debate_topics": [
+    "Faut-il toujours suivre sa vocation, même au prix de la sécurité ?"
+   ],
+   "current_events_link": "Une lecture précieuse face à la pression de réussir vite et de tout montrer en ligne."
+  }
+ ]
+}

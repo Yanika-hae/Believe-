@@ -8,6 +8,7 @@ import { getSupabase } from '../../infra/supabase'
 import { StateView } from '../../components/ui/kit'
 import { getCloudProfile } from '../auth/profile'
 import { AdminAction } from '../../../supabase/functions/_shared/admin.ts'
+import { ContentTab } from './ContentTab'
 import { PriceTier, Season, SEASON_LABEL, TIER_LABEL, ShoppingItem } from '../shopping/catalog'
 
 const Metrics = z.object({
@@ -160,18 +161,19 @@ function ShoppingTab() {
 export default function AdminPage({ account }: P) {
   const uid = account?.session?.user.id ?? null
   const admin = useIsAdmin(uid)
-  const [tab, setTab] = useState<'metrics' | 'users' | 'shopping'>('metrics')
+  const [tab, setTab] = useState<'metrics' | 'users' | 'shopping' | 'content'>('metrics')
   if (!uid || admin.isPending) return <><h1>Back-Office</h1>{uid ? <StateView status="loading" /> : <p className="mut">Accès réservé.</p>}</>
   if (!admin.data) return <><h1>Back-Office</h1><p className="mut">Accès réservé.</p></>
   return (
     <>
       <h1>Back-Office</h1>
       <div className="chips" role="tablist" aria-label="Section">
-        {([['metrics', 'Métriques'], ['users', 'Utilisateurs'], ['shopping', 'Contenus Shopping']] as const).map(([k, l]) => <button key={k} role="tab" aria-selected={tab === k} className="chip" aria-pressed={tab === k} onClick={() => setTab(k)}>{l}</button>)}
+        {([['metrics', 'Métriques'], ['users', 'Utilisateurs'], ['shopping', 'Contenus Shopping'], ['content', 'Bibliothèque et écoutes']] as const).map(([k, l]) => <button key={k} role="tab" aria-selected={tab === k} className="chip" aria-pressed={tab === k} onClick={() => setTab(k)}>{l}</button>)}
       </div>
       {tab === 'metrics' && <MetricsTab />}
       {tab === 'users' && <UsersTab />}
       {tab === 'shopping' && <ShoppingTab />}
+      {tab === 'content' && <ContentTab />}
     </>
   )
 }

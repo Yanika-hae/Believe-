@@ -13,6 +13,7 @@ export const CloudProfile = z.object({
   pro_trial_ends_at: z.string().nullable(),
   is_migrated: z.boolean(),
   role: z.enum(['user', 'admin']).default('user'),
+  referral_code: z.string().nullable().default(null),
 })
 export type CloudProfile = z.infer<typeof CloudProfile>
 
@@ -20,10 +21,12 @@ export const ProfilePatch = z.object({
   full_name: z.string().trim().min(1).max(120).nullable().optional(),
   language: z.enum(['fr', 'en']).optional(),
   goal: z.enum(['elegance', 'discipline', 'sport', 'spiritualite']).nullable().optional(),
+  /** Profil corps et cheveux (Art. 9) : accepté par la base seulement avec le consentement « body_hair ». */
+  body_hair_profile_json: z.record(z.string().max(40)).optional(),
 }).strict()
 export type ProfilePatch = z.infer<typeof ProfilePatch>
 
-const COLUMNS = 'id, email, full_name, language, goal, subscription_tier, pro_trial_ends_at, is_migrated, role'
+const COLUMNS = 'id, email, full_name, language, goal, subscription_tier, pro_trial_ends_at, is_migrated, role, referral_code'
 
 export async function getCloudProfile(sb: SupabaseClient, uid: string): Promise<CloudProfile | null> {
   const { data, error } = await sb.from('profiles').select(COLUMNS).eq('id', uid).maybeSingle()

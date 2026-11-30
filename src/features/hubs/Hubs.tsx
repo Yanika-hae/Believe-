@@ -2,7 +2,7 @@
 // Les entrées des lots suivants sont visibles mais marquées « Bientôt », sans lien mort.
 import { useTranslation } from 'react-i18next'
 import type { LucideIcon } from 'lucide-react'
-import { BookOpen, Camera, CalendarDays, ChefHat, Dumbbell, HeartPulse, Languages, Mic, MessagesSquare, Music, NotebookPen, Puzzle, Share2, Shirt, Gem, Users } from 'lucide-react'
+import { BookOpen, Camera, CalendarDays, ChefHat, Dumbbell, HeartPulse, Languages, Mic, MessagesSquare, Music, NotebookPen, Puzzle, Share2, Sparkles, Shirt, Gem, Users } from 'lucide-react'
 import { Icon } from '../../components/ui/kit'
 
 type Tone = 'violet' | 'amber' | 'emerald' | 'coral' | 'ocean' | 'rose' | 'indigo' | 'gold'
@@ -14,8 +14,8 @@ export const HUBS: Record<Pillar, Entry[]> = {
     { key: 'library', icon: BookOpen, href: '#/12', tone: 'amber' },
     { key: 'eloquence', icon: Mic, href: '#/13', tone: 'indigo' },
     { key: 'media', icon: Music, href: '#/10', tone: 'violet' },
-    { key: 'elegance', icon: Gem, href: null, tone: 'rose' },
-    { key: 'languages', icon: Languages, href: null, tone: 'ocean' },
+    { key: 'elegance', icon: Gem, href: '#/elegance', tone: 'rose' },
+    { key: 'languages', icon: Languages, href: '#/langues', tone: 'ocean' },
   ],
   lifestyle: [
     { key: 'recipes', icon: ChefHat, href: '#/recettes', tone: 'coral' },
@@ -27,6 +27,7 @@ export const HUBS: Record<Pillar, Entry[]> = {
     { key: 'notes', icon: NotebookPen, href: '#/11', tone: 'indigo' },
   ],
   community: [
+    { key: 'evolution', icon: Sparkles, href: '#/evolution', tone: 'gold' },
     { key: 'share', icon: Share2, href: '#/5/partage', tone: 'violet' },
     { key: 'friends', icon: Users, href: null, tone: 'emerald' },
     { key: 'messages', icon: MessagesSquare, href: null, tone: 'ocean' },

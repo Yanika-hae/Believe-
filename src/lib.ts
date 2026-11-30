@@ -54,6 +54,15 @@ export interface State {
   calm?: string[]
   /** Trois rappels quotidiens des habitudes (08 h, 13 h, 20 h) : activés ou non, dernier créneau donné (« AAAA-MM-JJ@H »). */
   nudge?: { on: boolean; last: string | null }
+  /** Académie Élégance : leçons terminées (identifiant → jour). */
+  eleg?: { done: Record<string, string> }
+  /** Profil soin facultatif (consentement « corps et cheveux » requis). */
+  bodyHair?: { skin: 'seche' | 'mixte' | 'grasse' | 'sensible' | 'normale'; hair: 'raides' | 'ondules' | 'boucles' | 'crepus'; goal: 'eclat' | 'hydratation' | 'pousse' | 'simplicite' }
+  /** Académie Langues : langue étudiée, leçons terminées, révisions espacées (mot → boîte de Leitner et prochaine date). */
+  lang?: { target: 'en' | 'fr'; done: Record<string, string> }
+  srs?: Record<string, { b: number; due: string }>
+  /** Bibliothèque, offre gratuite : fiche débloquée ce mois-ci. */
+  libUnlock?: { month: string; id: string }
   /** Liste de courses (Espace Courses) : gardée sur l'appareil. */
   groceries?: { id: string; t: string; done: boolean }[]
   v: 2; profile: Profile | null; habits: Habit[]; checks: Record<string, string[]>; weekStart: string | null
@@ -159,6 +168,11 @@ const schema = V.obj({
   settings: V.obj({ theme: V.lit('auto', 'light', 'dark', 'oled'), motion: V.lit('auto', 'reduced'), haptics: V.bool, sounds: V.bool, remind: V.lit(0, 10, 30, 60, 120) }),
   ui: V.obj({ onboard: V.bool, verseDay: V.nul(V.day), covers: V.bool, goal: V.opt(V.lit('elegance', 'discipline', 'sport', 'spiritualite')), lionStage: V.opt(V.int(0, 4)), lionName: V.opt(V.pat(/^[\p{L}][\p{L} '’-]{0,19}$/u, 20)), growSeen: V.opt(V.day), growXp: V.opt(V.int(0, 10_000_000)) }),
   calm: V.opt(V.arr(V.day, 400)),
+  eleg: V.opt(V.obj({ done: V.rec(V.day, 500, /^[0-9a-f-]{36}$/) })),
+  bodyHair: V.opt(V.obj({ skin: V.lit('seche', 'mixte', 'grasse', 'sensible', 'normale'), hair: V.lit('raides', 'ondules', 'boucles', 'crepus'), goal: V.lit('eclat', 'hydratation', 'pousse', 'simplicite') })),
+  lang: V.opt(V.obj({ target: V.lit('en', 'fr'), done: V.rec(V.day, 2000, /^[0-9a-f-]{36}$/) })),
+  libUnlock: V.opt(V.obj({ month: V.pat(/^\d{4}-\d{2}$/, 7), id: V.pat(/^[0-9a-f-]{36}$/, 36) })),
+  srs: V.opt(V.rec(V.obj({ b: V.int(1, 6), due: V.day }), 20000, /^[0-9a-f-]{36}$/)),
   groceries: V.opt(V.arr(V.obj({ id: V.str(80, 1), t: V.str(120, 1), done: V.bool }), 300)),
   nudge: V.opt(V.obj({ on: V.bool, last: V.nul(V.pat(/^\d{4}-\d{2}-\d{2}@\d{1,2}$/, 20)) })),
   art9: V.opt(V.strict({
@@ -195,7 +209,8 @@ export function convert(o: unknown): { s: State | null; err: string | null } {
   if (o.art9 !== undefined) out.art9 = o.art9
   if (o.calm !== undefined) out.calm = o.calm
   if (o.nudge !== undefined) out.nudge = o.nudge
-  if (o.groceries !== undefined) out.groceries = o.groceries // champ facultatif (absent de DEF) : conservé tel quel, validé par le schéma
+  if (o.groceries !== undefined) out.groceries = o.groceries
+  for (const k of ['eleg', 'bodyHair', 'lang', 'srs', 'libUnlock'] as const) if (o[k] !== undefined) out[k] = o[k] // champ facultatif (absent de DEF) : conservé tel quel, validé par le schéma
   for (const k of NEST) if (V.isObj(o[k])) out[k] = { ...(base[k] as object), ...(o[k] as object) }
   if (o.v === 1 || V.isObj(out.profile)) out.ui = { ...(out.ui as object), onboard: true } // données existantes (ancienne version, import, profil déjà rempli) : pas d'accueil guidé
   if (Array.isArray(out.habits)) out.habits = JSON.parse(JSON.stringify(out.habits)) // copie : le document d'origine n'est jamais modifié
