@@ -10,7 +10,7 @@ export const fr = {
       title: 'Académie', lead: 'Apprendre, chaque jour, avec élégance.',
       library: { t: 'Bibliothèque', d: 'Fiches de lecture, points clés et axes de débat' },
       eloquence: { t: 'Éloquence et quiz', d: 'Exercices du jour, quiz et improvisation' },
-      media: { t: 'Élan, Louange & Podcasts', d: 'Louange, danse et podcasts inspirants' },
+      media: { t: 'Élan, Louange & Podcasts', d: 'Louange, danse, podcasts, métiers, débats et actualité' },
       elegance: { t: 'Élégance & Soins', d: 'La leçon du jour : bienséance, art de la table, style' },
       languages: { t: 'Langues & Vocabulaire', d: 'Du niveau A1 au C2, à votre rythme' },
     },
@@ -45,6 +45,7 @@ export const fr = {
     idle_welcome: '{{name}} vous salue.', success_habit: '{{name}} célèbre votre réussite.',
     soft_encouragement: '{{name}} vous encourage avec douceur.', focus_academy: '{{name}} est concentrée avec vous.',
     rest_evening: '{{name}} se repose : belle soirée.',
+    dance: '{{name}} danse de joie.', love: '{{name}} vous envoie de l’amour.', surprised: '{{name}} est toute surprise.', proud: '{{name}} est fière de vous.', wink: '{{name}} vous fait un clin d’œil.',
     greet: { morning: 'Bonjour', afternoon: 'Bon après-midi', evening: 'Bonsoir' },
     line: {
       idle_welcome: 'Une journée de plus pour avancer, pas à pas.',

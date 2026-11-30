@@ -9,7 +9,7 @@ import { getSupabase } from '../../infra/supabase'
 import { InfoButton } from '../../components/ui/kit'
 import { BOOKS, Book } from '../academy/content'
 
-const Row = z.object({ id: z.string().uuid(), title: z.string(), author: z.string(), summary: z.string(), key_points_json: z.array(z.string()), takeaways_json: z.array(z.string()), debate_topics_json: z.array(z.string()), quotes_json: z.array(z.object({ text: z.string(), source: z.string() })).default([]), current_events_link: z.string().nullable(), is_premium: z.boolean() })
+const Row = z.object({ id: z.string().uuid(), title: z.string(), author: z.string(), domain: z.string().default('Culture générale'), summary: z.string(), key_points_json: z.array(z.string()), takeaways_json: z.array(z.string()), debate_topics_json: z.array(z.string()), quotes_json: z.array(z.object({ text: z.string(), source: z.string() })).default([]), current_events_link: z.string().nullable(), is_premium: z.boolean() })
 
 /** Catalogue : fiches intégrées à l'application, complétées par celles publiées depuis le Back-Office (même identifiant = la version en ligne l'emporte). */
 function useCatalog(signed: boolean) {
@@ -17,7 +17,7 @@ function useCatalog(signed: boolean) {
     queryKey: ['library-books'], enabled: signed,
     queryFn: async () => {
       const sb = getSupabase(); if (!sb) return []
-      const { data, error } = await sb.from('library_books').select('id, title, author, summary, key_points_json, takeaways_json, debate_topics_json, quotes_json, current_events_link, is_premium').order('created_at', { ascending: false }).limit(200)
+      const { data, error } = await sb.from('library_books').select('id, title, author, domain, summary, key_points_json, takeaways_json, debate_topics_json, quotes_json, current_events_link, is_premium').order('created_at', { ascending: false }).limit(200)
       if (error) throw new Error('library')
       return z.array(Row).parse(data).map(r => Book.parse({ ...r, key_points: r.key_points_json, takeaways: r.takeaways_json, debate_topics: r.debate_topics_json, quotes: r.quotes_json }))
     },
@@ -51,7 +51,9 @@ function Online(p: P) {
 
 function Shelf({ S, upd, account, ent, paywall, books }: P & { books: readonly Book[] }) {
   const signed = !!account?.session
-  const [open, setOpen] = useState<string | null>(null)
+  const [open, setOpen] = useState<string | null>(null), [dom, setDom] = useState<string>('Tous')
+  const domains = ['Tous', ...[...new Set(books.map(b => b.domain))].sort((a, b) => a.localeCompare(b, 'fr'))]
+  const shown = dom === 'Tous' ? books : books.filter(b => b.domain === dom)
   const month = today().slice(0, 7), unlocked = S.libUnlock?.month === month ? S.libUnlock.id : null
   const gated = !!account?.available && !!ent && !!paywall && !ent.isPro && (ent.status === 'ready' || ent.status === 'signed_out')
   const read = async (b: Book) => {
@@ -68,14 +70,15 @@ function Shelf({ S, upd, account, ent, paywall, books }: P & { books: readonly B
   return (
     <section aria-label="Fiches de lecture">
       <div className="ti"><h2>Fiches de lecture</h2>
-        <InfoButton topic="Fiches de lecture"><p>Des fiches rédigées pour Believe : l’essentiel du livre, les points clés, ce qu’il faut retenir, des axes de débat et un lien avec l’actualité.</p><p>Offre gratuite : une fiche à débloquer chaque mois. Believe Pro : toutes les fiches.</p></InfoButton>
+        <InfoButton topic="Fiches de lecture"><p>Des fiches rédigées pour Believe, dans tous les domaines et corps de métier (santé, droit, éducation, économie, management, agriculture, arts, communication, sciences, gastronomie, spiritualité…) : l’essentiel du livre, les points clés, ce qu’il faut retenir, des axes de débat et un lien avec l’actualité.</p><p>Offre gratuite : une fiche à débloquer chaque mois. Believe Pro : toutes les fiches.</p></InfoButton>
       </div>
+      <div className="chips wrap" role="group" aria-label="Domaine ou métier">{domains.map(x => <button key={x} className="chip" aria-pressed={dom === x} onClick={() => setDom(x)}>{x}</button>)}</div>
       <ul className="th">
-        {books.map(b => (
+        {shown.map(b => (
           <li key={b.id} style={{ display: 'block' }}>
             <div className="card book">
               <h3>{b.title}</h3>
-              <p className="mut">{b.author}{b.is_premium && gated ? (unlocked === b.id ? ' · fiche du mois' : ' · Believe Pro') : ''}</p>
+              <p className="mut"><span className="chip-dom">{b.domain}</span> {b.author}{b.is_premium && gated ? (unlocked === b.id ? ' · fiche du mois' : ' · Believe Pro') : ''}</p>
               <button className="btn alt" aria-expanded={open === b.id} onClick={() => void read(b)}>{open === b.id ? 'Refermer la fiche' : 'Lire la fiche'}</button>
               {open === b.id && <BookFiche b={b} />}
             </div>

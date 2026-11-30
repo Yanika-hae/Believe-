@@ -16,7 +16,7 @@ describe('Moment de célébration', () => {
     render(<LionMoment />)
     act(() => { celebrateDay('2026-11-30') })
     expect(screen.getByText(/Journée complète/)).toBeTruthy()
-    expect(screen.getByRole('img', { name: /célèbre/ })).toBeTruthy()
+    expect(screen.getByRole('img', { name: /danse de joie/ })).toBeTruthy()
     act(() => { screen.getByRole('button', { name: 'Continuer' }).click() })
     act(() => { celebrateDay('2026-11-30') })
     expect(screen.queryByText(/Journée complète/)).toBeNull()

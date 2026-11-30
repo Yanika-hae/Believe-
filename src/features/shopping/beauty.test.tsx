@@ -41,7 +41,7 @@ describe('Ma liste', () => {
 
 describe('Citations dans les fiches', () => {
   it('chaque fiche a ses citations sourcées, affichées dans la fiche', () => {
-    expect(BOOKS.length).toBeGreaterThanOrEqual(7)
+    expect(BOOKS.length).toBeGreaterThanOrEqual(20); expect(new Set(BOOKS.map(b => b.domain)).size).toBeGreaterThanOrEqual(15)
     expect(BOOKS.every(b => b.quotes.length > 0 && b.quotes.every(q => q.source.length > 0))).toBe(true)
     render(<BookFiche b={BOOKS.find(b => b.title === 'Le livre des Proverbes')!} />)
     expect(screen.getByRole('heading', { name: 'Citations à retenir' })).toBeTruthy()
@@ -50,7 +50,7 @@ describe('Citations dans les fiches', () => {
   })
   it('Back-Office : « texte — source », la source est exigée', () => {
     expect(quotesOf('« Aimer, c’est tout donner. » — Thérèse de Lisieux')).toEqual([{ text: 'Aimer, c’est tout donner.', source: 'Thérèse de Lisieux' }])
-    const base = { title: 'Titre', author: 'Auteur', summary: 'Un résumé suffisamment long pour être utile.', key_points_json: ['a'], takeaways_json: ['b'], debate_topics_json: [], current_events_link: null, is_premium: true }
+    const base = { title: 'Titre', author: 'Auteur', domain: 'Droit et justice', summary: 'Un résumé suffisamment long pour être utile.', key_points_json: ['a'], takeaways_json: ['b'], debate_topics_json: [], current_events_link: null, is_premium: true }
     expect(BookForm.safeParse({ ...base, quotes_json: quotesOf('Sans source') }).success).toBe(false)
     expect(BookForm.safeParse({ ...base, quotes_json: quotesOf('Texte — Source') }).success).toBe(true)
   })

@@ -9,6 +9,7 @@ import PrayerWall from './Prayers'
 import { LionSays, lionStateFor } from './components/ui/Lion'
 import { lionNameOf, nextStep, xpFrom } from './features/lioness/growth'
 import { DailyGrowth, JourneySheet } from './features/lioness/Journey'
+import { useLionLife } from './features/lioness/life'
 import { homeMoment, line } from './features/lioness/voice'
 import { addD, iso, streak } from './lib'
 import { StepsCard, TodayHabits } from './features/steps/StepsCards'
@@ -31,10 +32,11 @@ function LionHero({ S, upd }: { S: State; upd: P['upd'] }) {
   const calm = (S.calm ?? []).includes(k)
   const state = lionStateFor({ hour: now.getHours(), done, total: S.habits.length, missedYesterday: past.length > 0 && !(S.checks[y] ?? []).length, calm })
   const moment = homeMoment({ hour: now.getHours(), done, total: S.habits.length, streak: best, calm, daysAway, firstDay: past.length === 0 && done === 0 && S.archives.length === 0 })
+  const life = useLionLife(moment === 'streak_risk' ? 'soft_encouragement' : state)
   const g = nextStep(xpFrom(S)), name = lionNameOf(S)
   return (
     <>
-      <LionSays state={moment === 'streak_risk' ? 'soft_encouragement' : state} size={104} stage={g.stage} onOpen={() => setOpen(true)} label={'Voir le chemin de ' + name}>
+      <LionSays state={life.state} size={104} stage={g.stage} onOpen={() => { life.poke('love'); setOpen(true) }} label={'Voir le chemin de ' + name}>
         {line(moment, k, { n: best, me: lionNameOf(S) })}
       </LionSays>
       <DailyGrowth S={S} upd={upd} onOpen={() => setOpen(true)} />

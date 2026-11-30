@@ -18,6 +18,12 @@ export const ytId = (s: string): string | null => {
 }
 export const ytQuery = (kind: Kind, f: string, text: string) => [kind === 'danse' ? f + ' danse' : 'louange ' + f, text.trim()].filter(Boolean).join(' ').slice(0, 100)
 /** Lecteur intégré sans cookies de suivi ; l'identifiant est validé avant toute construction d'adresse. */
+const LIST = /^(UU|PL)[A-Za-z0-9_-]{16,40}$/
+/** Lecteur d'une liste officielle (dernières vidéos d'une chaîne ou playlist) : la liste est validée avant toute construction d'adresse. */
+export const embedList = (list: string, auto: boolean) => {
+  if (!LIST.test(list)) throw new Error('liste invalide')
+  return 'https://www.youtube-nocookie.com/embed/videoseries?list=' + list + '&rel=0&playsinline=1' + (auto ? '&autoplay=1' : '')
+}
 export const embed = (id: string, auto: boolean) => {
   if (!ID.test(id)) throw new Error('identifiant invalide')
   return 'https://www.youtube-nocookie.com/embed/' + id + '?rel=0&playsinline=1' + (auto ? '&autoplay=1' : '')

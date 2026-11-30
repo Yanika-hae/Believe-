@@ -2,7 +2,9 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { act, cleanup, render, screen } from '@testing-library/react'
 import { DEF, addD, iso, today } from '../../lib'
-import { Lion, LION_STATES } from '../../components/ui/Lion'
+import { Lion, LION_EMOTIONS, LION_STATES } from '../../components/ui/Lion'
+import { useLionLife } from './life'
+import { renderHook } from '@testing-library/react'
 import { LionMoment, celebrateLevel, lionSay } from '../../components/ui/LionMoment'
 import { STAGES, cleanLionName, domainXp, nextStep, stageOf, xpFrom } from './growth'
 import { DailyGrowth } from './Journey'
@@ -87,5 +89,28 @@ describe('Interventions', () => {
     render(<LionMoment />)
     act(() => { celebrateLevel(4) })
     expect(screen.getByText('Je grandis grâce à toi !')).toBeTruthy(); expect(screen.getByText(/Esther, le courage d’une reine/)).toBeTruthy()
+  })
+})
+
+describe('Mascotte vivante', () => {
+  it('5 émotions en plus des 5 humeurs, chacune avec son libellé (prénom) et sa chorégraphie', () => {
+    expect(LION_EMOTIONS).toEqual(['dance', 'love', 'surprised', 'proud', 'wink'])
+    for (const st of LION_EMOTIONS) {
+      const { container, unmount } = render(<Lion state={st} stage={2} />)
+      expect(screen.getByRole('img').getAttribute('aria-label')).toMatch(/^Grâce /)
+      expect(container.querySelector('svg')?.getAttribute('class')).toContain('lion--' + st)
+      unmount()
+    }
+    const { container } = render(<Lion state="love" />); expect(container.querySelector('.lion-loveeyes')).toBeTruthy()
+  })
+  it('émotions spontanées de temps en temps, retour à l’humeur du moment ; jamais pendant le sommeil', () => {
+    vi.useFakeTimers()
+    const { result, rerender } = renderHook(({ b }) => useLionLife(b, { every: [1000, 1000], hold: 500 }), { initialProps: { b: 'idle_welcome' as const } as { b: 'idle_welcome' | 'rest_evening' } })
+    expect(result.current.state).toBe('idle_welcome')
+    act(() => { vi.advanceTimersByTime(1000) }); expect(result.current.state).not.toBe('idle_welcome')
+    act(() => { vi.advanceTimersByTime(500) }); expect(result.current.state).toBe('idle_welcome')
+    rerender({ b: 'rest_evening' }); act(() => { vi.advanceTimersByTime(5000) }); expect(result.current.state).toBe('rest_evening')
+    act(() => { result.current.poke('love') }); expect(result.current.state).toBe('love')
+    vi.useRealTimers()
   })
 })

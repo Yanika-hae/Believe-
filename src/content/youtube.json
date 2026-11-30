@@ -1,5 +1,5 @@
 {
-  "_note": "Sélection Believe : uniquement des vidéos publiées par les artistes, ministères ou créatrices eux-mêmes (clips officiels, chaînes officielles). Lecture par le lecteur intégré officiel de YouTube (youtube-nocookie.com) : aucun téléchargement ni réhébergement. Une vidéo retirée par son auteur s'affiche « indisponible » dans le lecteur : la retirer de cette liste.",
+  "_note": "Sélection Believe : uniquement des vidéos publiées par les artistes, ministères ou créatrices eux-mêmes (clips officiels, chaînes officielles). Lecture par le lecteur intégré officiel de YouTube (youtube-nocookie.com) : aucun téléchargement ni réhébergement. Une vidéo retirée par son auteur s'affiche « indisponible » dans le lecteur : la retirer de cette liste. Les « chaînes » (channels) intègrent la liste des dernières vidéos d'une chaîne officielle (playlist « UU… » = toutes ses mises en ligne) ou une playlist officielle : le contenu reste à jour sans intervention.",
   "items": [
     {
       "id": "NM-eXztJFc4",
@@ -104,6 +104,62 @@
       "type": "elan",
       "lang": "fr",
       "title": "Vivre avec courage (1/2) : 2 minutes",
+      "by": "Joyce Meyer Ministries Français"
+    }
+  ],
+  "channels": [
+    {
+      "list": "UUCCPCZNChQdGa9EkATeye4g",
+      "type": "actualite",
+      "title": "Le journal du monde",
+      "by": "FRANCE 24 (chaîne officielle)"
+    },
+    {
+      "list": "UUYpRDnhk5H8h16jpS84uqsA",
+      "type": "actualite",
+      "title": "Comprendre l’actualité",
+      "by": "Le Monde (chaîne officielle)"
+    },
+    {
+      "list": "UUAcAnMF0OrCtUep3Y4M-ZPw",
+      "type": "actualite",
+      "title": "Les actus du jour en 10 minutes",
+      "by": "HugoDécrypte – Actus du jour"
+    },
+    {
+      "list": "UUd5DKToXYTKAQ6khzewww2g",
+      "type": "debat",
+      "title": "Idées, savoirs et débats",
+      "by": "France Culture (chaîne officielle)"
+    },
+    {
+      "list": "UUJldRgT_D7Am-ErRHQZ90uw",
+      "type": "debat",
+      "title": "Émissions, chroniques et débats",
+      "by": "France Inter (chaîne officielle)"
+    },
+    {
+      "list": "PLCnUnV3yCIYuSQafQARp7i34f0hxg1n90",
+      "type": "debat",
+      "title": "Le Débat",
+      "by": "FRANCE 24"
+    },
+    {
+      "list": "PL8XVWKrNbkpwn59-CbeyG0cSio08FszID",
+      "type": "metiers",
+      "title": "Découvrir les métiers",
+      "by": "Vidéos métiers Onisep"
+    },
+    {
+      "list": "UUQ1ffXBtmuSbSxmaM363-eA",
+      "type": "metiers",
+      "title": "Entrepreneurs et dirigeants racontent leur métier",
+      "by": "Génération Do It Yourself (podcast)"
+    },
+    {
+      "list": "UUevXuAtHraEpAmEAS8GLxHg",
+      "type": "podcast",
+      "title": "Enseignements chrétiens du quotidien",
       "by": "Joyce Meyer Ministries Français"
     }
   ]

@@ -13,6 +13,11 @@ ALTER TABLE public.shopping_items DROP CONSTRAINT IF EXISTS shopping_items_tags_
 ALTER TABLE public.shopping_items ADD CONSTRAINT shopping_items_tags_check CHECK (cardinality(tags) <= 10);
 CREATE INDEX IF NOT EXISTS shopping_items_tags_idx ON public.shopping_items USING GIN (tags);
 
+-- Fiches de lecture : domaine (métier ou discipline) pour le filtre de la Bibliothèque.
+ALTER TABLE public.library_books ADD COLUMN IF NOT EXISTS domain TEXT NOT NULL DEFAULT 'Culture générale';
+ALTER TABLE public.library_books DROP CONSTRAINT IF EXISTS library_books_domain_check;
+ALTER TABLE public.library_books ADD CONSTRAINT library_books_domain_check CHECK (char_length(domain) BETWEEN 2 AND 60);
+
 -- Fiches de lecture : citations des auteurs [{ "text": …, "source": … }].
 ALTER TABLE public.library_books ADD COLUMN IF NOT EXISTS quotes_json JSONB NOT NULL DEFAULT '[]'::jsonb;
 ALTER TABLE public.library_books DROP CONSTRAINT IF EXISTS library_books_quotes_check;

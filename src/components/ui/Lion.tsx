@@ -7,8 +7,10 @@ import type { ReactNode } from 'react'
 import { useId } from 'react'
 import { useTranslation } from 'react-i18next'
 
-export type LionState = 'idle_welcome' | 'success_habit' | 'soft_encouragement' | 'focus_academy' | 'rest_evening'
+/** 5 humeurs du cahier des charges + 5 émotions pour la rendre vivante (danse, amour, surprise, fierté, clin d'œil). */
+export type LionState = 'idle_welcome' | 'success_habit' | 'soft_encouragement' | 'focus_academy' | 'rest_evening' | 'dance' | 'love' | 'surprised' | 'proud' | 'wink'
 export const LION_STATES: readonly LionState[] = ['idle_welcome', 'success_habit', 'soft_encouragement', 'focus_academy', 'rest_evening']
+export const LION_EMOTIONS: readonly LionState[] = ['dance', 'love', 'surprised', 'proud', 'wink']
 export type Stage = 0 | 1 | 2 | 3 | 4
 
 /** Prénom affiché dans les libellés accessibles (fixé par l'application à partir du choix de l'utilisatrice). */
@@ -119,12 +121,17 @@ export function Lion({ state, size = 120, decorative = false, stage = 0 }: { sta
   const { t } = useTranslation()
   const id = useId().replace(/[^a-zA-Z0-9]/g, '')
   const g = (n: string) => n + id
-  const sleep = state === 'rest_evening', happy = state === 'success_habit', soft = state === 'soft_encouragement', focus = state === 'focus_academy'
+  const sleep = state === 'rest_evening', cheer = state === 'success_habit', dance = state === 'dance', love = state === 'love', surprised = state === 'surprised', proud = state === 'proud', wink = state === 'wink'
+  const soft = state === 'soft_encouragement', focus = state === 'focus_academy'
+  /** happy : les deux bras en l'air ; raised : bras droit levé ; hug : bras replié sur le cœur. */
+  const happy = cheer || dance
   const k = SCALE[stage], m = MANE[stage]
-  const raised = state === 'idle_welcome' || happy
+  const raised = state === 'idle_welcome' || happy || wink
+  const hug = soft || love
+  const joyEyes = happy || proud
   const still = (typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches) || (typeof document !== 'undefined' && document.documentElement.dataset.motion === 'reduced')
-  const swingR = still ? null : happy ? <Swing cx={SHOULDER.R[0]} cy={SHOULDER.R[1]} amp={-8} dur=".7s" /> : state === 'idle_welcome' ? <Swing cx={SHOULDER.R[0]} cy={SHOULDER.R[1]} amp={-14} dur="1.2s" /> : null
-  const swingL = still || !happy ? null : <Swing cx={SHOULDER.L[0]} cy={SHOULDER.L[1]} amp={8} dur=".7s" />
+  const swingR = still ? null : dance ? <Swing cx={SHOULDER.R[0]} cy={SHOULDER.R[1]} amp={-26} dur=".55s" /> : cheer ? <Swing cx={SHOULDER.R[0]} cy={SHOULDER.R[1]} amp={-8} dur=".7s" /> : state === 'idle_welcome' || wink ? <Swing cx={SHOULDER.R[0]} cy={SHOULDER.R[1]} amp={-14} dur="1.2s" /> : null
+  const swingL = still || !happy ? null : dance ? <Swing cx={SHOULDER.L[0]} cy={SHOULDER.L[1]} amp={26} dur=".55s" /> : <Swing cx={SHOULDER.L[0]} cy={SHOULDER.L[1]} amp={8} dur=".7s" />
   const deco = size >= 80 // étoiles et cœurs seulement quand la mascotte est assez grande pour qu'on les voie
   const armFill = `url(#${g('body')})`
   return (
@@ -167,7 +174,7 @@ export function Lion({ state, size = 120, decorative = false, stage = 0 }: { sta
               <path d="M62 170 l0 -4 M66 171 l0 -4 M70 170 l0 -4" stroke={C.line} strokeWidth="1.2" strokeLinecap="round" />
             </g>
           )}
-          {!raised && !soft && (
+          {!raised && !hug && (
             <g>
               <path d="M93 128 C95 144 95 156 94 166" fill="none" stroke={C.line} strokeWidth="15" strokeLinecap="round" />
               <path d="M93 128 C95 144 95 156 94 166" fill="none" stroke={C.fur} strokeWidth="12" strokeLinecap="round" />
@@ -180,7 +187,7 @@ export function Lion({ state, size = 120, decorative = false, stage = 0 }: { sta
           {/* bras attachés aux épaules (derrière la collerette) */}
           {raised && <g className="lion-arm R"><Arm d={ARM.R} fill={C.fur} />{swingR}</g>}
           {happy && <g className="lion-arm L"><Arm d={ARM.L} fill={C.fur} />{swingL}</g>}
-          {soft && <g className="lion-arm H"><Arm d={ARM.heart} fill={C.fur} /></g>}
+          {hug && <g className="lion-arm H"><Arm d={ARM.heart} fill={C.fur} /></g>}
           {/* tête : crinière, oreilles, visage */}
           <g className="lion-head">
             <g transform={`translate(${80 - 80 * m} ${64 - 64 * m}) scale(${m})`}>
@@ -192,23 +199,27 @@ export function Lion({ state, size = 120, decorative = false, stage = 0 }: { sta
               <path d="M58 40 q6 -8 12 -2 M92 38 q8 -6 12 2 M44 70 q-4 8 0 14 M116 70 q4 8 0 14" fill="none" stroke="#F9C77A" strokeWidth="2" strokeLinecap="round" opacity=".75" />
             </g>
             {/* oreilles rondes, intérieur rose */}
-            <ellipse cx="47" cy="40" rx="13" ry="13" fill={`url(#${g('face')})`} stroke={C.line} strokeWidth="1.7" /><ellipse cx="48" cy="42" rx="7.5" ry="7.5" fill={C.ear} />
-            <ellipse cx="113" cy="40" rx="13" ry="13" fill={`url(#${g('face')})`} stroke={C.line} strokeWidth="1.7" /><ellipse cx="112" cy="42" rx="7.5" ry="7.5" fill={C.ear} />
+            <g className="lion-ear L"><ellipse cx="47" cy="40" rx="13" ry="13" fill={`url(#${g('face')})`} stroke={C.line} strokeWidth="1.7" /><ellipse cx="48" cy="42" rx="7.5" ry="7.5" fill={C.ear} /></g>
+            <g className="lion-ear R"><ellipse cx="113" cy="40" rx="13" ry="13" fill={`url(#${g('face')})`} stroke={C.line} strokeWidth="1.7" /><ellipse cx="112" cy="42" rx="7.5" ry="7.5" fill={C.ear} /></g>
             {/* visage rond */}
             <path d="M46 70 C45 48 60 36 80 36 C100 36 115 48 114 70 C114 92 99 104 80 104 C61 104 46 92 46 70 Z" fill={`url(#${g('face')})`} stroke={C.line} strokeWidth="1.8" />
             {/* sourcils */}
             <g fill="none" stroke={C.line} strokeWidth="2" strokeLinecap="round">
-              <path d={soft ? 'M55 55 Q62 51 69 55' : focus ? 'M55 57 L69 55' : 'M55 54 Q62 50 69 53'} />
-              <path d={soft ? 'M105 55 Q98 51 91 55' : focus ? 'M105 57 L91 55' : 'M105 54 Q98 50 91 53'} />
+              <path d={surprised ? 'M55 49 Q62 44 69 48' : soft ? 'M55 55 Q62 51 69 55' : focus ? 'M55 57 L69 55' : 'M55 54 Q62 50 69 53'} />
+              <path d={surprised ? 'M105 49 Q98 44 91 48' : soft ? 'M105 55 Q98 51 91 55' : focus ? 'M105 57 L91 55' : 'M105 54 Q98 50 91 53'} />
             </g>
             {/* yeux : grands, brillants, avec cils */}
             {sleep ? (
               <g fill="none" stroke={C.line} strokeWidth="2.6" strokeLinecap="round"><path d="M52 72 Q62 80 72 72" /><path d="M88 72 Q98 80 108 72" /><path d="M52 72 l-4 -2 M108 72 l4 -2" /></g>
-            ) : happy ? (
+            ) : joyEyes ? (
               <g fill="none" stroke={C.line} strokeWidth="3" strokeLinecap="round"><path d="M52 74 Q62 62 72 74" /><path d="M88 74 Q98 62 108 74" /></g>
+            ) : love ? (
+              <g className="lion-loveeyes">{[62, 98].map(cx => <path key={cx} d={heartAt(cx, 71, 2.6)} fill="#E8435E" stroke={C.line} strokeWidth="1.2" />)}<circle cx="59" cy="67" r="1.6" fill="#fff" /><circle cx="95" cy="67" r="1.6" fill="#fff" /></g>
+            ) : surprised ? (
+              <g className="lion-eyes">{[62, 98].map(cx => <g key={cx}><circle cx={cx} cy="70" r="12" fill="#fff" stroke={C.line} strokeWidth="1.6" /><circle cx={cx} cy="71" r="5.5" fill={C.pupil} /><circle cx={cx + 2} cy="68.5" r="1.8" fill="#fff" /></g>)}</g>
             ) : (
               <g className="lion-eyes">
-                {[62, 98].map(cx => (
+                {(wink ? [62] : [62, 98]).map(cx => (
                   <g key={cx}>
                     <ellipse cx={cx} cy="71" rx="11.5" ry={focus ? 9.5 : 13} fill={C.pupil} />
                     <ellipse cx={cx} cy="72" rx="9.8" ry={focus ? 8 : 11.2} fill={`url(#${g('iris')})`} />
@@ -218,6 +229,7 @@ export function Lion({ state, size = 120, decorative = false, stage = 0 }: { sta
                     <circle cx={cx + 4} cy="76" r="1" fill="#FFE9B8" /><circle cx={cx - 5} cy="70" r=".9" fill="#FFE9B8" />
                   </g>
                 ))}
+                {wink && <path d="M88 72 Q98 64 108 72" fill="none" stroke={C.line} strokeWidth="3" strokeLinecap="round" />}
                 {/* cils au coin extérieur */}
                 <path d="M51 64 l-5 -3 M51.5 67.5 l-5 -1 M109 64 l5 -3 M108.5 67.5 l5 -1" stroke={C.pupil} strokeWidth="1.8" strokeLinecap="round" />
               </g>
@@ -230,7 +242,11 @@ export function Lion({ state, size = 120, decorative = false, stage = 0 }: { sta
             <path d="M66 92 C66 83 74 81 80 83 C86 81 94 83 94 92 C94 100 87 104 80 104 C73 104 66 100 66 92 Z" fill={C.cream} />
             <path d="M74 85 Q80 81 86 85 Q85 91 80 92 Q75 91 74 85 Z" fill={C.nose} stroke={C.line} strokeWidth="1.2" />
             <ellipse cx="78" cy="85.5" rx="1.8" ry="1" fill="#fff" opacity=".7" />
-            {happy
+            {surprised
+              ? <ellipse cx="80" cy="99" rx="4" ry="5" fill="#B93A4B" stroke={C.line} strokeWidth="1.5" />
+              : wink
+              ? <g><path d="M72 95 Q80 104 88 95 Z" fill="#B93A4B" stroke={C.line} strokeWidth="1.5" strokeLinejoin="round" /><path d="M78 99 q3 6 6 0" fill="#F08A97" stroke={C.line} strokeWidth="1" /></g>
+              : happy || proud
               ? <path d="M72 96 Q80 106 88 96 Z" fill="#B93A4B" stroke={C.line} strokeWidth="1.5" strokeLinejoin="round" />
               : <path d={soft ? 'M74 98 Q80 100 86 98' : 'M80 92 L80 95 M73 95 Q76.5 99 80 95 Q83.5 99 87 95'} fill="none" stroke={C.line} strokeWidth="1.7" strokeLinecap="round" />}
             <g fill={C.line} opacity=".5"><circle cx="71" cy="93" r=".8" /><circle cx="69" cy="96" r=".8" /><circle cx="89" cy="93" r=".8" /><circle cx="91" cy="96" r=".8" /></g>
@@ -250,7 +266,7 @@ export function Lion({ state, size = 120, decorative = false, stage = 0 }: { sta
           </g>
           {raised && <Paw x={128} y={96} cls="lion-paw R">{swingR}</Paw>}
           {happy && <Paw x={32} y={96} cls="lion-paw L">{swingL}</Paw>}
-          {soft && <g className="lion-pawheart"><ellipse cx="95" cy="137" rx="10" ry="8" fill={C.cream} stroke={C.line} strokeWidth="1.6" /><path d="M90 135 l0 4 M95 134 l0 4 M100 135 l0 4" stroke={C.line} strokeWidth="1.2" strokeLinecap="round" /></g>}
+          {hug && <g className="lion-pawheart"><ellipse cx="95" cy="137" rx="10" ry="8" fill={C.cream} stroke={C.line} strokeWidth="1.6" /><path d="M90 135 l0 4 M95 134 l0 4 M100 135 l0 4" stroke={C.line} strokeWidth="1.2" strokeLinecap="round" /></g>}
           {focus && (
             <g className="lion-book">
               <path d="M56 140 L80 146 L104 140 L104 162 L80 168 L56 162 Z" fill="#fff" stroke={C.line} strokeWidth="1.8" strokeLinejoin="round" />
@@ -261,6 +277,17 @@ export function Lion({ state, size = 120, decorative = false, stage = 0 }: { sta
           {sleep && <g className="lion-z" fill="none" stroke="#8B7BD8" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M124 22 h10 l-10 10 h10" /><path d="M138 6 h7 l-7 7 h7" /></g>}
         </g>
       </g>
+      {dance && (
+        <g className="lion-fx lion-notes" fill="#8B7BD8">
+          <path d="M22 60 v-14 l10 -3 v14" fill="none" stroke="#8B7BD8" strokeWidth="2.4" strokeLinejoin="round" /><circle cx="19.5" cy="60" r="3.2" /><circle cx="29.5" cy="57" r="3.2" />
+          <path d="M138 34 v-13" stroke="#E07AA8" strokeWidth="2.4" /><circle cx="135.5" cy="34" r="3.2" fill="#E07AA8" /><path d="M138 21 q6 2 6 7" fill="none" stroke="#E07AA8" strokeWidth="2.2" />
+        </g>
+      )}
+      {love && (
+        <g className="lion-fx lion-hearts"><path d={heartAt(26, 50, 1.8)} fill="#F0607E" /><path d={heartAt(138, 40, 1.4)} fill="#F7A4B8" /><path d={heartAt(132, 80, 1.1)} fill="#E8435E" /></g>
+      )}
+      {surprised && <g className="lion-fx lion-bang" stroke="#F5A623" strokeWidth="3" strokeLinecap="round"><path d="M138 20 l-4 14 M148 28 l-10 10 M126 18 l0 12" /></g>}
+      {proud && <g className="lion-fx lion-burst" fill="#FFD66B">{[0, 1, 2, 3, 4, 5, 6, 7].map(i => <path key={i} d={spark(80 + Math.cos(i * Math.PI / 4) * 70, 70 + Math.sin(i * Math.PI / 4) * 62, i % 2 ? 3.5 : 5.5)} />)}</g>}
       {happy && (
         <g className="lion-confetti">
           <rect x="14" y="30" width="8" height="8" rx="2" fill="#F5C451" />

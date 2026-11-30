@@ -10,7 +10,9 @@ export const Word = z.object({ id: z.string().uuid(), term: z.string(), translat
 export const LangLesson = z.object({ id: z.string().uuid(), language_code: z.enum(['en', 'fr']), cefr_level: z.enum(['A1', 'A2', 'B1', 'B2', 'C1', 'C2']), title: z.string(), is_premium: z.boolean(), audio_url: z.string().nullable(), content_json: z.object({ intro: z.string() }), words: z.array(Word) })
 export const Quote = z.object({ text: z.string().min(1).max(400), source: z.string().min(1).max(160) })
 export type Quote = z.infer<typeof Quote>
-export const Book = z.object({ id: z.string().uuid(), title: z.string(), author: z.string(), summary: z.string(), key_points: z.array(z.string()), takeaways: z.array(z.string()), debate_topics: z.array(z.string()), current_events_link: z.string().nullable(), is_premium: z.boolean(),
+export const Book = z.object({ id: z.string().uuid(), title: z.string(), author: z.string(),
+  /** Domaine ou corps de métier (filtre de la Bibliothèque). */
+  domain: z.string().min(2).max(60).default('Culture générale'), summary: z.string(), key_points: z.array(z.string()), takeaways: z.array(z.string()), debate_topics: z.array(z.string()), current_events_link: z.string().nullable(), is_premium: z.boolean(),
   /** Citations des auteurs à retenir. */
   quotes: z.array(Quote).default([]) })
 export type Elegance = z.infer<typeof Elegance>

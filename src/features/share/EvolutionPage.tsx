@@ -46,7 +46,7 @@ function EvolutionCard({ S }: Pick<P, 'S'>) {
         <InfoButton topic="Carte d’évolution"><p>Une image au format story, créée sur votre appareil. Elle montre uniquement votre compagne, son étape, vos points, votre série, votre taux d’habitudes de la semaine et vos badges.</p><p>Jamais le nom de vos habitudes, vos prières, vos notes ni vos données de santé. C’est vous qui choisissez où l’envoyer.</p></InfoButton>
       </div>
       <div className="evo-prev" aria-label="Aperçu de la carte">
-        <div ref={box} className="evo-lion"><Lion state="success_habit" size={150} stage={e.stage} decorative /></div>
+        <div ref={box} className="evo-lion"><Lion state="proud" size={150} stage={e.stage} decorative /></div>
         <ul className="evo-rows">{rows.map((r, i) => <li key={i} className={i === 0 ? 'evo-name' : undefined}>{r}</li>)}</ul>
       </div>
       <button className="btn" onClick={() => void go()} disabled={busy} aria-busy={busy}>{busy ? 'Création de l’image…' : 'Partager ma carte'}</button>

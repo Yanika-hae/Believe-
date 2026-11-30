@@ -11,7 +11,7 @@ export const en: Messages = {
       title: 'Academy', lead: 'Learn something every day, with elegance.',
       library: { t: 'Library', d: 'Book notes, key points and debate topics' },
       eloquence: { t: 'Eloquence & quizzes', d: 'Daily exercises, quizzes and improvisation' },
-      media: { t: 'Momentum, Worship & Podcasts', d: 'Worship, dance and inspiring podcasts' },
+      media: { t: 'Momentum, Worship & Podcasts', d: 'Worship, dance, podcasts, careers, debates and news' },
       elegance: { t: 'Elegance & Care', d: 'Today’s lesson: etiquette, table manners, style' },
       languages: { t: 'Languages & Vocabulary', d: 'From A1 to C2, at your own pace' },
     },
@@ -46,6 +46,7 @@ export const en: Messages = {
     idle_welcome: '{{name}} greets you.', success_habit: '{{name}} celebrates your success.',
     soft_encouragement: '{{name}} gently encourages you.', focus_academy: '{{name}} is focused with you.',
     rest_evening: '{{name}} is resting: have a lovely evening.',
+    dance: '{{name}} is dancing for joy.', love: '{{name}} is sending you love.', surprised: '{{name}} is surprised.', proud: '{{name}} is proud of you.', wink: '{{name}} winks at you.',
     greet: { morning: 'Good morning', afternoon: 'Good afternoon', evening: 'Good evening' },
     line: {
       idle_welcome: 'One more day to move forward, step by step.',

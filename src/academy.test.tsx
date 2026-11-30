@@ -59,7 +59,7 @@ describe('Rubrique 13 : exercices d’éloquence', () => {
     fireEvent.click(within(first).getByRole('button', { name: /^Ouvrir l’exercice/ }))
     const d = within(screen.getByRole('dialog', { name: 'Exercice : ' + title }))
     expect(d.getByText('Comment faire')).toBeTruthy(); expect(d.getByText(item.tip, { exact: false })).toBeTruthy(); expect(d.getByRole('timer', { name: 'Chrono de l’exercice' })).toBeTruthy(); expect(d.getByText('M’écouter')).toBeTruthy()
-    if (item.txt) expect(d.getByText(item.txt)).toBeTruthy()
+    if (item.txt) expect(d.getAllByText(item.txt).length).toBeGreaterThan(0) // le texte peut aussi figurer dans la consigne
     expect(stored().exo.done[TODAY()]).toBeUndefined() // ouvrir ne coche rien
     fireEvent.click(d.getByRole('button', { name: 'Marquer comme fait' }))
     expect(stored().exo.done[TODAY()]).toEqual([id]); expect(screen.getByText('Exercice marqué comme fait : ' + title + '.')).toBeTruthy(); expect(d.getByText('Fait aujourd’hui')).toBeTruthy()

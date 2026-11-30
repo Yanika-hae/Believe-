@@ -51,7 +51,7 @@ describe('Lecteur persistant', () => {
 
 describe('Publication (Back-Office)', () => {
   it('fiche : points clés et « à retenir » exigés ; écoute : adresse https exigée', () => {
-    const ok = { title: 'Titre', author: 'Auteur', summary: 'Un résumé suffisamment long pour être utile.', key_points_json: ['a'], takeaways_json: ['b'], debate_topics_json: [], quotes_json: [], current_events_link: null, is_premium: true }
+    const ok = { title: 'Titre', author: 'Auteur', domain: 'Droit et justice', summary: 'Un résumé suffisamment long pour être utile.', key_points_json: ['a'], takeaways_json: ['b'], debate_topics_json: [], quotes_json: [], current_events_link: null, is_premium: true }
     expect(BookForm.safeParse(ok).success).toBe(true); expect(BookForm.safeParse({ ...ok, key_points_json: [] }).success).toBe(false)
     expect(MediaForm.safeParse({ type: 'podcast', title: 'Épisode 1', author: null, audio_or_video_url: 'https://x.supabase.co/e1.mp3', duration_seconds: 600, is_premium: false }).success).toBe(true)
     expect(MediaForm.safeParse({ type: 'podcast', title: 'Épisode 1', author: null, audio_or_video_url: 'http://x/e1.mp3', duration_seconds: 600, is_premium: false }).success).toBe(false)

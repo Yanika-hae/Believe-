@@ -21,7 +21,7 @@ export const setLionStage = (s: Stage) => { currentStage = s }
 const send = (d: Detail) => dispatchEvent(new CustomEvent<Detail>(EVENT, { detail: d }))
 
 /** Petite bulle de la lionne, quelques secondes, au-dessus de la barre du bas. */
-export function lionSay(text: string, state: LionState = 'success_habit'): void { send({ kind: 'say', text, state }) }
+export function lionSay(text: string, state: LionState = 'dance'): void { send({ kind: 'say', text, state }) }
 
 /** Journée complète : célébrée une seule fois par jour. */
 export function celebrateDay(day: string): void {
@@ -62,7 +62,7 @@ export function LionMoment() {
       {big && (
         <div className="lion-moment" role="status" aria-live="polite" onClick={() => setBig(null)}>
           <div className="card">
-            <Lion state="success_habit" size={150} stage={big.kind === 'level' ? big.stage : currentStage} />
+            <Lion state={big.kind === 'level' ? 'proud' : 'dance'} size={150} stage={big.kind === 'level' ? big.stage : currentStage} />
             {big.kind === 'day'
               ? <p>Journée complète ! Toutes vos habitudes sont faites.</p>
               : <><p>Je grandis grâce à toi !</p><p className="mut" style={{ fontWeight: 600, fontSize: '1rem', marginTop: 0 }}>Nouvelle étape : {STAGES[big.stage].name}, {STAGES[big.stage].virtue.toLowerCase()}.</p></>}

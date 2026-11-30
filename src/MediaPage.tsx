@@ -1,11 +1,11 @@
 import MediaLibrary from './features/media/MediaLibrary'
-import Selection from './features/media/Selection'
+import Selection, { type Playable } from './features/media/Selection'
 import { useRef, useState } from 'react'
 import type { Habit, State } from './lib'
 import type { Role } from './data'
 import { habitOf, markHabit, today } from './lib'
 import { searchYT } from './ai'
-import { FILTERS, embed, ytId, ytQuery } from './media'
+import { FILTERS, embed, embedList, ytId, ytQuery } from './media'
 import type { Kind } from './media'
 
 type Mg = { e?: 1; t: string } | null
@@ -19,7 +19,7 @@ const EM: Record<string, string> = {
 
 export default function MediaPage({ S, upd, m, setM, account }: SP) {
   const [kind, setKind] = useState<Kind>('danse'), [flt, setFlt] = useState(FILTERS.danse[0]), [q, setQ] = useState(''), [hits, setHits] = useState<Hit[]>([]), [busy, setBusy] = useState(false), [er, setEr] = useState('')
-  const [cur, setCur] = useState<{ id: string; t: string } | null>(null), [url, setUrl] = useState(''), ac = useRef<AbortController | null>(null)
+  const [cur, setCur] = useState<Playable | null>(null), [url, setUrl] = useState(''), ac = useRef<AbortController | null>(null)
   const query = ytQuery(kind, flt, q), list = S.playlist.filter(p => p.k === kind), idx = cur ? list.findIndex(p => p.id === cur.id) : -1
   const pick = (k: Kind) => { setKind(k); setFlt(FILTERS[k][0]); setHits([]); setEr(''); setCur(null) }
   const search = async () => {
@@ -68,10 +68,10 @@ export default function MediaPage({ S, upd, m, setM, account }: SP) {
 }
 
 /** Lecteur intégré officiel de YouTube, en haut de page : il ne se charge qu'au clic sur « Regarder ». */
-function Player({ cur, next, close }: { cur: { id: string; t: string }; next: (() => void) | null; close: () => void }) {
+function Player({ cur, next, close }: { cur: Playable; next: (() => void) | null; close: () => void }) {
   return (
     <div style={{ margin: '12px 0' }}>
-      <iframe title={cur.t} src={embed(cur.id, true)} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen style={{ width: '100%', aspectRatio: '16 / 9', border: 0, borderRadius: 12 }} />
+      <iframe title={cur.t} src={cur.list ? embedList(cur.list, true) : embed(cur.id ?? '', true)} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen style={{ width: '100%', aspectRatio: '16 / 9', border: 0, borderRadius: 12 }} />
       <div className="row"><b>{cur.t}</b>{next && <button className="chip" onClick={next}>Suivant</button>}<button className="chip" onClick={close}>Fermer le lecteur</button></div>
     </div>
   )

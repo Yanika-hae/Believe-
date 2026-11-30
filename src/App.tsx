@@ -33,6 +33,8 @@ import { resetP, usePomo } from './pomo'
 import { wipeIDB } from './idb'
 import { QueryProvider, wipeQueryCache } from './infra/query'
 import { useReferral } from './features/share/useReferral'
+import { useLionLife } from './features/lioness/life'
+import type { Stage } from './components/ui/Lion'
 import { clock } from './geo'
 import { left } from './cal'
 
@@ -239,7 +241,7 @@ function Shell() {
       </div>
       <nav className="bot" aria-label={t('nav.main')}>
         {NB.slice(0, 2).map(([k, ic, lb]) => <a key={k} href={'#/' + k} aria-current={k === (PILLAR_OF[a] ?? a) ? 'page' : undefined}><Icon of={ic} size={22} /><span>{t(lb)}</span></a>)}
-        <a className="lion-nav" href="#/3" aria-label={t('nav.companionOpen')} aria-current={a === '3' ? 'page' : undefined}><span className="lion-btn"><Lion state="idle_welcome" size={50} decorative stage={stage} /></span></a>
+        <a className="lion-nav" href="#/3" aria-label={t('nav.companionOpen')} aria-current={a === '3' ? 'page' : undefined}><span className="lion-btn"><NavLion stage={stage} /></span></a>
         {NB.slice(2).map(([k, ic, lb]) => <a key={k} href={'#/' + k} aria-current={k === (PILLAR_OF[a] ?? a) ? 'page' : undefined}><Icon of={ic} size={22} /><span>{t(lb)}</span></a>)}
       </nav>
       <Dialog open={sheet} onClose={() => setSheet(false)} label="Actions rapides" sheet>
@@ -256,4 +258,10 @@ function Shell() {
       <MiniPlayer />
     </>
   )
+}
+
+/** La mascotte de la barre du bas vit aussi : clin d'œil, petite danse, cœurs, de temps en temps. */
+function NavLion({ stage }: { stage: Stage }) {
+  const life = useLionLife('idle_welcome', { every: [14000, 24000], hold: 2200 })
+  return <Lion state={life.state} size={50} decorative stage={stage} />
 }
