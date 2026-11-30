@@ -261,3 +261,6 @@ a.hub-it:hover{border-color:var(--ink)}
 .rc img{width:100%;height:auto;border-radius:12px;aspect-ratio:16/10;object-fit:cover}.rc h3{margin:.6em 0 .1em;font-family:"Playfair Display",Georgia,serif}
 .scan .cam{width:100%;max-height:60vh;border-radius:12px;background:#000;object-fit:cover;display:block;margin:10px 0}
 .alt-ways{margin-top:10px;align-items:center}
+/* Lot 3 : Back-Office. */
+.kpi{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.kpi .card{margin:0;display:flex;flex-direction:column;gap:4px}.kpi b{font-size:1.5rem;font-family:"Playfair Display",Georgia,serif}
+.fld{display:flex;flex-direction:column;gap:4px;margin:8px 0;font-size:.92rem}.fld input,.fld select{width:100%}

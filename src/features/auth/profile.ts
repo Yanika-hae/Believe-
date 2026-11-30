@@ -12,6 +12,7 @@ export const CloudProfile = z.object({
   subscription_tier: z.enum(['free', 'pro', 'founder']),
   pro_trial_ends_at: z.string().nullable(),
   is_migrated: z.boolean(),
+  role: z.enum(['user', 'admin']).default('user'),
 })
 export type CloudProfile = z.infer<typeof CloudProfile>
 
@@ -22,7 +23,7 @@ export const ProfilePatch = z.object({
 }).strict()
 export type ProfilePatch = z.infer<typeof ProfilePatch>
 
-const COLUMNS = 'id, email, full_name, language, goal, subscription_tier, pro_trial_ends_at, is_migrated'
+const COLUMNS = 'id, email, full_name, language, goal, subscription_tier, pro_trial_ends_at, is_migrated, role'
 
 export async function getCloudProfile(sb: SupabaseClient, uid: string): Promise<CloudProfile | null> {
   const { data, error } = await sb.from('profiles').select(COLUMNS).eq('id', uid).maybeSingle()

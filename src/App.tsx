@@ -39,7 +39,7 @@ const L = (f: () => Promise<{ default: ComponentType<any> }>) => ({ load: f, C: 
 const PG: Record<string, ReturnType<typeof L>> = {
   1: L(() => import('./Profil')), 3: L(() => import('./AIPage')), 5: L(() => import('./DataPage')), 6: L(() => import('./Habits')), 7: L(() => import('./Sport')),
   8: L(() => import('./Sante')), 9: L(() => import('./Pro')), 10: L(() => import('./MediaPage')), 11: L(() => import('./Notes')), 12: L(() => import('./Library')), 13: L(() => import('./Academy')), legal: L(() => import('./LegalPage')),
-  recettes: L(() => import('./features/shopping/RecipesPage')), shopping: L(() => import('./features/shopping/ShoppingPage')), scanner: L(() => import('./features/scanner/ScannerPage'))
+  recettes: L(() => import('./features/shopping/RecipesPage')), shopping: L(() => import('./features/shopping/ShoppingPage')), scanner: L(() => import('./features/scanner/ScannerPage')), admin: L(() => import('./features/admin/AdminPage'))
 }
 
 /** Page affichée. `will-change` n'est posé que le temps de l'animation d'entrée : posé en permanence, il garderait un calque par page et ancrerait à la page les éléments en position fixe. */

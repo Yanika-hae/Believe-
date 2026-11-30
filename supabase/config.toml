@@ -66,3 +66,7 @@ import_map = "./functions/import_map.json"
 [functions.affiliate-redirect]
 verify_jwt = false
 import_map = "./functions/import_map.json"
+
+[functions.admin-users]
+verify_jwt = true
+import_map = "./functions/import_map.json"

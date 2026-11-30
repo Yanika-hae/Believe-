@@ -75,8 +75,8 @@ export default function Home({ S, upd, m, sub }: P) {
   return (
     <>
       <h1>{p ? 'Bonjour ' + p.name : 'Bienvenue'}</h1>
-      <LionHero S={S} />
       <p className="mut">{p ? 'Prêt' + (p.g === 'F' ? 'e' : '') + ' pour aujourd’hui ?' : 'Renseignez votre profil pour recevoir des versets adaptés.'}</p>
+      <LionHero S={S} />
       <Flash m={m} />
       <div className="story" aria-label="Indicateurs du jour">
         <a className="st" href="#/6"><span className="mut">Habitudes du jour</span><b>{dayPct(S, today())} %</b></a>
