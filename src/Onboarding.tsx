@@ -8,6 +8,8 @@ import { ProfileForm } from './ProfileForm'
 import { AccountCard } from './features/auth/AccountCard'
 import { ART9_TEXT, setLocalConsent } from './features/auth/consents'
 import type { Account } from './features/auth/useAccount'
+import { Lion } from './components/ui/Lion'
+import { cleanLionName } from './features/lioness/growth'
 
 const TITLES = ['Bienvenue dans Believe', 'Vos autorisations', 'Votre espace']
 const GOAL_LABEL: Record<Goal, string> = { elegance: 'Élégance', discipline: 'Discipline', sport: 'Sport', spiritualite: 'Spiritualité' }
@@ -37,13 +39,18 @@ const PERM_TXT: Record<Perm, string> = { idle: 'Autoriser', granted: 'Autorisé'
  */
 export default function Onboarding({ S, upd, onFinish, account }: { S: State; upd: Upd; onFinish: () => void; account?: Account }) {
   const [st, setSt] = useState(0), [m, setM] = useState<Msg>(null)
-  const [goal, setGoal] = useState<Goal | null>(S.ui.goal ?? null)
+  const [goal, setGoal] = useState<Goal | null>(S.ui.goal ?? null), [lname, setLname] = useState(S.ui.lionName ?? ''), [lerr, setLerr] = useState('')
   const [art9, setArt9] = useState<Record<Art9, boolean>>(() => ({ health_sport: S.art9?.health_sport?.g === true, body_hair: S.art9?.body_hair?.g === true, spiritual_prayers: S.art9?.spiritual_prayers?.g === true }))
   const [notif, setNotif] = useState<Perm>('idle'), [cam, setCam] = useState<Perm>('idle')
   const go = (n: number) => { setM(null); setSt(n) }
   useEffect(() => { document.getElementById('onb-t')?.focus() }, [st]) // le lecteur d'écran annonce le titre de chaque étape
   const skip = <button className="btn alt" onClick={onFinish}>Passer pour l’instant</button>
-  const saveGoal = () => { if (goal) upd(s => { s.ui.goal = goal }, undefined, true); go(1) }
+  const saveGoal = () => {
+    const n = lname.trim() ? cleanLionName(lname) : null
+    if (lname.trim() && !n) return setLerr('Choisissez un prénom de 1 à 20 lettres.')
+    if (goal || n) upd(s => { if (goal) s.ui.goal = goal; if (n) s.ui.lionName = n }, undefined, true)
+    go(1)
+  }
   const saveConsents = () => {
     upd(s => { const now = new Date(); for (const t of ART9) setLocalConsent(s, t, art9[t], now) }, undefined, true)
     go(2)
@@ -68,6 +75,15 @@ export default function Onboarding({ S, upd, onFinish, account }: { S: State; up
               ))}
             </div>
           </fieldset>
+          <div className="card name-lion">
+            <Lion state="idle_welcome" size={86} />
+            <div>
+              <label htmlFor="lname"><b>Donne un prénom à ta lionne</b></label>
+              <p className="mut" style={{ margin: '2px 0 6px' }}>Elle t’accompagne chaque jour et grandit avec toi, de Ruth jusqu’à Esther.</p>
+              <input id="lname" maxLength={20} placeholder="Ex. Ava, Grâce, Joy" value={lname} onChange={e => { setLname(e.target.value); setLerr('') }} />
+              {lerr && <p className="ko" role="alert">{lerr}</p>}
+            </div>
+          </div>
           {account && <AccountCard account={account} compact />}
           <p className="mut">Sans compte, tout reste enregistré sur cet appareil. Avec un compte, vos données sont sauvegardées et synchronisées entre vos appareils.</p>
           <div className="row"><button className="btn" onClick={saveGoal}>Commencer</button>{skip}</div>

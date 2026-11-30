@@ -339,3 +339,31 @@ nav.bot .lion-nav[aria-current=page]{background:transparent}
 @keyframes lion-shine{0%,100%{filter:none}50%{filter:brightness(1.18) drop-shadow(0 0 4px rgba(242,201,76,.8))}}
 .lion--success_habit .lion-heart,.stage-1 .lion-heart,.stage-2 .lion-heart,.stage-3 .lion-heart{transform-origin:50% 50%}
 @media (min-width:768px){.lion-toast{bottom:28px}}
+/* Lionne : jauge du jour (visible à la première visite de la journée, puis elle s'efface), chemin des étapes, prénom. */
+.lion-tap{border:0;background:transparent;padding:0;cursor:pointer;border-radius:50%}
+.grow-day{position:relative;overflow:hidden;margin:4px 0 18px;padding:18px;border-radius:26px;color:#fff;background:radial-gradient(120% 100% at 100% 0%,rgba(255,255,255,.2),transparent 55%),linear-gradient(140deg,#92400E,#9D174D);box-shadow:0 14px 34px rgba(157,23,77,.35);animation:up .45s cubic-bezier(.22,1,.36,1);transition:opacity .35s,transform .35s}
+.grow-day.out{opacity:0;transform:translateY(-10px) scale(.98)}
+.gd-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.gd-head small{font-weight:700;opacity:.9}.gd-head h2{margin:.15em 0 0;color:#fff;font-size:1.25rem}
+.gd-plus{flex:none;font-weight:800;font-size:1.25rem;padding:6px 12px;border-radius:999px;background:#fff;color:#7C2D12;animation:gd-pop 1s cubic-bezier(.3,1.6,.5,1) .4s both}
+.gd-bar{height:16px;border-radius:999px;background:rgba(255,255,255,.22);overflow:hidden;margin:14px 0 8px}
+.gd-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#FDE68A,#F6C643,#FDBA74);box-shadow:0 0 12px rgba(253,230,138,.9);transition:width 1.4s cubic-bezier(.22,1,.36,1)}
+.gd-left{margin:0 0 10px;font-weight:600}
+.gd-dom{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:6px}
+.gd-dom li{display:grid;grid-template-columns:minmax(0,1fr) 40%;align-items:center;gap:8px;font-size:.85rem;font-weight:600}
+.gd-dom li b{display:block;height:8px;border-radius:99px;background:#FDE68A;min-width:6px}
+.gd-dom.solid li b{background:linear-gradient(90deg,var(--deco),#E3761F)}
+.grow-day .btn{background:#fff;color:#7C2D12;box-shadow:none}.grow-day .btn.alt{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.5)}
+@keyframes gd-pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){.grow-day,.gd-plus{animation:none}.gd-bar i{transition:none}}
+.journey{list-style:none;padding:0;margin:10px 0;display:grid;gap:10px}
+.journey li{display:flex;gap:10px;align-items:flex-start;padding:10px;border-radius:16px;border:1.5px solid var(--line)}
+.journey li.now{border-color:var(--deco);background:var(--soft)}.journey li.done{opacity:.85}
+.name-lion{display:flex;gap:12px;align-items:center}.name-lion input{width:100%}
+
+/* pattes levées de la lionne */
+.lion-paw{transform-box:fill-box;transform-origin:50% 100%}
+.lion-paw.wave{animation:lion-wave2 1.1s ease-in-out infinite}
+.lion--success_habit .lion-paw{animation:lion-cheer .7s ease-in-out infinite alternate}
+@keyframes lion-wave2{0%,100%{transform:rotate(0)}50%{transform:rotate(16deg)}}
+@keyframes lion-cheer{from{transform:translateY(0)}to{transform:translateY(-4px)}}

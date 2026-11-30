@@ -65,7 +65,7 @@ export function LionMoment() {
             <Lion state="success_habit" size={150} stage={big.kind === 'level' ? big.stage : currentStage} />
             {big.kind === 'day'
               ? <p>Journée complète ! Toutes vos habitudes sont faites.</p>
-              : <><p>Je grandis grâce à toi !</p><p className="mut" style={{ fontWeight: 600, fontSize: '1rem', marginTop: 0 }}>Nouveau palier : {STAGES[big.stage].name}{big.stage === 3 ? ', la reine couronnée.' : '.'}</p></>}
+              : <><p>Je grandis grâce à toi !</p><p className="mut" style={{ fontWeight: 600, fontSize: '1rem', marginTop: 0 }}>Nouvelle étape : {STAGES[big.stage].name}, {STAGES[big.stage].virtue.toLowerCase()}.</p></>}
             <button className="btn" onClick={() => setBig(null)}>Continuer</button>
           </div>
         </div>

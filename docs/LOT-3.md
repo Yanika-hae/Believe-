@@ -20,11 +20,18 @@ Branche : `lot-3-ux`, créée à partir de `lot-2-backend`. Captures d'écran mo
 - **Bouton Lion flottant :** il ouvre le Compagnon. Les actions rapides passent dans l'en-tête.
 
 **Mascotte : la lionne, la reine** (`src/components/ui/Lion.tsx`, `src/features/lioness/`)
-- **Le personnage :** lionne kawaii originale (grosse tête, grands yeux verts brillants, nez rose, joues roses, queue à pompon), assise, animée en CSS. Le mouvement réduit est respecté. Les images de référence (Craiyon, Magnific) n'ont **pas** été copiées : elles appartiennent à leurs auteurs.
-- **Elle grandit comme une mascotte TikTok :** lionceau, puis jeune lionne (pendentif cœur), lionne (diadème) et reine (couronne qui brille). Ses points d'élan viennent des données réelles : habitudes cochées, journées à 10 000 pas, prières et exaucements, quiz, livres terminés, semaines réussies. Une barre de croissance, avec son bouton (i), s'affiche sur l'accueil, et un moment plein écran « Je grandis grâce à toi ! » marque chaque nouveau palier. Un utilisateur existant démarre directement à son palier, sans fausse célébration.
-- **Elle parle comme Duolingo :** elle tutoie, avec un ton chaleureux et un brin espiègle, jamais culpabilisant (ce point est vérifié par un test). L'accueil choisit sa réplique selon la situation : premier jour, retour après 3 jours d'absence, Journée calme, tout fait, nuit, « ta série de N jours t'attend » le soir, puis le matin, l'après-midi ou le soir. Elle intervient aussi par des **bulles éphémères** quand une habitude est cochée ou les 10 000 pas atteints, et **célèbre en plein écran** une journée complète. Toutes les répliques existent en français et en anglais.
-- **Présence permanente :** au centre de la barre du bas (bouton du Compagnon, à son palier actuel), en tête de l'accueil et dans les écrans vides.
-- **5 humeurs :** elle salue, célèbre (avec confettis), encourage la patte sur le cœur, étudie avec des lunettes et un livre, et dort.
+- **Le personnage :** lionceau kawaii original, dessiné **d'un seul tenant** (la tête repose sur le poitrail crème, sans vide au cou), assis de face. Grandes oreilles rondes, grands yeux verts brillants, marques de lionceau, moustaches, grosses pattes, queue à pompon. Le pelage est ombré par des dégradés et l'animation est faite en CSS. Les images de référence n'ont pas été copiées : elles appartiennent à leurs auteurs.
+- **Son prénom** est choisi dès l'inscription (écran 1, facultatif, de 1 à 20 lettres) et modifiable dans « son chemin ». Elle s'en sert pour se présenter (« Enchantée ! Je suis Grâce »).
+- **Le chemin de croissance, « devenir une femme accomplie selon la Bible, aujourd'hui »** (ouvert à toutes et à tous, dans une éthique chrétienne), en 5 étapes :
+  1. **Ruth** : la fidélité (Ruth 1 à 4).
+  2. **Marthe et Marie** : servir et écouter (Luc 10, 38 à 42). Elle reçoit un pendentif cœur.
+  3. **Débora** : la sagesse qui guide (Juges 4 et 5). Elle reçoit une feuille de palmier.
+  4. **La femme vertueuse** : bâtir avec force et dignité, entreprendre (Proverbes 31, 10 à 31). Elle reçoit un diadème.
+  5. **Esther** : le courage d'une reine (Esther 4, 14). Elle reçoit une **couronne façon 👑** : bandeau doré, pointes à perles, rubis et saphirs.
+- **Cinq domaines de vie :** esprit (prières, exaucements, habitudes de prière), corps (habitudes sportives, 10 000 pas, séances), intelligence (quiz, livres, exercices), soin de soi et des autres (gratitudes, Journées calmes, eau, sommeil), œuvre et entreprise (tâches accomplies, Pomodoro, semaines réussies). Les points viennent uniquement des données réelles.
+- **La jauge du jour :** grande carte animée sur l'accueil. On y voit les points gagnés depuis la dernière visite (« +60 »), une barre qui se remplit, le prochain palier et l'équilibre des 5 domaines. Elle **disparaît une fois vue** (« Continuer », ou d'elle-même après 12 secondes) et revient le lendemain. Le chemin complet reste accessible en touchant la lionne.
+- **Sa voix, comme Duolingo :** elle tutoie, avec des répliques selon la situation (premier jour, retour, Journée calme, tout fait, nuit, série en danger le soir), des bulles après chaque habitude ou après 10 000 pas, et elle célèbre en plein écran une journée complète ou une nouvelle étape. Elle n'est jamais culpabilisante (vérifié par un test), et parle en français comme en anglais.
+- **5 humeurs :** elle salue d'une patte levée, célèbre les deux pattes en l'air avec des confettis, encourage la patte sur le cœur, étudie avec des lunettes et un livre, et dort.
 
 **Internationalisation**
 - react-i18next, avec la langue de l'appareil au premier lancement et un choix FR, EN ou « appareil » dans Réglages.

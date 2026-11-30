@@ -1,34 +1,58 @@
 // La lionne : croissance selon la progression réelle, répliques selon le moment, interventions (bulle, journée complète, nouveau palier).
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { act, cleanup, render, screen } from '@testing-library/react'
-import { DEF, addD, iso } from '../../lib'
+import { DEF, addD, iso, today } from '../../lib'
 import { Lion, LION_STATES } from '../../components/ui/Lion'
 import { LionMoment, celebrateLevel, lionSay } from '../../components/ui/LionMoment'
-import { STAGES, nextStep, stageOf, xpFrom } from './growth'
+import { STAGES, cleanLionName, domainXp, nextStep, stageOf, xpFrom } from './growth'
+import { DailyGrowth } from './Journey'
 import { homeMoment, line, type Moment } from './voice'
 
 afterEach(() => cleanup())
 
-describe('Croissance : lionceau → jeune lionne → lionne → reine', () => {
-  it('points calculés sur les données réelles (habitudes, pas, prières, quiz, livres, semaines réussies)', () => {
+describe('Chemin : Ruth → Marthe et Marie → Débora → la femme vertueuse → Esther', () => {
+  it('points répartis entre esprit, corps, intelligence, soin et œuvre, sur les données réelles', () => {
     const s = DEF()
     expect(xpFrom(s)).toBe(0)
-    s.checks = { [iso(addD(new Date(), -1))]: ['h1', 'h2'], [iso(new Date())]: ['h1'] }
+    s.checks = { [iso(addD(new Date(), -1))]: ['h1', 'h5'], [iso(new Date())]: ['h4'] } // sport, prière, apprendre
     s.steps = { '2026-11-01': 12000, '2026-11-02': 4000 }
-    s.prayers = [{ id: 'p1', t: 'x', c: '2026-11-01', a: '2026-11-03' }]
-    expect(xpFrom(s)).toBe(3 * 10 + 15 + 5 + 10)
+    s.prayers = [{ id: 'p1', t: 'x', c: '2026-11-01', a: '2026-11-03' }, { id: 'g1', t: 'Merci', c: '2026-11-01', a: null, k: 'g' }]
+    s.tasks = [{ id: 't1', t: 'Devis', imp: true, due: null, done: true, p: 1 }]
+    expect(domainXp(s)).toEqual({ esprit: 10 + 5 + 10, corps: 10 + 15, intelligence: 10, soin: 5, oeuvre: 5 })
+    expect(xpFrom(s)).toBe(70)
   })
-  it('paliers et progression', () => {
-    expect([0, 149, 150, 599, 600, 1499, 1500, 9999].map(stageOf)).toEqual([0, 0, 1, 1, 2, 2, 3, 3])
-    expect(nextStep(375)).toEqual({ stage: 1, next: 2, pct: 50, left: 225 })
-    expect(nextStep(2000)).toEqual({ stage: 3, next: null, pct: 100, left: 0 })
-    expect(STAGES.map(x => x.name)).toEqual(['Lionceau', 'Jeune lionne', 'Lionne', 'Reine'])
+  it('étapes, figures bibliques et références', () => {
+    expect([0, 149, 150, 449, 450, 999, 1000, 1999, 2000].map(stageOf)).toEqual([0, 0, 1, 1, 2, 2, 3, 3, 4])
+    expect(nextStep(300)).toEqual({ stage: 1, next: 2, pct: 50, left: 150 })
+    expect(nextStep(5000)).toEqual({ stage: 4, next: null, pct: 100, left: 0 })
+    expect(STAGES.map(x => x.name)).toEqual(['Ruth', 'Marthe et Marie', 'Débora', 'La femme vertueuse', 'Esther'])
+    expect(STAGES.map(x => x.ref)).toEqual(['Ruth 1 à 4', 'Luc 10, 38 à 42', 'Juges 4 et 5', 'Proverbes 31, 10 à 31', 'Esther 4, 14'])
   })
-  it('la reine porte sa couronne ; le lionceau, non ; chaque humeur reste disponible à chaque palier', () => {
+  it('prénom de la lionne : lettres uniquement, 20 caractères', () => {
+    expect(cleanLionName('  Grâce  ')).toBe('Grâce'); expect(cleanLionName('Anne-Marie')).toBe('Anne-Marie')
+    expect(cleanLionName('<script>')).toBeNull(); expect(cleanLionName('')).toBeNull(); expect(cleanLionName('a'.repeat(21))).toBeNull()
+  })
+  it('dessin d’un seul tenant ; couronne façon 👑 seulement pour Esther ; humeurs disponibles à chaque étape', () => {
     const { container, rerender } = render(<Lion state="idle_welcome" stage={0} />)
     expect(container.querySelector('.lion-crown')).toBeNull()
-    rerender(<Lion state="idle_welcome" stage={3} />); expect(container.querySelector('.lion-crown')).not.toBeNull()
-    for (const st of LION_STATES) { rerender(<Lion state={st} stage={3} />); expect(screen.getByRole('img').getAttribute('aria-label')).toMatch(/lionne/) }
+    rerender(<Lion state="idle_welcome" stage={3} />); expect(container.querySelector('.lion-crown')).toBeNull()
+    rerender(<Lion state="idle_welcome" stage={4} />); expect(container.querySelector('.lion-crown')).not.toBeNull()
+    for (const st of LION_STATES) { rerender(<Lion state={st} stage={4} />); expect(screen.getByRole('img').getAttribute('aria-label')).toMatch(/lionne/) }
+  })
+})
+
+describe('Jauge du jour', () => {
+  const mk = () => { const s = DEF(); s.checks = { [iso(addD(new Date(), -1))]: ['h1', 'h2'] }; s.ui.growXp = 0; return s }
+  it('visible à la première visite du jour avec les points gagnés, puis disparaît (une fois par jour)', () => {
+    let s = mk()
+    const upd = (f: (x: typeof s) => void) => { const n = JSON.parse(JSON.stringify(s)); f(n); s = n; return true }
+    const { rerender } = render(<DailyGrowth S={s} upd={upd} onOpen={() => undefined} />)
+    expect(screen.getByLabelText('20 points gagnés')).toBeTruthy()
+    expect(screen.getByRole('progressbar', { name: 'Progression vers Marthe et Marie' })).toBeTruthy()
+    vi.useFakeTimers(); act(() => { screen.getByRole('button', { name: 'Continuer' }).click(); vi.advanceTimersByTime(400) }); vi.useRealTimers()
+    expect(s.ui.growSeen).toBe(today()); expect(s.ui.growXp).toBe(20)
+    rerender(<DailyGrowth S={s} upd={upd} onOpen={() => undefined} />)
+    expect(screen.queryByRole('progressbar')).toBeNull()
   })
 })
 
@@ -59,9 +83,9 @@ describe('Interventions', () => {
     act(() => { lionSay('Bien joué !') })
     expect(screen.getByRole('status').textContent).toContain('Bien joué !')
   })
-  it('nouveau palier : « Je grandis grâce à toi ! » avec le nom du palier', () => {
+  it('nouvelle étape : « Je grandis grâce à toi ! » avec la figure et sa vertu', () => {
     render(<LionMoment />)
-    act(() => { celebrateLevel(3) })
-    expect(screen.getByText('Je grandis grâce à toi !')).toBeTruthy(); expect(screen.getByText(/Reine, la reine couronnée/)).toBeTruthy()
+    act(() => { celebrateLevel(4) })
+    expect(screen.getByText('Je grandis grâce à toi !')).toBeTruthy(); expect(screen.getByText(/Esther, le courage d’une reine/)).toBeTruthy()
   })
 })

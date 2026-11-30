@@ -7,8 +7,8 @@ import { Dialog, Flash, canSay, say, stopSay } from './ui'
 import type { P, Upd } from './ui'
 import PrayerWall from './Prayers'
 import { LionSays, lionStateFor } from './components/ui/Lion'
-import { InfoButton } from './components/ui/kit'
-import { STAGES, nextStep, xpFrom } from './features/lioness/growth'
+import { lionNameOf, nextStep, xpFrom } from './features/lioness/growth'
+import { DailyGrowth, JourneySheet } from './features/lioness/Journey'
 import { homeMoment, line } from './features/lioness/voice'
 import { addD, iso, streak } from './lib'
 import { StepsCard, TodayHabits } from './features/steps/StepsCards'
@@ -18,8 +18,9 @@ function Ring({ p, c, children }: { p: number; c: string; children: React.ReactN
   return <span className="ring" style={{ '--p': Math.max(0, Math.min(100, p)), '--c': c } as React.CSSProperties}><span>{children}</span></span>
 }
 
-/** La lionne en tête de l'accueil : elle parle selon le moment (heure, série, retour, journée calme) et montre sa croissance. */
-function LionHero({ S }: { S: State }) {
+/** La lionne en tête de l'accueil : elle parle selon le moment, montre sa jauge du jour, et ouvre son chemin quand on la touche. */
+function LionHero({ S, upd }: { S: State; upd: P['upd'] }) {
+  const [open, setOpen] = useState(false)
   const now = new Date(), k = today(), y = iso(addD(now, -1))
   const ids = new Set(S.habits.map(h => h.id))
   const done = (S.checks[k] ?? []).filter(id => ids.has(id)).length
@@ -30,22 +31,14 @@ function LionHero({ S }: { S: State }) {
   const calm = (S.calm ?? []).includes(k)
   const state = lionStateFor({ hour: now.getHours(), done, total: S.habits.length, missedYesterday: past.length > 0 && !(S.checks[y] ?? []).length, calm })
   const moment = homeMoment({ hour: now.getHours(), done, total: S.habits.length, streak: best, calm, daysAway, firstDay: past.length === 0 && done === 0 && S.archives.length === 0 })
-  const xp = xpFrom(S), g = nextStep(xp)
+  const g = nextStep(xpFrom(S)), name = lionNameOf(S)
   return (
     <>
-      <LionSays state={moment === 'streak_risk' ? 'soft_encouragement' : state} size={100} stage={g.stage}>{line(moment, k, { n: best })}</LionSays>
-      <div className="grow" aria-label="Croissance de la lionne">
-        <div className="ti" style={{ justifyContent: 'space-between' }}>
-          <b>{STAGES[g.stage].name}</b>
-          <InfoButton topic="Votre lionne grandit">
-            <p>Chaque habitude cochée, chaque prière, chaque journée de 10 000 pas, chaque quiz et chaque livre terminé font grandir votre lionne.</p>
-            <ol>{STAGES.map((x, i) => <li key={x.name}><b>{x.name}</b> — dès {x.min} points{i === 3 ? ' : elle porte sa couronne.' : ''}</li>)}</ol>
-            <p>Vous avez {xp} points.</p>
-          </InfoButton>
-        </div>
-        <div className="meter" role="progressbar" aria-label={g.next === null ? 'Palier maximal atteint' : 'Progression vers ' + STAGES[g.next].name} aria-valuemin={0} aria-valuemax={100} aria-valuenow={g.pct}><i style={{ width: g.pct + '%' }} /></div>
-        <small className="mut">{g.next === null ? 'Votre lionne est reine. Longue vie à la reine !' : 'Encore ' + g.left + ' points avant : ' + STAGES[g.next].name}</small>
-      </div>
+      <LionSays state={moment === 'streak_risk' ? 'soft_encouragement' : state} size={104} stage={g.stage} onOpen={() => setOpen(true)} label={'Voir le chemin de ' + name}>
+        {line(moment, k, { n: best, me: S.ui.lionName ?? 'ta lionne' })}
+      </LionSays>
+      <DailyGrowth S={S} upd={upd} onOpen={() => setOpen(true)} />
+      <JourneySheet S={S} upd={upd} open={open} onClose={() => setOpen(false)} />
     </>
   )
 }
@@ -99,7 +92,7 @@ export default function Home({ S, upd, m, sub }: P) {
     <>
       <h1>{p ? 'Bonjour ' + p.name : 'Bienvenue'}</h1>
       <p className="mut">{p ? 'Prêt' + (p.g === 'F' ? 'e' : '') + ' pour aujourd’hui ?' : 'Renseignez votre profil pour recevoir des versets adaptés.'}</p>
-      <LionHero S={S} />
+      <LionHero S={S} upd={upd} />
       <Flash m={m} />
       <div className="story" aria-label="Indicateurs du jour">
         <a className="st" href="#/6"><Ring p={dayPct(S, today())} c="var(--r1)"><b>{dayPct(S, today())} %</b></Ring><span className="mut">Habitudes du jour</span></a>

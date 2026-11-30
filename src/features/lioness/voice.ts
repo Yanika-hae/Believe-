@@ -16,9 +16,9 @@ const FR: Record<Moment, readonly string[]> = {
   all_done: ['Tout est fait ! Tu rugis comme une reine.', 'Journée parfaite. Je fais la roue (enfin, j’essaie).', 'Bravo ! Même ma couronne brille plus.'],
   comeback: ['Te revoilà ! Tu m’as manqué. On repart doucement ?', 'Pas de reproche ici : aujourd’hui est un nouveau départ.'],
   calm_day: ['Journée calme : ta série est bien gardée. Repose-toi.', 'On souffle aujourd’hui. Je veille sur ta série.'],
-  first_day: ['Enchantée ! Je suis ta lionne. On grandit ensemble ?', 'Bienvenue ! Chaque habitude me fera grandir un peu.'],
+  first_day: ['Enchantée ! Je suis {me}. On grandit ensemble ?', 'Bienvenue ! Moi, c’est {me}. Chaque habitude me fera grandir un peu.'],
   habit_checked: ['Bien joué !', 'Et une de plus !', 'Rugissement de fierté !', 'Tu avances, j’adore.', 'Bravo, continue comme ça !'],
-  level_up: ['Je grandis grâce à toi !', 'Regarde-moi : un nouveau palier !'],
+  level_up: ['Je grandis grâce à toi !', 'Regarde-moi : une nouvelle étape !'],
   steps_goal: ['10 000 pas ! Mes pattes en tremblent encore.', 'Objectif de pas atteint, quelle marche royale !'],
 }
 const EN: Record<Moment, readonly string[]> = {
@@ -30,9 +30,9 @@ const EN: Record<Moment, readonly string[]> = {
   all_done: ['All done! You roar like a queen.', 'Perfect day. I’m doing a happy dance (well, trying).', 'Well done! Even my crown shines brighter.'],
   comeback: ['You’re back! I missed you. Shall we restart gently?', 'No blame here: today is a fresh start.'],
   calm_day: ['Calm day: your streak is safe. Rest well.', 'We breathe today. I’m guarding your streak.'],
-  first_day: ['Nice to meet you! I’m your lioness. Shall we grow together?', 'Welcome! Every habit helps me grow a little.'],
+  first_day: ['Nice to meet you! I’m {me}. Shall we grow together?', 'Welcome! I’m {me}. Every habit helps me grow a little.'],
   habit_checked: ['Nice one!', 'And another!', 'A proud roar!', 'You’re moving forward, I love it.', 'Bravo, keep going!'],
-  level_up: ['I’m growing thanks to you!', 'Look at me: a new stage!'],
+  level_up: ['I’m growing thanks to you!', 'Look at me: a new step on the path!'],
   steps_goal: ['10,000 steps! My paws are still shaking.', 'Step goal reached, what a royal walk!'],
 }
 
