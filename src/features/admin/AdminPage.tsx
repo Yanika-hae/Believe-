@@ -20,7 +20,8 @@ type AdminUser = z.infer<typeof AdminUser>
 
 /** Formulaire d'article : https obligatoire, composition textile exigée pour l'espace Élégance (même règle que la base). */
 export const ItemForm = z.object({
-  space: z.enum(['courses', 'elegance']),
+  space: z.enum(['courses', 'elegance', 'beaute']),
+  tags: z.array(z.string().regex(/^[a-z0-9_-]{2,24}$/, 'Étiquettes : lettres minuscules sans accents, séparées par des virgules.')).max(10).default([]),
   title: z.string().trim().min(2).max(120),
   merchant_name: z.string().trim().min(1).max(80),
   affiliate_url: z.string().url().refine(u => u.startsWith('https://'), 'https requis'),
@@ -105,7 +106,7 @@ function UsersTab() {
 
 function ShoppingTab() {
   const qc = useQueryClient()
-  const [f, setF] = useState({ space: 'elegance' as 'courses' | 'elegance', title: '', merchant_name: '', affiliate_url: '', season: 'intemporel' as z.infer<typeof Season> | '', price_tier: 'moyen' as z.infer<typeof PriceTier> | '', price: '', composition: '' })
+  const [f, setF] = useState({ space: 'elegance' as 'courses' | 'elegance' | 'beaute', tags: '', title: '', merchant_name: '', affiliate_url: '', season: 'intemporel' as z.infer<typeof Season> | '', price_tier: 'moyen' as z.infer<typeof PriceTier> | '', price: '', composition: '' })
   const [file, setFile] = useState<File | null>(null), [er, setEr] = useState<string | null>(null), [ok, setOk] = useState<string | null>(null)
   const list = useQuery({
     queryKey: ['admin-shopping'],
@@ -113,7 +114,7 @@ function ShoppingTab() {
   })
   const save = useMutation({
     mutationFn: async () => {
-      const parsed = ItemForm.safeParse({ space: f.space, title: f.title, merchant_name: f.merchant_name, affiliate_url: f.affiliate_url, season: f.season || null, price_tier: f.price_tier || null, price_estimate: f.price ? Number(f.price.replace(',', '.')) : null, composition: f.composition.trim() || null })
+      const parsed = ItemForm.safeParse({ space: f.space, title: f.title, merchant_name: f.merchant_name, affiliate_url: f.affiliate_url, season: f.season || null, price_tier: f.price_tier || null, price_estimate: f.price ? Number(f.price.replace(',', '.')) : null, composition: f.composition.trim() || null, tags: f.tags.split(',').map(t => t.trim()).filter(Boolean) })
       if (!parsed.success) throw new Error(parsed.error.issues[0]?.message ?? 'Formulaire incomplet.')
       if (!file || !/^image\/(jpeg|png|webp)$/.test(file.type) || file.size > 5 * 1024 * 1024) throw new Error('Ajoutez une image JPEG, PNG ou WebP de 5 Mo au plus.')
       const sb = getSupabase(); if (!sb) throw new Error('Service indisponible.')
@@ -136,7 +137,8 @@ function ShoppingTab() {
     <>
       <form className="card" onSubmit={e => { e.preventDefault(); save.mutate() }}>
         <h3 style={{ marginTop: 0 }}>Nouvel article</h3>
-        <label className="fld">Espace<select value={f.space} onChange={e => setF({ ...f, space: e.target.value as 'courses' | 'elegance' })}><option value="elegance">Shopping Élégance</option><option value="courses">Espace Courses</option></select></label>
+        <label className="fld">Espace<select value={f.space} onChange={e => setF({ ...f, space: e.target.value as 'courses' | 'elegance' | 'beaute' })}><option value="elegance">Shopping Élégance</option><option value="beaute">Beauté & soins</option><option value="courses">Espace Courses</option></select></label>
+        <label className="fld">Étiquettes (reliées aux leçons : teint, yeux, levres, demaquillage, pinceaux, spf, hydratation, corps, mains, ongles, parfum, cheveux)<input value={f.tags} onChange={e => setF({ ...f, tags: e.target.value })} placeholder="teint, spf" /></label>
         {field('title', 'Intitulé')}
         {field('merchant_name', 'Marchand')}
         {field('affiliate_url', 'Lien affilié (https)', { type: 'url', inputMode: 'url' })}
@@ -150,7 +152,7 @@ function ShoppingTab() {
       </form>
       <StateView status={list.isPending ? 'loading' : list.isError ? 'error' : (list.data ?? []).length ? 'ready' : 'empty'} empty="Aucun article pour le moment." onRetry={() => void list.refetch()}>
         <ul className="th">{(list.data ?? []).map(x => (
-          <li key={x.id}><span style={{ flex: 1 }}><b>{x.title}</b> <small className="mut">{x.merchant_name} · {x.space === 'elegance' ? 'Élégance' : 'Courses'}{x.composition ? ' · ' + x.composition : ''}</small></span>
+          <li key={x.id}><span style={{ flex: 1 }}><b>{x.title}</b> <small className="mut">{x.merchant_name} · {x.space === 'elegance' ? 'Élégance' : x.space === 'beaute' ? 'Beauté' : 'Courses'}{x.composition ? ' · ' + x.composition : ''}</small></span>
             <button className="chip" onClick={() => toggle.mutate({ id: x.id, is_active: x.is_active })}>{x.is_active ? 'Masquer' : 'Publier'}</button></li>
         ))}</ul>
       </StateView>

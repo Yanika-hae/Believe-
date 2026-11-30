@@ -78,4 +78,6 @@ export function nextStep(xp: number): { stage: Stage; next: Stage | null; pct: n
 /** Nom de la lionne choisi par l'utilisateur (lettres, espaces, tirets, apostrophes ; 20 caractères). */
 export const LION_NAME_RE = /^[\p{L}][\p{L} '’-]{0,19}$/u
 export const cleanLionName = (v: string): string | null => { const n = v.trim().replace(/\s+/g, ' '); return LION_NAME_RE.test(n) ? n : null }
-export const lionNameOf = (s: Readonly<State>): string => s.ui.lionName || 'Ta lionne'
+/** Prénom par défaut si l'utilisatrice n'en a pas choisi (le mot « lionne » n'apparaît jamais dans l'interface). */
+export const DEFAULT_LION_NAME = 'Grâce'
+export const lionNameOf = (s: Readonly<State>): string => s.ui.lionName || DEFAULT_LION_NAME

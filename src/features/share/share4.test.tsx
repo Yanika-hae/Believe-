@@ -40,7 +40,7 @@ describe('Carte d’évolution', () => {
   })
   it('page : aperçu affiché ; sans compte, l’invitation propose de se connecter', () => {
     render(<EvolutionPage S={sample()} upd={() => true} m={null} setM={() => undefined} sub="" />)
-    expect(screen.getByRole('heading', { level: 1, name: 'Ma lionne & Invitations' })).toBeTruthy()
+    expect(screen.getByRole('heading', { level: 1, name: 'Mon évolution & Invitations' })).toBeTruthy()
     expect(screen.getByLabelText('Aperçu de la carte').textContent).toContain('Zara')
     expect(screen.getByText(/disponibles avec un compte/)).toBeTruthy()
   })

@@ -383,3 +383,10 @@ nav.bot .lion-nav[aria-current=page]{background:transparent}
 .inv-link{overflow-wrap:anywhere}.inv-link code{font-size:.9rem;padding:6px 8px;border-radius:8px;background:var(--soft);display:inline-block}
 .fiche ul{list-style:disc;padding-left:1.3em;margin:4px 0 10px}.fiche li{margin:6px 0;padding-left:2px}.fiche li::marker{color:var(--gold)}.fiche h4{margin:14px 0 4px}
 .fiche li,.th .fiche li{display:list-item;list-style:disc outside}
+/* Citations des fiches, Ma liste, suggestions de produits */
+.quote{margin:8px 0 12px;padding:10px 14px;border-left:4px solid var(--deco);border-radius:0 14px 14px 0;background:var(--soft)}
+.quote blockquote{margin:0;font:italic 500 1.02rem/1.5 "Playfair Display",Georgia,serif}
+.quote figcaption{margin-top:4px;font-size:.85rem;color:var(--mut)}
+.wish.on{border-color:var(--r2);color:var(--ink)}.wish svg{vertical-align:-3px}
+.sugg h3{margin:14px 0 6px}.sugg-hint{font-size:.9rem}
+

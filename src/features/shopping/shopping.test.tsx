@@ -16,7 +16,7 @@ describe('Fiche article', () => {
     render(<ShoppingCard it={item} />)
     expect(screen.getByText(/Maison X · 389,00 €/)).toBeTruthy(); expect(screen.getByText(/Luxe/)).toBeTruthy()
     expect(screen.getByText('100 % laine vierge')).toBeTruthy()
-    const a = screen.getByRole('link', { name: /Voir chez Maison X/ })
+    const a = screen.getByRole('link', { name: /Acheter chez Maison X/ })
     expect(a.getAttribute('href')).toBe('https://abc.supabase.co/functions/v1/affiliate-redirect?item=' + item.id)
     expect(a.getAttribute('rel')).toBe('noopener noreferrer sponsored'); expect(a.getAttribute('target')).toBe('_blank')
   })

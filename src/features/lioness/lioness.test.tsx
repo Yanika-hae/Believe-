@@ -37,7 +37,7 @@ describe('Chemin : Ruth → Marthe et Marie → Débora → la femme vertueuse �
     expect(container.querySelector('.lion-crown')).toBeNull()
     rerender(<Lion state="idle_welcome" stage={3} />); expect(container.querySelector('.lion-crown')).toBeNull()
     rerender(<Lion state="idle_welcome" stage={4} />); expect(container.querySelector('.lion-crown')).not.toBeNull()
-    for (const st of LION_STATES) { rerender(<Lion state={st} stage={4} />); expect(screen.getByRole('img').getAttribute('aria-label')).toMatch(/lionne/) }
+    for (const st of LION_STATES) { rerender(<Lion state={st} stage={4} />); expect(screen.getByRole('img').getAttribute('aria-label')).toMatch(/^Grâce /) }
   })
 })
 

@@ -9,7 +9,7 @@ import { getSupabase } from '../../infra/supabase'
 import { InfoButton } from '../../components/ui/kit'
 import { BOOKS, Book } from '../academy/content'
 
-const Row = z.object({ id: z.string().uuid(), title: z.string(), author: z.string(), summary: z.string(), key_points_json: z.array(z.string()), takeaways_json: z.array(z.string()), debate_topics_json: z.array(z.string()), current_events_link: z.string().nullable(), is_premium: z.boolean() })
+const Row = z.object({ id: z.string().uuid(), title: z.string(), author: z.string(), summary: z.string(), key_points_json: z.array(z.string()), takeaways_json: z.array(z.string()), debate_topics_json: z.array(z.string()), quotes_json: z.array(z.object({ text: z.string(), source: z.string() })).default([]), current_events_link: z.string().nullable(), is_premium: z.boolean() })
 
 /** Catalogue : fiches intégrées à l'application, complétées par celles publiées depuis le Back-Office (même identifiant = la version en ligne l'emporte). */
 function useCatalog(signed: boolean) {
@@ -17,9 +17,9 @@ function useCatalog(signed: boolean) {
     queryKey: ['library-books'], enabled: signed,
     queryFn: async () => {
       const sb = getSupabase(); if (!sb) return []
-      const { data, error } = await sb.from('library_books').select('id, title, author, summary, key_points_json, takeaways_json, debate_topics_json, current_events_link, is_premium').order('created_at', { ascending: false }).limit(200)
+      const { data, error } = await sb.from('library_books').select('id, title, author, summary, key_points_json, takeaways_json, debate_topics_json, quotes_json, current_events_link, is_premium').order('created_at', { ascending: false }).limit(200)
       if (error) throw new Error('library')
-      return z.array(Row).parse(data).map(r => Book.parse({ ...r, key_points: r.key_points_json, takeaways: r.takeaways_json, debate_topics: r.debate_topics_json }))
+      return z.array(Row).parse(data).map(r => Book.parse({ ...r, key_points: r.key_points_json, takeaways: r.takeaways_json, debate_topics: r.debate_topics_json, quotes: r.quotes_json }))
     },
   })
   const byId = new Map<string, Book>(BOOKS.map(b => [b.id, b]))
@@ -34,6 +34,7 @@ export function BookFiche({ b }: { b: Book }) {
       <h4>Points clés</h4><ul>{b.key_points.map((x, i) => <li key={i}>{x}</li>)}</ul>
       <h4>À retenir</h4><ul>{b.takeaways.map((x, i) => <li key={i}>{x}</li>)}</ul>
       {b.debate_topics.length > 0 && <><h4>Axes de débat</h4><ul>{b.debate_topics.map((x, i) => <li key={i}>{x}</li>)}</ul></>}
+      {b.quotes.length > 0 && <><h4>Citations à retenir</h4>{b.quotes.map((x, i) => <figure key={i} className="quote"><blockquote>« {x.text} »</blockquote><figcaption>{b.author.split(',')[0]} · {x.source}</figcaption></figure>)}</>}
       {b.current_events_link && <><h4>Et aujourd’hui</h4><p>{b.current_events_link}</p></>}
     </div>
   )

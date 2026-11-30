@@ -39,9 +39,9 @@ describe('Rubriques 1 et 2 : accueil guidé du premier lancement (orientation, a
 
   it('prénom de la lionne choisi dès l’inscription (facultatif, contrôlé)', async () => {
     await mount('#/4', first)
-    type('Donne un prénom à ta lionne', '<b>'); fireEvent.click(btn('Commencer'))
+    type('Comment veux-tu m’appeler ?', '<b>'); fireEvent.click(btn('Commencer'))
     expect(screen.getByText('Choisissez un prénom de 1 à 20 lettres.')).toBeTruthy(); expect(h1()).toBe('Bienvenue dans Believe')
-    type('Donne un prénom à ta lionne', ' Grâce '); fireEvent.click(btn('Commencer'))
+    type('Comment veux-tu m’appeler ?', ' Grâce '); fireEvent.click(btn('Commencer'))
     expect(h1()).toBe('Vos autorisations'); expect(stored().ui.lionName).toBe('Grâce')
   })
 

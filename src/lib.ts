@@ -63,6 +63,8 @@ export interface State {
   srs?: Record<string, { b: number; due: string }>
   /** Bibliothèque, offre gratuite : fiche débloquée ce mois-ci. */
   libUnlock?: { month: string; id: string }
+  /** « Ma liste » : produits du shop gardés pour plus tard (aucun prix ni donnée de paiement). */
+  wish?: { id: string; t: string; m: string }[]
   /** Liste de courses (Espace Courses) : gardée sur l'appareil. */
   groceries?: { id: string; t: string; done: boolean }[]
   v: 2; profile: Profile | null; habits: Habit[]; checks: Record<string, string[]>; weekStart: string | null
@@ -172,6 +174,7 @@ const schema = V.obj({
   bodyHair: V.opt(V.obj({ skin: V.lit('seche', 'mixte', 'grasse', 'sensible', 'normale'), hair: V.lit('raides', 'ondules', 'boucles', 'crepus'), goal: V.lit('eclat', 'hydratation', 'pousse', 'simplicite') })),
   lang: V.opt(V.obj({ target: V.lit('en', 'fr'), done: V.rec(V.day, 2000, /^[0-9a-f-]{36}$/) })),
   libUnlock: V.opt(V.obj({ month: V.pat(/^\d{4}-\d{2}$/, 7), id: V.pat(/^[0-9a-f-]{36}$/, 36) })),
+  wish: V.opt(V.arr(V.obj({ id: V.pat(/^[0-9a-f-]{36}$/, 36), t: V.str(160, 1), m: V.str(80, 1) }), 200)),
   srs: V.opt(V.rec(V.obj({ b: V.int(1, 6), due: V.day }), 20000, /^[0-9a-f-]{36}$/)),
   groceries: V.opt(V.arr(V.obj({ id: V.str(80, 1), t: V.str(120, 1), done: V.bool }), 300)),
   nudge: V.opt(V.obj({ on: V.bool, last: V.nul(V.pat(/^\d{4}-\d{2}-\d{2}@\d{1,2}$/, 20)) })),
@@ -210,7 +213,7 @@ export function convert(o: unknown): { s: State | null; err: string | null } {
   if (o.calm !== undefined) out.calm = o.calm
   if (o.nudge !== undefined) out.nudge = o.nudge
   if (o.groceries !== undefined) out.groceries = o.groceries
-  for (const k of ['eleg', 'bodyHair', 'lang', 'srs', 'libUnlock'] as const) if (o[k] !== undefined) out[k] = o[k] // champ facultatif (absent de DEF) : conservé tel quel, validé par le schéma
+  for (const k of ['eleg', 'bodyHair', 'lang', 'srs', 'libUnlock', 'wish'] as const) if (o[k] !== undefined) out[k] = o[k] // champ facultatif (absent de DEF) : conservé tel quel, validé par le schéma
   for (const k of NEST) if (V.isObj(o[k])) out[k] = { ...(base[k] as object), ...(o[k] as object) }
   if (o.v === 1 || V.isObj(out.profile)) out.ui = { ...(out.ui as object), onboard: true } // données existantes (ancienne version, import, profil déjà rempli) : pas d'accueil guidé
   if (Array.isArray(out.habits)) out.habits = JSON.parse(JSON.stringify(out.habits)) // copie : le document d'origine n'est jamais modifié

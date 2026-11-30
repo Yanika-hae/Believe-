@@ -84,7 +84,7 @@ export default function RecipesPage({ S, upd, m, account }: P) {
       {m && <p className={m.e ? 'ko' : 'ok'} role="status">{m.t}</p>}
       <Groceries S={S} upd={upd} />
       <h2>Recettes</h2>
-      {!signed ? (account ? <AccountCard account={account} /> : <p className="mut">Les fiches recettes sont disponibles avec un compte Believe. Vous pouvez aussi composer des recettes dans la rubrique <a href="#/8">Santé</a>.</p>) : (
+      {!signed ? (account?.available ? <AccountCard account={account} /> : <p className="mut">Les fiches recettes sont disponibles avec un compte Believe. Vous pouvez aussi composer des recettes dans la rubrique <a href="#/8">Santé</a>.</p>) : (
         <StateView status={status} empty="Les premières fiches recettes arrivent bientôt." onRetry={() => void rq.refetch()}>
           {(rq.data ?? []).map(r => <RecipeCard key={r.id} r={r} S={S} upd={upd} open={open === r.id} onOpen={() => setOpen(open === r.id ? null : r.id)} />)}
         </StateView>

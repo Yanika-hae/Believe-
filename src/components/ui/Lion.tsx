@@ -10,6 +10,10 @@ export type LionState = 'idle_welcome' | 'success_habit' | 'soft_encouragement' 
 export const LION_STATES: readonly LionState[] = ['idle_welcome', 'success_habit', 'soft_encouragement', 'focus_academy', 'rest_evening']
 export type Stage = 0 | 1 | 2 | 3 | 4
 
+/** Prénom affiché dans les libellés accessibles (fixé par l'application à partir du choix de l'utilisatrice). */
+let lionName = 'Grâce'
+export const setLionName = (n: string) => { lionName = n }
+
 /**
  * Humeur selon l'heure et l'avancement des habitudes du jour :
  * soir (≥ 21 h) ou Journée calme → repos ; toutes les habitudes faites → célébration ; hier manqué sans rien aujourd'hui → encouragement ; sinon → accueil.
@@ -87,7 +91,7 @@ export function Lion({ state, size = 120, decorative = false, stage = 0 }: { sta
   const swingL = still || !happy ? null : <Swing cx={SHOULDER.L[0]} cy={SHOULDER.L[1]} amp={8} dur=".7s" />
   return (
     <svg className={'lion lion--' + state + ' stage-' + stage} width={size} height={Math.round(size * 1.125)} viewBox="0 0 160 180"
-      role={decorative ? undefined : 'img'} aria-hidden={decorative || undefined} aria-label={decorative ? undefined : t(`lion.${state}`)}>
+      role={decorative ? undefined : 'img'} aria-hidden={decorative || undefined} aria-label={decorative ? undefined : t(`lion.${state}`, { name: lionName })}>
       <defs>
         <radialGradient id={'fur' + id} cx="50%" cy="38%" r="65%"><stop offset="0" stopColor="#F7CB86" /><stop offset=".7" stopColor="#EBAE62" /><stop offset="1" stopColor="#D48F45" /></radialGradient>
         <linearGradient id={'body' + id} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#F0B868" /><stop offset="1" stopColor="#D48F45" /></linearGradient>
@@ -172,6 +176,8 @@ export function Lion({ state, size = 120, decorative = false, stage = 0 }: { sta
             {/* joues, museau, nez rose, moustaches */}
             <ellipse cx="44" cy="82" rx="7" ry="4" fill={C.blush} opacity=".65" />
             <ellipse cx="116" cy="82" rx="7" ry="4" fill={C.blush} opacity=".65" />
+            {/* hachures de rougissement, comme dans les mangas */}
+            <path d="M40 79 l-2.5 5 M44.5 79 l-2.5 5 M49 79 l-2.5 5 M113 79 l-2.5 5 M117.5 79 l-2.5 5 M122 79 l-2.5 5" stroke="#D9605F" strokeWidth="1.3" strokeLinecap="round" opacity=".75" />
             <path d="M62 86 C62 76 72 74 80 76 C88 74 98 76 98 86 C98 98 88 104 80 104 C72 104 62 98 62 86 Z" fill={C.cream} />
             <path d="M73 80 Q80 76 87 80 Q85 87 80 88 Q75 87 73 80 Z" fill={C.pink} stroke={C.line} strokeWidth="1.3" />
             {happy

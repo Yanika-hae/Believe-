@@ -51,7 +51,7 @@ export function JourneySheet({ S, upd, open, onClose }: { S: State; upd: Upd; op
   const rename = () => {
     const n = cleanLionName(v)
     if (!n) return setEr('Choisissez un prénom de 1 à 20 lettres.')
-    setEr(''); upd(s => { s.ui.lionName = n }, 'Votre lionne s’appelle désormais ' + n + '.')
+    setEr(''); upd(s => { s.ui.lionName = n }, 'Elle s’appelle désormais ' + n + '.')
   }
   return (
     <BottomSheet open={open} onClose={onClose} title={'Le chemin de ' + name}>
@@ -70,9 +70,9 @@ export function JourneySheet({ S, upd, open, onClose }: { S: State; upd: Upd; op
       </ol>
       <h3>Équilibre de vie</h3>
       <ul className="gd-dom solid">{DOMAINS.map(d => <li key={d.key}><span>{d.label} · {dx[d.key]} pts</span><b style={{ width: Math.round((dx[d.key] / Math.max(1, ...Object.values(dx))) * 100) + '%' }} /></li>)}</ul>
-      <h3>Prénom de votre lionne</h3>
+      <h3>Changer son prénom</h3>
       <form className="row" onSubmit={e => { e.preventDefault(); rename() }}>
-        <input aria-label="Prénom de la lionne" maxLength={20} value={v} placeholder="Ex. Ava, Grâce, Joy" onChange={e => setV(e.target.value)} style={{ width: 'auto', flex: '1 1 160px' }} />
+        <input aria-label={"Prénom de " + name} maxLength={20} value={v} placeholder="Ex. Ava, Zara, Joy" onChange={e => setV(e.target.value)} style={{ width: 'auto', flex: '1 1 160px' }} />
         <button className="btn alt">Renommer</button>
       </form>
       {er && <p className="ko" role="alert">{er}</p>}

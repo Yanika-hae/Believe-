@@ -96,7 +96,7 @@ export default function ScannerPage({ upd, account, paywall }: P) {
       <div className="ti"><h1>Scanner</h1>
         <InfoButton topic="Scanner"><p>Photographiez un repas pour une estimation nutritionnelle, une tenue pour des conseils d’harmonie, ou un code-barres pour la fiche du produit. Les photos ne sont pas conservées.</p><p>Les valeurs nutritionnelles sont des estimations : elles ne remplacent pas l’avis d’un professionnel de santé.</p></InfoButton>
       </div>
-      {!signed && (account ? <AccountCard account={account} /> : <p className="mut">L’analyse est disponible avec un compte Believe.</p>)}
+      {!signed && (account?.available ? <AccountCard account={account} /> : <p className="mut">L’analyse est disponible avec un compte Believe.</p>)}
       <div className="chips" role="group" aria-label="Que voulez-vous analyser ?">
         {PURPOSES.map(([p, l]) => <button key={p} className="chip" aria-pressed={purpose === p} onClick={() => { setPurpose(p); reset() }}>{l}</button>)}
       </div>

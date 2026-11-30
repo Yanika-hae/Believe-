@@ -27,7 +27,7 @@ export const en: Messages = {
     },
     community: {
       title: 'Community', lead: 'Moving forward together, with kindness.',
-      evolution: { t: 'My lioness & Invites', d: 'Your progress card to share, and 14 free Pro days for you and a friend' },
+      evolution: { t: 'My progress & Invites', d: 'Your progress card to share, and 14 free Pro days for you and a friend' },
       share: { t: 'Share your progress', d: 'Your summary and badges, to share if you wish' },
       friends: { t: 'Friends & Stories', d: 'Coming soon: your loved ones and their daily stories' },
       messages: { t: 'Messages', d: 'Coming soon: private conversations and groups' },
@@ -42,10 +42,10 @@ export const en: Messages = {
   },
   info: { open: 'Learn more: {{topic}}', close: 'Close' },
   lion: {
-    label: 'Believe lioness',
-    idle_welcome: 'The lioness greets you.', success_habit: 'The lioness celebrates your success.',
-    soft_encouragement: 'The lioness gently encourages you.', focus_academy: 'The lioness is focused with you.',
-    rest_evening: 'The lioness is resting: have a lovely evening.',
+    label: '{{name}}',
+    idle_welcome: '{{name}} greets you.', success_habit: '{{name}} celebrates your success.',
+    soft_encouragement: '{{name}} gently encourages you.', focus_academy: '{{name}} is focused with you.',
+    rest_evening: '{{name}} is resting: have a lovely evening.',
     greet: { morning: 'Good morning', afternoon: 'Good afternoon', evening: 'Good evening' },
     line: {
       idle_welcome: 'One more day to move forward, step by step.',

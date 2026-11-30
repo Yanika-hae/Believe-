@@ -15,7 +15,7 @@ export function buildSql(c) {
     for (const w of l.words) out.push(`INSERT INTO public.vocabulary_words (id, lesson_id, term, translation, phonetic, context_sentence) VALUES (${q(w.id)}, ${q(l.id)}, ${q(w.term)}, ${q(w.translation)}, ${q(w.phonetic)}, ${q(w.context_sentence)}) ON CONFLICT (id) DO NOTHING;`)
   }
   out.push('')
-  for (const b of c.books) out.push(`INSERT INTO public.library_books (id, title, author, summary, key_points_json, takeaways_json, debate_topics_json, current_events_link, is_premium) VALUES (${q(b.id)}, ${q(b.title)}, ${q(b.author)}, ${q(b.summary)}, ${j(b.key_points)}, ${j(b.takeaways)}, ${j(b.debate_topics)}, ${q(b.current_events_link)}, ${q(b.is_premium)}) ON CONFLICT (id) DO NOTHING;`)
+  for (const b of c.books) out.push(`INSERT INTO public.library_books (id, title, author, summary, key_points_json, takeaways_json, debate_topics_json, quotes_json, current_events_link, is_premium) VALUES (${q(b.id)}, ${q(b.title)}, ${q(b.author)}, ${q(b.summary)}, ${j(b.key_points)}, ${j(b.takeaways)}, ${j(b.debate_topics)}, ${j(b.quotes ?? [])}, ${q(b.current_events_link)}, ${q(b.is_premium)}) ON CONFLICT (id) DO NOTHING;`)
   return out.join('\n') + '\n'
 }
 

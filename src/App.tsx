@@ -11,10 +11,10 @@ import { useTranslation } from 'react-i18next'
 import type { LucideIcon } from 'lucide-react'
 import { Gem, GraduationCap, Home as HomeIcon, Plus, Users } from 'lucide-react'
 import { Icon } from './components/ui/kit'
-import { Lion } from './components/ui/Lion'
+import { Lion, setLionName } from './components/ui/Lion'
 import { LionMoment, celebrateLevel, setLionStage } from './components/ui/LionMoment'
 import { MiniPlayer, setPlayerUser } from './features/media/player'
-import { stageOf, xpFrom } from './features/lioness/growth'
+import { lionNameOf, stageOf, xpFrom } from './features/lioness/growth'
 import { Hub } from './features/hubs/Hubs'
 import { applyStarters } from './features/habits/habits'
 import { useHabitNudges } from './features/habits/useHabitNudges'
@@ -154,6 +154,7 @@ function Shell() {
   // Croissance de la lionne : un nouveau palier est célébré une fois ; le premier calcul (utilisateur existant) est enregistré sans célébration.
   const stage = stageOf(xpFrom(S))
   setLionStage(stage)
+  setLionName(lionNameOf(S))
   useEffect(() => {
     if (!S.ui.onboard) return
     const seen = S.ui.lionStage

@@ -29,7 +29,7 @@ describe('Mascotte Lion', () => {
   it('les 5 états du cahier des charges s’affichent avec une description accessible', () => {
     for (const s of LION_STATES) {
       render(<Lion state={s} />)
-      expect(screen.getByRole('img', { name: i18n.t(`lion.${s}`) }).getAttribute('class')).toContain('lion--' + s)
+      expect(screen.getByRole('img', { name: i18n.t(`lion.${s}`, { name: 'Grâce' }) }).getAttribute('class')).toContain('lion--' + s)
       cleanup()
     }
   })
@@ -58,7 +58,7 @@ describe('Quatre états d’écran', () => {
     const { rerender } = render(<StateView status="loading" />)
     expect(screen.getByTestId('skeleton')).toBeTruthy()
     rerender(<StateView status="empty" empty="Aucune tenue cette saison." />)
-    expect(screen.getByText('Aucune tenue cette saison.')).toBeTruthy(); expect(screen.getByRole('img', { name: i18n.t('lion.soft_encouragement') })).toBeTruthy()
+    expect(screen.getByText('Aucune tenue cette saison.')).toBeTruthy(); expect(screen.getByRole('img', { name: i18n.t('lion.soft_encouragement', { name: 'Grâce' }) })).toBeTruthy()
     rerender(<StateView status="error" />)
     expect(screen.getByRole('alert').textContent).not.toMatch(/error|500|exception|fetch/i)
     rerender(<StateView status="offline"><p>Données en cache</p></StateView>)

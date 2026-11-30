@@ -11,7 +11,7 @@ export type PriceTier = z.infer<typeof PriceTier>
 
 export const ShoppingItem = z.object({
   id: z.string().uuid(),
-  space: z.enum(['courses', 'elegance']),
+  space: z.enum(['courses', 'elegance', 'beaute']),
   title: z.string(),
   season: Season.nullable(),
   price_tier: PriceTier.nullable(),
@@ -19,6 +19,7 @@ export const ShoppingItem = z.object({
   composition: z.string().nullable(),
   image_url: z.string(),
   merchant_name: z.string(),
+  tags: z.array(z.string()).default([]),
 })
 export type ShoppingItem = z.infer<typeof ShoppingItem>
 
@@ -58,14 +59,14 @@ export const safeImage = (url: string): string | null => {
   try { const u = new URL(url); return u.protocol === 'https:' && /\.supabase\.co$/.test(u.hostname) ? u.toString() : null } catch { return null }
 }
 
-export function useShopping(space: 'courses' | 'elegance', enabled: boolean) {
+export function useShopping(space: 'courses' | 'elegance' | 'beaute', enabled: boolean) {
   return useQuery({
     queryKey: ['shopping', space],
     enabled,
     queryFn: async (): Promise<ShoppingItem[]> => {
       const sb = getSupabase()
       if (!sb) return []
-      const { data, error } = await sb.from('shopping_items').select('id, space, title, season, price_tier, price_estimate, composition, image_url, merchant_name').eq('space', space).eq('is_active', true).order('created_at', { ascending: false }).limit(200)
+      const { data, error } = await sb.from('shopping_items').select('id, space, title, season, price_tier, price_estimate, composition, image_url, merchant_name, tags').eq('space', space).eq('is_active', true).order('created_at', { ascending: false }).limit(200)
       if (error) throw new Error('shopping')
       return z.array(ShoppingItem).parse(data)
     },

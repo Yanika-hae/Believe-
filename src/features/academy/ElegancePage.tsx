@@ -9,6 +9,7 @@ import { setLocalConsent, hasLocalConsent, pushConsents } from '../auth/consents
 import { updateCloudProfile } from '../auth/profile'
 import { getSupabase } from '../../infra/supabase'
 import { CAT_LABEL, ELEGANCE, type Elegance } from './content'
+import Suggestions from '../shopping/Suggestions'
 import { GOAL, HAIR, SKIN, careTip, completeLesson, lessonOfDay, nextUnlock, type BodyHair } from './elegance'
 import { syncLessonProgress } from './progress'
 
@@ -79,12 +80,13 @@ export default function ElegancePage({ S, upd, account, ent, paywall }: P) {
       <h2>{l.title}</h2>
       <LessonText text={l.content} />
       {l.category === 'soin_corps' && tip && <p className="tip">{tip}</p>}
+      <Suggestions tags={l.shop_tags} S={S} upd={upd} account={account} />
     </article>
   )
   return (
     <>
       <div className="ti"><h1>Élégance & Soins</h1>
-        <InfoButton topic="Élégance & Soins"><p>Chaque jour, une leçon courte : bienséance, art de la table, art vestimentaire, soin du corps et des cheveux. Terminez-la, et la suivante se débloque le lendemain. Avec Believe Pro, toutes les leçons sont accessibles à tout moment.</p></InfoButton>
+        <InfoButton topic="Élégance & Soins"><p>Chaque jour, une leçon courte : bienséance, art de la table, art vestimentaire, maquillage, soin du corps et des cheveux. Des produits du shop sont suggérés avec certaines leçons : garde-les dans « Ma liste ». Terminez-la, et la suivante se débloque le lendemain. Avec Believe Pro, toutes les leçons sont accessibles à tout moment.</p></InfoButton>
       </div>
       <LionSays state="focus_academy" size={88}>{d.status === 'todo' ? 'Leçon ' + (d.index + 1) + ' sur ' + ELEGANCE.length + ' : prête à apprendre avec moi ?' : d.status === 'done_today' ? 'Leçon du jour terminée ! La suivante t’attend demain.' : 'Tu as terminé toutes les leçons. Quelle élégance !'}</LionSays>
       {d.lesson && show(d.lesson)}

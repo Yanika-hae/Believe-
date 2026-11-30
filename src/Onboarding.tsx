@@ -78,9 +78,9 @@ export default function Onboarding({ S, upd, onFinish, account }: { S: State; up
           <div className="card name-lion">
             <Lion state="idle_welcome" size={86} />
             <div>
-              <label htmlFor="lname"><b>Donne un prénom à ta lionne</b></label>
-              <p className="mut" style={{ margin: '2px 0 6px' }}>Elle t’accompagne chaque jour et grandit avec toi, de Ruth jusqu’à Esther.</p>
-              <input id="lname" maxLength={20} placeholder="Ex. Ava, Grâce, Joy" value={lname} onChange={e => { setLname(e.target.value); setLerr('') }} />
+              <label htmlFor="lname"><b>Comment veux-tu m’appeler ?</b></label>
+              <p className="mut" style={{ margin: '2px 0 6px' }}>Je t’accompagne chaque jour et je grandis avec toi, de Ruth jusqu’à Esther. Sans choix, je m’appelle Grâce.</p>
+              <input id="lname" maxLength={20} placeholder="Ex. Ava, Zara, Joy" value={lname} onChange={e => { setLname(e.target.value); setLerr('') }} />
               {lerr && <p className="ko" role="alert">{lerr}</p>}
             </div>
           </div>

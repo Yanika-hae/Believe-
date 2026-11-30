@@ -1,66 +1,117 @@
 -- Contenus de départ de l’Académie et de la Bibliothèque (généré par scripts/gen-academy-sql.mjs depuis src/content/academy.json : ne pas modifier à la main).
 -- ON CONFLICT DO NOTHING : rejouable, et les contenus modifiés ensuite depuis le Back-Office ne sont jamais écrasés.
 
-INSERT INTO public.elegance_lessons (id, category, title, content, daily_order, is_premium) VALUES ('fa2dfa34-304d-564d-bbd5-6cfd5e7d936c', 'bienseance', 'Saluer avec élégance', 'Un salut réussi tient en trois gestes : regarder la personne, sourire, dire son prénom.
+INSERT INTO public.elegance_lessons (id, category, title, content, daily_order, is_premium) VALUES ('fa2dfa34-304d-564d-bbd5-6cfd5e7d936c', 'bienseance', 'Saluer avec élégance', 'Un salut réussi tient en trois gestes : regarder la personne, sourire, dire son prénom.
 • Levez-vous pour saluer quelqu’un qui arrive, si vous êtes assise.
 • Une poignée de main brève et franche, ni molle ni écrasante.
-• Répétez le prénom entendu : « Ravie de vous rencontrer, Claire. » Vous le retiendrez mieux.
-À retenir : la politesse est une attention, pas une performance.', 1, false) ON CONFLICT (id) DO NOTHING;
+• Répétez le prénom entendu : « Ravie de vous rencontrer, Claire. » Vous le retiendrez mieux.
+À retenir : la politesse est une attention, pas une performance.', 1, false) ON CONFLICT (id) DO NOTHING;
+INSERT INTO public.elegance_lessons (id, category, title, content, daily_order, is_premium) VALUES ('4e062e40-8708-59be-b1cc-9135281ad6c2', 'soin_corps', 'Une routine du soir en cinq minutes', 'Le soir, la peau se répare : une routine courte et régulière suffit.
+• Démaquiller et nettoyer doucement, sans frotter.
+• Hydrater avec un soin adapté à votre peau.
+• Poser le téléphone un peu avant de dormir : le sommeil est le premier soin.
+À retenir : la régularité compte plus que le nombre de produits.', 2, false) ON CONFLICT (id) DO NOTHING;
+INSERT INTO public.elegance_lessons (id, category, title, content, daily_order, is_premium) VALUES ('ac6632ff-ddb2-5e5e-8bae-fc366f75acf9', 'maquillage', 'Un teint frais en cinq minutes', 'Le plus beau maquillage est celui qui laisse voir votre peau.
+• Peau propre et hydratée d’abord : un maquillage tient mal sur une peau qui tire.
+• Une protection solaire chaque matin, même en hiver.
+• Un correcteur seulement là où c’est utile (cernes, petites rougeurs), estompé du bout du doigt.
+• Une touche de blush sur le haut des pommettes, en souriant, pour la bonne mine.
+À retenir : moins de produit, mieux estompé.', 3, false) ON CONFLICT (id) DO NOTHING;
 INSERT INTO public.elegance_lessons (id, category, title, content, daily_order, is_premium) VALUES ('9b371a8f-927c-5b79-b29d-f0c7cd41649a', 'art_table', 'Dresser une table simple et soignée', 'Une belle table n’exige pas de vaisselle précieuse, seulement de l’ordre.
 • Les fourchettes à gauche, les couteaux à droite, lame tournée vers l’assiette.
 • Les verres en haut à droite, du plus grand au plus petit.
 • La serviette pliée à gauche ou posée sur l’assiette.
-À retenir : on utilise les couverts de l’extérieur vers l’intérieur, au fil des plats.', 2, false) ON CONFLICT (id) DO NOTHING;
+À retenir : on utilise les couverts de l’extérieur vers l’intérieur, au fil des plats.', 4, false) ON CONFLICT (id) DO NOTHING;
 INSERT INTO public.elegance_lessons (id, category, title, content, daily_order, is_premium) VALUES ('c6307c4c-fa15-573d-ac9d-82af5a9f50b8', 'vestimentaire', 'La règle des trois couleurs', 'Une tenue harmonieuse se limite souvent à trois couleurs.
 • Une couleur de base neutre (marine, beige, gris, noir).
 • Une couleur secondaire qui l’accompagne.
-• Une touche d’accent, en petite surface : un foulard, un sac, un bijou.
-À retenir : les matières et les coupes comptent autant que les couleurs.', 3, false) ON CONFLICT (id) DO NOTHING;
-INSERT INTO public.elegance_lessons (id, category, title, content, daily_order, is_premium) VALUES ('4e062e40-8708-59be-b1cc-9135281ad6c2', 'soin_corps', 'Une routine du soir en cinq minutes', 'Le soir, la peau se répare : une routine courte et régulière suffit.
-• Démaquiller et nettoyer doucement, sans frotter.
-• Hydrater avec un soin adapté à votre peau.
-• Poser le téléphone un peu avant de dormir : le sommeil est le premier soin.
-À retenir : la régularité compte plus que le nombre de produits.', 4, false) ON CONFLICT (id) DO NOTHING;
-INSERT INTO public.elegance_lessons (id, category, title, content, daily_order, is_premium) VALUES ('90c3da9a-5e03-5a8f-80ab-543667e1765e', 'bienseance', 'L’art de la conversation : écouter d’abord', 'Une conversation élégante commence par l’écoute.
-• Posez des questions ouvertes : « Qu’est-ce qui vous a amenée ici ? »
+• Une touche d’accent, en petite surface : un foulard, un sac, un bijou.
+À retenir : les matières et les coupes comptent autant que les couleurs.', 5, false) ON CONFLICT (id) DO NOTHING;
+INSERT INTO public.elegance_lessons (id, category, title, content, daily_order, is_premium) VALUES ('90c3da9a-5e03-5a8f-80ab-543667e1765e', 'bienseance', 'L’art de la conversation : écouter d’abord', 'Une conversation élégante commence par l’écoute.
+• Posez des questions ouvertes : « Qu’est-ce qui vous a amenée ici ? »
 • Laissez l’autre finir ses phrases, même si vous avez hâte de répondre.
 • Évitez de parler de vous plus que de l’autre.
-À retenir : on se souvient de qui nous a écoutés.', 5, false) ON CONFLICT (id) DO NOTHING;
+À retenir : on se souvient de qui nous a écoutés.', 6, false) ON CONFLICT (id) DO NOTHING;
+INSERT INTO public.elegance_lessons (id, category, title, content, daily_order, is_premium) VALUES ('af605a13-40c5-5a77-aa7f-1182162d2eae', 'soin_corps', 'Prendre soin de ses cheveux selon leur texture', 'Chaque texture a ses besoins.
+• Cheveux bouclés et crépus : hydratation et nutrition, peu de shampoing, démêlage sur cheveux humides.
+• Cheveux fins : soins légers, rinçage soigné, pas d’excès d’huile.
+• Pour tous : limiter la chaleur et protéger les longueurs la nuit (taie en satin, foulard).
+À retenir : observez vos cheveux, ils vous disent ce dont ils ont besoin.', 7, false) ON CONFLICT (id) DO NOTHING;
+INSERT INTO public.elegance_lessons (id, category, title, content, daily_order, is_premium) VALUES ('eb688c9b-a099-578f-abd0-5c124b7503b0', 'maquillage', 'Le regard : mascara et sourcils', 'Des sourcils soignés encadrent tout le visage.
+• Brossez les sourcils vers le haut, puis comblez seulement les trous par petits traits.
+• Le mascara : de la racine vers la pointe, en zigzag, une ou deux couches.
+• Un trait fin au ras des cils supérieurs suffit pour la journée.
+À retenir : un regard net plutôt que chargé.', 8, false) ON CONFLICT (id) DO NOTHING;
 INSERT INTO public.elegance_lessons (id, category, title, content, daily_order, is_premium) VALUES ('8a98e539-c7ab-55b6-ac83-9bd19666e363', 'art_table', 'Tenir ses couverts et poser sa serviette', 'Les gestes à table se remarquent sans qu’on y pense.
-• Pendant une pause, posez les couverts croisés sur l’assiette ; à la fin, parallèles.
+• Pendant une pause, posez les couverts croisés sur l’assiette ; à la fin, parallèles.
 • Portez la fourchette à la bouche, et non la bouche vers l’assiette.
 • En quittant la table, laissez la serviette dépliée à gauche de l’assiette.
-À retenir : la discrétion est la meilleure des manières.', 6, false) ON CONFLICT (id) DO NOTHING;
-INSERT INTO public.elegance_lessons (id, category, title, content, daily_order, is_premium) VALUES ('e7675125-4906-58c7-8190-4429cfb187fd', 'vestimentaire', 'Nouer une écharpe : le nœud parisien', 'Un nœud simple, chic et chaud.
+À retenir : la discrétion est la meilleure des manières.', 9, false) ON CONFLICT (id) DO NOTHING;
+INSERT INTO public.elegance_lessons (id, category, title, content, daily_order, is_premium) VALUES ('e7675125-4906-58c7-8190-4429cfb187fd', 'vestimentaire', 'Nouer une écharpe : le nœud parisien', 'Un nœud simple, chic et chaud.
 • Pliez l’écharpe en deux dans la longueur.
 • Posez-la autour du cou, la boucle d’un côté, les deux pans de l’autre.
 • Glissez les deux pans dans la boucle, puis ajustez sans serrer.
-À retenir : une matière naturelle (laine, cachemire, soie) tombe mieux et dure plus longtemps.', 7, false) ON CONFLICT (id) DO NOTHING;
-INSERT INTO public.elegance_lessons (id, category, title, content, daily_order, is_premium) VALUES ('af605a13-40c5-5a77-aa7f-1182162d2eae', 'soin_corps', 'Prendre soin de ses cheveux selon leur texture', 'Chaque texture a ses besoins.
-• Cheveux bouclés et crépus : hydratation et nutrition, peu de shampoing, démêlage sur cheveux humides.
-• Cheveux fins : soins légers, rinçage soigné, pas d’excès d’huile.
-• Pour tous : limiter la chaleur et protéger les longueurs la nuit (taie en satin, foulard).
-À retenir : observez vos cheveux, ils vous disent ce dont ils ont besoin.', 8, false) ON CONFLICT (id) DO NOTHING;
+À retenir : une matière naturelle (laine, cachemire, soie) tombe mieux et dure plus longtemps.', 10, false) ON CONFLICT (id) DO NOTHING;
 INSERT INTO public.elegance_lessons (id, category, title, content, daily_order, is_premium) VALUES ('11146a64-2b66-5b89-b8d8-df7618ef3bdc', 'bienseance', 'Remercier par écrit', 'Un mot de remerciement écrit laisse une trace durable.
 • Envoyez-le dans les deux jours qui suivent l’attention reçue.
-• Soyez précise : nommez le cadeau ou le moment partagé.
-• Trois phrases suffisent : merci, ce que cela vous a apporté, un vœu pour la personne.
-À retenir : la gratitude exprimée nourrit les relations.', 9, false) ON CONFLICT (id) DO NOTHING;
-INSERT INTO public.elegance_lessons (id, category, title, content, daily_order, is_premium) VALUES ('36bb8973-be03-5da1-a888-54fce1d18aec', 'art_table', 'Recevoir chez soi sans stress', 'Recevoir, c’est d’abord accueillir.
-• Préparez à l’avance un plat simple, que vous maîtrisez.
-• Mettez la table la veille si possible.
-• Accueillez vos invités vous-même, avec quelque chose à boire dès leur arrivée.
-À retenir : vos invités se souviendront de votre présence, pas de la perfection du repas.', 10, false) ON CONFLICT (id) DO NOTHING;
-INSERT INTO public.elegance_lessons (id, category, title, content, daily_order, is_premium) VALUES ('9fe061d1-2555-5742-947f-2b387df17d3d', 'vestimentaire', 'Bâtir une garde-robe capsule', 'Moins de pièces, mieux choisies, toutes assorties.
-• Choisissez deux ou trois couleurs de base qui vont ensemble.
-• Privilégiez des coupes intemporelles et des matières de qualité.
-• Avant chaque achat, demandez-vous avec combien de pièces il s’accorde.
-À retenir : une garde-robe pensée simplifie les matins et respecte le budget.', 11, false) ON CONFLICT (id) DO NOTHING;
+• Soyez précise : nommez le cadeau ou le moment partagé.
+• Trois phrases suffisent : merci, ce que cela vous a apporté, un vœu pour la personne.
+À retenir : la gratitude exprimée nourrit les relations.', 11, false) ON CONFLICT (id) DO NOTHING;
 INSERT INTO public.elegance_lessons (id, category, title, content, daily_order, is_premium) VALUES ('c7bb8b14-c2f4-5a00-84d1-6aef4e1c450e', 'soin_corps', 'L’hydratation commence dans le verre d’eau', 'La peau, l’énergie et la concentration dépendent de l’eau.
 • Gardez une bouteille ou un verre à portée de main.
 • Buvez un verre au réveil et un à chaque repas.
 • Les tisanes et les fruits riches en eau comptent aussi.
-À retenir : prendre soin de soi passe par des gestes simples et répétés.', 12, false) ON CONFLICT (id) DO NOTHING;
+À retenir : prendre soin de soi passe par des gestes simples et répétés.', 12, false) ON CONFLICT (id) DO NOTHING;
+INSERT INTO public.elegance_lessons (id, category, title, content, daily_order, is_premium) VALUES ('86631cdf-66ba-5d76-b8e8-9103c127ea65', 'maquillage', 'Les lèvres : nude, rose ou rouge', 'Choisissez la couleur selon le moment, pas selon la mode.
+• Le jour, un nude ou un rose proche de vos lèvres.
+• Un rouge le soir ou pour une occasion : il se suffit à lui-même, gardez des yeux légers.
+• Exfoliez doucement et hydratez avant : le rouge souligne chaque petite peau.
+À retenir : un seul point fort par visage.', 13, false) ON CONFLICT (id) DO NOTHING;
+INSERT INTO public.elegance_lessons (id, category, title, content, daily_order, is_premium) VALUES ('36bb8973-be03-5da1-a888-54fce1d18aec', 'art_table', 'Recevoir chez soi sans stress', 'Recevoir, c’est d’abord accueillir.
+• Préparez à l’avance un plat simple, que vous maîtrisez.
+• Mettez la table la veille si possible.
+• Accueillez vos invités vous-même, avec quelque chose à boire dès leur arrivée.
+À retenir : vos invités se souviendront de votre présence, pas de la perfection du repas.', 14, false) ON CONFLICT (id) DO NOTHING;
+INSERT INTO public.elegance_lessons (id, category, title, content, daily_order, is_premium) VALUES ('9fe061d1-2555-5742-947f-2b387df17d3d', 'vestimentaire', 'Bâtir une garde-robe capsule', 'Moins de pièces, mieux choisies, toutes assorties.
+• Choisissez deux ou trois couleurs de base qui vont ensemble.
+• Privilégiez des coupes intemporelles et des matières de qualité.
+• Avant chaque achat, demandez-vous avec combien de pièces il s’accorde.
+À retenir : une garde-robe pensée simplifie les matins et respecte le budget.', 15, false) ON CONFLICT (id) DO NOTHING;
+INSERT INTO public.elegance_lessons (id, category, title, content, daily_order, is_premium) VALUES ('3062a10d-2687-5678-b1e3-9d4278dcf965', 'soin_corps', 'Le rituel de la douche', 'Prendre soin de son corps, c’est aussi le respecter.
+• Une eau tiède plutôt que brûlante, qui dessèche la peau.
+• Un gommage doux une fois par semaine, en mouvements circulaires.
+• Hydratez sur une peau encore légèrement humide : la crème pénètre mieux.
+À retenir : cinq minutes de soin, et la peau vous remercie toute la journée.', 16, false) ON CONFLICT (id) DO NOTHING;
+INSERT INTO public.elegance_lessons (id, category, title, content, daily_order, is_premium) VALUES ('1cab2f72-754b-5a78-b333-421b52ba9c60', 'maquillage', 'Démaquiller avec douceur', 'Le démaquillage fait partie du maquillage.
+• Chaque soir, sans exception, même fatiguée.
+• Une huile ou un baume démaquillant fond le maquillage, puis un nettoyant doux.
+• Tamponnez les yeux sans frotter, avec un coton imbibé posé quelques secondes.
+À retenir : une peau qui respire la nuit est plus belle le matin.', 17, false) ON CONFLICT (id) DO NOTHING;
+INSERT INTO public.elegance_lessons (id, category, title, content, daily_order, is_premium) VALUES ('44b9eea6-1ddd-54d8-ab1a-a3035fb3a177', 'soin_corps', 'Des mains et des ongles soignés', 'On regarde vos mains quand vous parlez, servez ou signez.
+• Une crème pour les mains après chaque lavage, surtout en hiver.
+• Des ongles courts, nets et limés valent mieux qu’un vernis écaillé.
+• Repoussez les cuticules après la douche, sans les couper.
+À retenir : des mains soignées disent votre attention aux détails.', 18, false) ON CONFLICT (id) DO NOTHING;
+INSERT INTO public.elegance_lessons (id, category, title, content, daily_order, is_premium) VALUES ('231dd686-02eb-5472-8b85-ead08780650a', 'maquillage', 'Pinceaux et hygiène', 'Des outils propres, une peau plus nette.
+• Lavez vos pinceaux chaque semaine à l’eau tiède et au savon doux, séchage à plat.
+• Remplacez le mascara tous les trois mois.
+• Ne prêtez ni mascara ni crayon pour les yeux.
+À retenir : l’hygiène est la première élégance.', 19, true) ON CONFLICT (id) DO NOTHING;
+INSERT INTO public.elegance_lessons (id, category, title, content, daily_order, is_premium) VALUES ('5aa1a7cb-456e-5cdd-8651-35b97d34bd18', 'soin_corps', 'Le parfum, une signature discrète', 'Un parfum se découvre, il ne s’impose pas.
+• Deux vaporisations suffisent : le cou ou les poignets, sans frotter.
+• Au travail et à table, préférez un parfum léger.
+• Un parfum se garde à l’abri de la lumière et de la chaleur.
+À retenir : on doit sentir votre parfum en vous saluant, pas en entrant dans la pièce.', 20, true) ON CONFLICT (id) DO NOTHING;
+INSERT INTO public.elegance_lessons (id, category, title, content, daily_order, is_premium) VALUES ('87748446-c33b-55b0-bbc8-b4417a313668', 'maquillage', 'Maquillage pour un entretien ou une réunion', 'L’objectif : avoir l’air reposée et sûre de vous.
+• Teint unifié, sourcils dessinés, mascara, lèvres d’une couleur douce.
+• Évitez les paillettes et les couleurs vives sur les yeux.
+• Un poudrage léger sur la zone T évite les brillances sous les lumières.
+À retenir : on doit retenir vos idées, pas votre maquillage.', 21, true) ON CONFLICT (id) DO NOTHING;
+INSERT INTO public.elegance_lessons (id, category, title, content, daily_order, is_premium) VALUES ('21ff4862-d0bf-50dc-b4d3-f8065ad824d0', 'soin_corps', 'Bouger chaque jour pour son corps', 'Le corps est un don dont on prend soin.
+• Marchez : 30 minutes par jour entretiennent le cœur, le moral et le sommeil.
+• Étirez-vous le matin, deux minutes suffisent.
+• Buvez de l’eau régulièrement : une grande bouteille sur le bureau aide.
+À retenir : la régularité compte plus que l’intensité.', 22, false) ON CONFLICT (id) DO NOTHING;
 
 INSERT INTO public.language_lessons (id, language_code, cefr_level, title, content_json, audio_url, is_premium) VALUES ('a2ae4f0d-0fc5-55b5-93ce-9c906173c61d', 'en', 'A1', 'Se présenter', '{"intro":"Les premières phrases pour dire bonjour et faire connaissance en anglais."}'::jsonb, NULL, false) ON CONFLICT (id) DO NOTHING;
 INSERT INTO public.vocabulary_words (id, lesson_id, term, translation, phonetic, context_sentence) VALUES ('79a2faf4-af3c-5e09-a4db-17517539089a', 'a2ae4f0d-0fc5-55b5-93ce-9c906173c61d', 'Hello', 'Bonjour', '/həˈləʊ/', 'Hello, I am Marie.') ON CONFLICT (id) DO NOTHING;
@@ -69,14 +120,14 @@ INSERT INTO public.vocabulary_words (id, lesson_id, term, translation, phonetic,
 INSERT INTO public.vocabulary_words (id, lesson_id, term, translation, phonetic, context_sentence) VALUES ('06be69a8-99e3-5682-871d-536bc6be73cc', 'a2ae4f0d-0fc5-55b5-93ce-9c906173c61d', 'Goodbye', 'Au revoir', '/ɡʊdˈbaɪ/', 'Goodbye, see you tomorrow.') ON CONFLICT (id) DO NOTHING;
 INSERT INTO public.vocabulary_words (id, lesson_id, term, translation, phonetic, context_sentence) VALUES ('eed1ca66-22a5-5dfc-82d1-91eab23b6b4e', 'a2ae4f0d-0fc5-55b5-93ce-9c906173c61d', 'My name is', 'Je m’appelle', NULL, 'My name is Grace.') ON CONFLICT (id) DO NOTHING;
 INSERT INTO public.vocabulary_words (id, lesson_id, term, translation, phonetic, context_sentence) VALUES ('4229bc4c-9a51-5212-bcf8-a8f21e0af1f7', 'a2ae4f0d-0fc5-55b5-93ce-9c906173c61d', 'Nice to meet you', 'Ravie de vous rencontrer', NULL, 'Nice to meet you, John.') ON CONFLICT (id) DO NOTHING;
-INSERT INTO public.vocabulary_words (id, lesson_id, term, translation, phonetic, context_sentence) VALUES ('c5135a92-3b81-5dbb-9a00-9c5e288b9305', 'a2ae4f0d-0fc5-55b5-93ce-9c906173c61d', 'How are you?', 'Comment allez-vous ?', NULL, 'Hello Anna, how are you?') ON CONFLICT (id) DO NOTHING;
+INSERT INTO public.vocabulary_words (id, lesson_id, term, translation, phonetic, context_sentence) VALUES ('c5135a92-3b81-5dbb-9a00-9c5e288b9305', 'a2ae4f0d-0fc5-55b5-93ce-9c906173c61d', 'How are you?', 'Comment allez-vous ?', NULL, 'Hello Anna, how are you?') ON CONFLICT (id) DO NOTHING;
 INSERT INTO public.vocabulary_words (id, lesson_id, term, translation, phonetic, context_sentence) VALUES ('a061c62e-55ef-5a40-95e0-968c7acfd479', 'a2ae4f0d-0fc5-55b5-93ce-9c906173c61d', 'I''m fine', 'Je vais bien', NULL, 'I''m fine, thank you.') ON CONFLICT (id) DO NOTHING;
 INSERT INTO public.language_lessons (id, language_code, cefr_level, title, content_json, audio_url, is_premium) VALUES ('fc5ff45a-4659-5ca0-823e-284e2532a0be', 'en', 'A1', 'Au café', '{"intro":"Commander une boisson et demander l’addition avec assurance."}'::jsonb, NULL, false) ON CONFLICT (id) DO NOTHING;
 INSERT INTO public.vocabulary_words (id, lesson_id, term, translation, phonetic, context_sentence) VALUES ('a02640ff-09fd-5072-9136-f3641f408259', 'fc5ff45a-4659-5ca0-823e-284e2532a0be', 'Coffee', 'Café', '/ˈkɒfi/', 'A coffee, please.') ON CONFLICT (id) DO NOTHING;
 INSERT INTO public.vocabulary_words (id, lesson_id, term, translation, phonetic, context_sentence) VALUES ('6c5328e0-97c3-5ca4-9ae3-37390d65d239', 'fc5ff45a-4659-5ca0-823e-284e2532a0be', 'Tea', 'Thé', '/tiː/', 'I would like a tea.') ON CONFLICT (id) DO NOTHING;
 INSERT INTO public.vocabulary_words (id, lesson_id, term, translation, phonetic, context_sentence) VALUES ('75e9da6e-6666-5cf6-aa5b-67fb4e4fda63', 'fc5ff45a-4659-5ca0-823e-284e2532a0be', 'Water', 'Eau', '/ˈwɔːtə/', 'Can I have some water?') ON CONFLICT (id) DO NOTHING;
 INSERT INTO public.vocabulary_words (id, lesson_id, term, translation, phonetic, context_sentence) VALUES ('260ff6a9-a0d1-5c14-9373-c576af526d68', 'fc5ff45a-4659-5ca0-823e-284e2532a0be', 'The bill', 'L’addition', NULL, 'Can I have the bill, please?') ON CONFLICT (id) DO NOTHING;
-INSERT INTO public.vocabulary_words (id, lesson_id, term, translation, phonetic, context_sentence) VALUES ('613c1473-df1f-53ca-b0ea-b5063ab64822', 'fc5ff45a-4659-5ca0-823e-284e2532a0be', 'How much is it?', 'Combien ça coûte ?', NULL, 'How much is it?') ON CONFLICT (id) DO NOTHING;
+INSERT INTO public.vocabulary_words (id, lesson_id, term, translation, phonetic, context_sentence) VALUES ('613c1473-df1f-53ca-b0ea-b5063ab64822', 'fc5ff45a-4659-5ca0-823e-284e2532a0be', 'How much is it?', 'Combien ça coûte ?', NULL, 'How much is it?') ON CONFLICT (id) DO NOTHING;
 INSERT INTO public.vocabulary_words (id, lesson_id, term, translation, phonetic, context_sentence) VALUES ('548a06d8-9875-5e1b-a491-6067c2054eed', 'fc5ff45a-4659-5ca0-823e-284e2532a0be', 'I would like', 'Je voudrais', NULL, 'I would like a croissant.') ON CONFLICT (id) DO NOTHING;
 INSERT INTO public.language_lessons (id, language_code, cefr_level, title, content_json, audio_url, is_premium) VALUES ('057b7759-ab3b-55a0-88fa-b6fdf0907ba7', 'en', 'A2', 'Raconter sa journée', '{"intro":"Parler de ses activités avec le passé simple anglais (prétérit)."}'::jsonb, NULL, true) ON CONFLICT (id) DO NOTHING;
 INSERT INTO public.vocabulary_words (id, lesson_id, term, translation, phonetic, context_sentence) VALUES ('8fb71e4f-ac45-5b12-9210-e77140f15e49', '057b7759-ab3b-55a0-88fa-b6fdf0907ba7', 'Yesterday', 'Hier', '/ˈjestədeɪ/', 'Yesterday I went to the gym.') ON CONFLICT (id) DO NOTHING;
@@ -92,14 +143,14 @@ INSERT INTO public.vocabulary_words (id, lesson_id, term, translation, phonetic,
 INSERT INTO public.vocabulary_words (id, lesson_id, term, translation, phonetic, context_sentence) VALUES ('46ad36ea-2346-5aca-bd8e-6b86f14d4a20', 'fce0da80-86fb-5502-ae5f-d09324af4d36', 'Au revoir', 'Goodbye', '/o ʁə.vwaʁ/', 'Au revoir, à demain.') ON CONFLICT (id) DO NOTHING;
 INSERT INTO public.vocabulary_words (id, lesson_id, term, translation, phonetic, context_sentence) VALUES ('406ad29b-58f9-570c-a441-36eae7f51dcd', 'fce0da80-86fb-5502-ae5f-d09324af4d36', 'Je m’appelle', 'My name is', '/ʒə ma.pɛl/', 'Je m’appelle Grace.') ON CONFLICT (id) DO NOTHING;
 INSERT INTO public.vocabulary_words (id, lesson_id, term, translation, phonetic, context_sentence) VALUES ('31617e06-0873-556b-b206-dbafe125c67c', 'fce0da80-86fb-5502-ae5f-d09324af4d36', 'Enchantée', 'Nice to meet you', '/ɑ̃.ʃɑ̃.te/', 'Enchantée, Jean.') ON CONFLICT (id) DO NOTHING;
-INSERT INTO public.vocabulary_words (id, lesson_id, term, translation, phonetic, context_sentence) VALUES ('efce7916-e779-5e6b-bd03-76c83aee8be1', 'fce0da80-86fb-5502-ae5f-d09324af4d36', 'Comment allez-vous ?', 'How are you?', NULL, 'Bonjour Anna, comment allez-vous ?') ON CONFLICT (id) DO NOTHING;
+INSERT INTO public.vocabulary_words (id, lesson_id, term, translation, phonetic, context_sentence) VALUES ('efce7916-e779-5e6b-bd03-76c83aee8be1', 'fce0da80-86fb-5502-ae5f-d09324af4d36', 'Comment allez-vous ?', 'How are you?', NULL, 'Bonjour Anna, comment allez-vous ?') ON CONFLICT (id) DO NOTHING;
 INSERT INTO public.vocabulary_words (id, lesson_id, term, translation, phonetic, context_sentence) VALUES ('d31b493f-07fa-5310-90e0-09b90bc05e50', 'fce0da80-86fb-5502-ae5f-d09324af4d36', 'Je vais bien', 'I''m fine', NULL, 'Je vais bien, merci.') ON CONFLICT (id) DO NOTHING;
 INSERT INTO public.language_lessons (id, language_code, cefr_level, title, content_json, audio_url, is_premium) VALUES ('f99e1e44-12e8-5488-aeed-958943ce0ec8', 'fr', 'A1', 'At the café', '{"intro":"Order a drink and ask for the bill with confidence."}'::jsonb, NULL, false) ON CONFLICT (id) DO NOTHING;
 INSERT INTO public.vocabulary_words (id, lesson_id, term, translation, phonetic, context_sentence) VALUES ('0322b822-e972-5bda-8d80-47e68e6dbebd', 'f99e1e44-12e8-5488-aeed-958943ce0ec8', 'Un café', 'A coffee', '/œ̃ ka.fe/', 'Un café, s’il vous plaît.') ON CONFLICT (id) DO NOTHING;
 INSERT INTO public.vocabulary_words (id, lesson_id, term, translation, phonetic, context_sentence) VALUES ('01bbfb86-b366-594b-bc2e-578d0658b4e6', 'f99e1e44-12e8-5488-aeed-958943ce0ec8', 'Un thé', 'A tea', '/œ̃ te/', 'Je voudrais un thé.') ON CONFLICT (id) DO NOTHING;
-INSERT INTO public.vocabulary_words (id, lesson_id, term, translation, phonetic, context_sentence) VALUES ('614365ef-600b-56c0-88f0-c2af00a12f75', 'f99e1e44-12e8-5488-aeed-958943ce0ec8', 'De l’eau', 'Some water', '/də lo/', 'Je peux avoir de l’eau ?') ON CONFLICT (id) DO NOTHING;
+INSERT INTO public.vocabulary_words (id, lesson_id, term, translation, phonetic, context_sentence) VALUES ('614365ef-600b-56c0-88f0-c2af00a12f75', 'f99e1e44-12e8-5488-aeed-958943ce0ec8', 'De l’eau', 'Some water', '/də lo/', 'Je peux avoir de l’eau ?') ON CONFLICT (id) DO NOTHING;
 INSERT INTO public.vocabulary_words (id, lesson_id, term, translation, phonetic, context_sentence) VALUES ('ec022114-8f36-595b-a58e-a4d50d4db60f', 'f99e1e44-12e8-5488-aeed-958943ce0ec8', 'L’addition', 'The bill', '/la.di.sjɔ̃/', 'L’addition, s’il vous plaît.') ON CONFLICT (id) DO NOTHING;
-INSERT INTO public.vocabulary_words (id, lesson_id, term, translation, phonetic, context_sentence) VALUES ('896ff0b5-23a4-5dd5-baeb-2c1a022763e5', 'f99e1e44-12e8-5488-aeed-958943ce0ec8', 'Combien ?', 'How much?', '/kɔ̃.bjɛ̃/', 'Combien ça coûte ?') ON CONFLICT (id) DO NOTHING;
+INSERT INTO public.vocabulary_words (id, lesson_id, term, translation, phonetic, context_sentence) VALUES ('896ff0b5-23a4-5dd5-baeb-2c1a022763e5', 'f99e1e44-12e8-5488-aeed-958943ce0ec8', 'Combien ?', 'How much?', '/kɔ̃.bjɛ̃/', 'Combien ça coûte ?') ON CONFLICT (id) DO NOTHING;
 INSERT INTO public.vocabulary_words (id, lesson_id, term, translation, phonetic, context_sentence) VALUES ('8d571ae7-3476-5902-bc4e-bcc7c4081e1e', 'f99e1e44-12e8-5488-aeed-958943ce0ec8', 'Je voudrais', 'I would like', '/ʒə vu.dʁɛ/', 'Je voudrais un croissant.') ON CONFLICT (id) DO NOTHING;
 INSERT INTO public.language_lessons (id, language_code, cefr_level, title, content_json, audio_url, is_premium) VALUES ('09753ae2-d36c-55fb-b5c8-14133f928f25', 'fr', 'A2', 'Telling your day', '{"intro":"Talk about your activities with the French past tense (passé composé)."}'::jsonb, NULL, true) ON CONFLICT (id) DO NOTHING;
 INSERT INTO public.vocabulary_words (id, lesson_id, term, translation, phonetic, context_sentence) VALUES ('79caa699-5d4f-5b41-8287-e6050e11fb20', '09753ae2-d36c-55fb-b5c8-14133f928f25', 'Hier', 'Yesterday', '/jɛʁ/', 'Hier, je suis allée à la salle de sport.') ON CONFLICT (id) DO NOTHING;
@@ -109,5 +160,10 @@ INSERT INTO public.vocabulary_words (id, lesson_id, term, translation, phonetic,
 INSERT INTO public.vocabulary_words (id, lesson_id, term, translation, phonetic, context_sentence) VALUES ('0e4e77df-f2a5-5561-8738-bb1565a4dc02', '09753ae2-d36c-55fb-b5c8-14133f928f25', 'Ensuite', 'Then', '/ɑ̃.sɥit/', 'Ensuite, j’ai lu un livre.') ON CONFLICT (id) DO NOTHING;
 INSERT INTO public.vocabulary_words (id, lesson_id, term, translation, phonetic, context_sentence) VALUES ('7363c50c-070d-5377-bfd7-af04b7668066', '09753ae2-d36c-55fb-b5c8-14133f928f25', 'Fatiguée', 'Tired', '/fa.ti.ɡe/', 'J’étais fatiguée mais heureuse.') ON CONFLICT (id) DO NOTHING;
 
-INSERT INTO public.library_books (id, title, author, summary, key_points_json, takeaways_json, debate_topics_json, current_events_link, is_premium) VALUES ('8dfeadcd-7eeb-529c-ab4a-ab515892edcc', 'L’Imitation de Jésus-Christ', 'Thomas a Kempis (attribuée), XVe siècle', 'Un classique de la spiritualité chrétienne, en quatre livres, qui invite à une vie intérieure simple, humble et tournée vers le Christ.', '["La vraie grandeur se trouve dans l’humilité, et non dans le savoir ou l’apparence.","La vie intérieure se nourrit du silence, de la prière et du détachement des choses passagères.","Les épreuves peuvent devenir un chemin de croissance lorsqu’on les vit avec confiance."]'::jsonb, '["Prendre chaque jour un moment de silence intérieur.","Préférer servir plutôt qu’être remarquée."]'::jsonb, '["Le détachement prôné par le livre est-il compatible avec l’ambition professionnelle d’aujourd’hui ?"]'::jsonb, 'À l’heure des notifications permanentes, le livre résonne comme un plaidoyer pour l’attention et le silence.', true) ON CONFLICT (id) DO NOTHING;
-INSERT INTO public.library_books (id, title, author, summary, key_points_json, takeaways_json, debate_topics_json, current_events_link, is_premium) VALUES ('32c61962-a124-5b97-a232-d45f4952d325', 'Lettres à un jeune poète', 'Rainer Maria Rilke, 1929 (posthume)', 'Dix lettres adressées à un jeune homme qui doutait de sa vocation : un appel à la patience, à la solitude féconde et à l’écoute de soi.', '["Chercher en soi-même la nécessité de ce que l’on veut accomplir.","Accepter la solitude comme un espace où l’on grandit.","Être patient avec ce qui n’est pas encore résolu, et apprendre à aimer les questions elles-mêmes."]'::jsonb, '["Avant de se lancer, se demander : est-ce que je le ferais même sans être vue ?","Laisser du temps au temps dans ses projets."]'::jsonb, '["Faut-il toujours suivre sa vocation, même au prix de la sécurité ?"]'::jsonb, 'Une lecture précieuse face à la pression de réussir vite et de tout montrer en ligne.', true) ON CONFLICT (id) DO NOTHING;
+INSERT INTO public.library_books (id, title, author, summary, key_points_json, takeaways_json, debate_topics_json, quotes_json, current_events_link, is_premium) VALUES ('8dfeadcd-7eeb-529c-ab4a-ab515892edcc', 'L’Imitation de Jésus-Christ', 'Thomas a Kempis (attribuée), XVe siècle', 'Un classique de la spiritualité chrétienne, en quatre livres, qui invite à une vie intérieure simple, humble et tournée vers le Christ.', '["La vraie grandeur se trouve dans l’humilité, et non dans le savoir ou l’apparence.","La vie intérieure se nourrit du silence, de la prière et du détachement des choses passagères.","Les épreuves peuvent devenir un chemin de croissance lorsqu’on les vit avec confiance."]'::jsonb, '["Prendre chaque jour un moment de silence intérieur.","Préférer servir plutôt qu’être remarquée."]'::jsonb, '["Le détachement prôné par le livre est-il compatible avec l’ambition professionnelle d’aujourd’hui ?"]'::jsonb, '[{"text":"Vanité des vanités, et tout est vanité, hors aimer Dieu et le servir lui seul.","source":"Livre I, chapitre 1 (trad. Lamennais)"},{"text":"Aimez à vivre inconnu et à n’être compté pour rien.","source":"Livre I, chapitre 2 (trad. Lamennais)"}]'::jsonb, 'À l’heure des notifications permanentes, le livre résonne comme un plaidoyer pour l’attention et le silence.', true) ON CONFLICT (id) DO NOTHING;
+INSERT INTO public.library_books (id, title, author, summary, key_points_json, takeaways_json, debate_topics_json, quotes_json, current_events_link, is_premium) VALUES ('32c61962-a124-5b97-a232-d45f4952d325', 'Lettres à un jeune poète', 'Rainer Maria Rilke, 1929 (posthume)', 'Dix lettres adressées à un jeune homme qui doutait de sa vocation : un appel à la patience, à la solitude féconde et à l’écoute de soi.', '["Chercher en soi-même la nécessité de ce que l’on veut accomplir.","Accepter la solitude comme un espace où l’on grandit.","Être patient avec ce qui n’est pas encore résolu, et apprendre à aimer les questions elles-mêmes."]'::jsonb, '["Avant de se lancer, se demander : est-ce que je le ferais même sans être vue ?","Laisser du temps au temps dans ses projets."]'::jsonb, '["Faut-il toujours suivre sa vocation, même au prix de la sécurité ?"]'::jsonb, '[{"text":"Entrez en vous-même.","source":"Lettre du 17 février 1903"},{"text":"Soyez patient envers tout ce qui n’est pas résolu dans votre cœur, et essayez d’aimer les questions elles-mêmes.","source":"Lettre du 16 juillet 1903 (traduction Believe)"}]'::jsonb, 'Une lecture précieuse face à la pression de réussir vite et de tout montrer en ligne.', true) ON CONFLICT (id) DO NOTHING;
+INSERT INTO public.library_books (id, title, author, summary, key_points_json, takeaways_json, debate_topics_json, quotes_json, current_events_link, is_premium) VALUES ('1f7c6532-5e4e-5891-b81c-0c624a49b9a0', 'Pensées pour moi-même', 'Marc Aurèle, IIe siècle', 'Le carnet personnel d’un empereur romain qui s’exhorte chaque jour à la maîtrise de soi, à la justice et au service des autres. Un classique de la sagesse stoïcienne, très lu aujourd’hui par les dirigeants.', '["Distinguer ce qui dépend de nous (nos jugements, nos actes) de ce qui n’en dépend pas.","Le pouvoir est un service : travailler pour le bien commun.","Chaque matin, se préparer à rencontrer des personnes difficiles, et rester bienveillant."]'::jsonb, '["Agir avec calme plutôt que réagir sous le coup de l’émotion.","Se relire chaque soir : qu’ai-je bien fait, que puis-je améliorer ?"]'::jsonb, '["Peut-on rester serein face à l’injustice sans devenir indifférent ?","La maîtrise de soi est-elle compatible avec la spontanéité ?"]'::jsonb, '[{"text":"Ce qui n’est pas utile à l’essaim n’est pas utile non plus à l’abeille.","source":"Pensées, VI, 54"},{"text":"La meilleure façon de se venger est de ne pas ressembler à celui qui nous a fait du tort.","source":"Pensées, VI, 6"},{"text":"Le monde n’est que changement ; la vie, qu’opinion.","source":"Pensées, IV, 3"}]'::jsonb, 'La « résilience » et la gestion du stress au travail reprennent souvent, sans le dire, des idées stoïciennes.', false) ON CONFLICT (id) DO NOTHING;
+INSERT INTO public.library_books (id, title, author, summary, key_points_json, takeaways_json, debate_topics_json, quotes_json, current_events_link, is_premium) VALUES ('d77aeaa8-3ab1-5105-98a2-6aa77eae4c56', 'L’Art de la guerre', 'Sun Tzu, Ve siècle av. J.-C.', 'Un traité chinois de stratégie, lu aujourd’hui en école de commerce : préparer, connaître son terrain, éviter les conflits inutiles et gagner par l’intelligence plutôt que par la force.', '["La victoire se prépare avant la bataille : information, organisation, moral.","Le meilleur succès est celui obtenu sans affrontement.","S’adapter au terrain comme l’eau épouse la forme du sol."]'::jsonb, '["Avant un projet ou une négociation : connaître le marché, ses forces et ses limites.","Choisir ses combats : tous ne méritent pas votre énergie."]'::jsonb, '["Les règles de la guerre peuvent-elles s’appliquer à l’entreprise sans perdre l’éthique ?","Éviter le conflit, est-ce de la sagesse ou de la fuite ?"]'::jsonb, '[{"text":"Connais l’adversaire et surtout connais-toi toi-même, et tu seras invincible.","source":"Chapitre III (traduction libre)"},{"text":"L’art suprême de la guerre consiste à soumettre l’ennemi sans combat.","source":"Chapitre III (traduction libre)"}]'::jsonb, 'Négociation commerciale, lancement d’un produit face à la concurrence : la préparation reste le premier avantage.', true) ON CONFLICT (id) DO NOTHING;
+INSERT INTO public.library_books (id, title, author, summary, key_points_json, takeaways_json, debate_topics_json, quotes_json, current_events_link, is_premium) VALUES ('8e6ed56d-174a-5fb9-a906-e3dad19cf734', 'Le livre des Proverbes', 'Bible, tradition de Salomon', 'Des maximes courtes sur la sagesse, le travail, la parole, l’argent et les relations, qui se terminent par le portrait de la femme vertueuse : forte, entreprenante, généreuse et respectée.', '["La sagesse commence par la crainte de Dieu et se vit dans les choix concrets.","La parole a le pouvoir de construire ou de détruire.","Le portrait de la femme vertueuse (chapitre 31) : elle gère, achète, vend, prend soin des siens et des pauvres."]'::jsonb, '["Lire un chapitre par jour : il y en a 31, un par jour du mois.","Travail, intégrité et générosité vont ensemble."]'::jsonb, '["Que veut dire « vertueuse » aujourd’hui pour une femme qui entreprend ?","La prudence avec l’argent est-elle un manque de foi ou une sagesse ?"]'::jsonb, '[{"text":"Elle est revêtue de force et de gloire, et elle se rit de l’avenir.","source":"Proverbes 31, 25 (Segond 1910)"},{"text":"Elle ouvre la bouche avec sagesse, et des instructions aimables sont sur sa langue.","source":"Proverbes 31, 26 (Segond 1910)"},{"text":"Recommande à l’Éternel tes œuvres, et tes projets réussiront.","source":"Proverbes 16, 3 (Segond 1910)"}]'::jsonb, 'Entrepreneuriat féminin, éthique des affaires et générosité : le chapitre 31 décrit une femme d’affaires accomplie il y a près de 3 000 ans.', false) ON CONFLICT (id) DO NOTHING;
+INSERT INTO public.library_books (id, title, author, summary, key_points_json, takeaways_json, debate_topics_json, quotes_json, current_events_link, is_premium) VALUES ('f6b3f582-d6da-5503-a5e5-e38207d525bd', 'Orgueil et Préjugés', 'Jane Austen, 1813', 'Elizabeth Bennet et Mr Darcy apprennent, à travers malentendus et premières impressions, à dépasser leur orgueil et leurs préjugés. Une comédie fine sur le caractère, le mariage et la liberté de jugement.', '["Les premières impressions trompent : il faut du temps pour connaître quelqu’un.","Elizabeth refuse un mariage d’intérêt : elle choisit selon ses valeurs.","Reconnaître ses torts fait grandir les deux héros."]'::jsonb, '["Avant de juger, écouter l’autre version de l’histoire.","L’humilité rend possible la réconciliation."]'::jsonb, '["Le mariage d’amour contre le mariage de raison : le débat est-il dépassé ?","Les réseaux sociaux renforcent-ils nos « premières impressions » ?"]'::jsonb, '[{"text":"C’est une vérité universellement reconnue qu’un homme célibataire pourvu d’une belle fortune doit être en quête d’une épouse.","source":"Chapitre 1 (traduction Believe)"},{"text":"Je lui pardonnerais volontiers son orgueil, s’il n’avait pas blessé le mien.","source":"Elizabeth Bennet, chapitre 5 (traduction Believe)"}]'::jsonb, 'À l’heure des profils en ligne, juger sur une image est plus facile que jamais : le roman reste d’actualité.', true) ON CONFLICT (id) DO NOTHING;
+INSERT INTO public.library_books (id, title, author, summary, key_points_json, takeaways_json, debate_topics_json, quotes_json, current_events_link, is_premium) VALUES ('1a3823f4-1533-5530-8a3a-8530d67c1a4f', 'Autobiographie', 'Benjamin Franklin, XVIIIe siècle', 'Parti de rien, imprimeur, inventeur, entrepreneur puis homme d’État, Franklin raconte comment il s’est formé seul et comment il a travaillé ses habitudes avec une méthode : treize vertus suivies semaine après semaine.', '["Se former toute sa vie : lire, écrire, débattre avec des amis.","La méthode des 13 vertus : une vertu travaillée par semaine, notée dans un carnet.","La réputation se bâtit par l’exactitude et la parole tenue."]'::jsonb, '["Suivre ses habitudes sur papier fonctionne (c’est l’idée de Believe).","Le temps et l’argent se gèrent avec la même discipline."]'::jsonb, '["Peut-on vraiment « se faire soi-même » ?","Une méthode de vertus chiffrée est-elle compatible avec la grâce ?"]'::jsonb, '[{"text":"Le temps perdu ne se retrouve jamais.","source":"Almanach du Pauvre Richard, 1748"},{"text":"Se coucher tôt et se lever tôt rend un homme sain, riche et sage.","source":"Almanach du Pauvre Richard, 1735"}]'::jsonb, 'Suivi d’habitudes, développement personnel, auto-entrepreneuriat : Franklin en est un précurseur.', true) ON CONFLICT (id) DO NOTHING;

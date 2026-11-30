@@ -26,7 +26,7 @@ export const fr = {
     },
     community: {
       title: 'Communauté', lead: 'Avancer ensemble, avec bienveillance.',
-      evolution: { t: 'Ma lionne & Invitations', d: 'Votre carte d’évolution à partager, et 14 jours Pro offerts pour vous et une proche' },
+      evolution: { t: 'Mon évolution & Invitations', d: 'Votre carte d’évolution à partager, et 14 jours Pro offerts pour vous et une proche' },
       share: { t: 'Partage avec des amis', d: 'Votre bilan et vos badges, à partager si vous le souhaitez' },
       friends: { t: 'Amis & Stories', d: 'Bientôt : vos proches et leurs stories du jour' },
       messages: { t: 'Messagerie', d: 'Bientôt : conversations privées et groupes' },
@@ -41,10 +41,10 @@ export const fr = {
   },
   info: { open: 'En savoir plus : {{topic}}', close: 'Fermer' },
   lion: {
-    label: 'Lionne Believe',
-    idle_welcome: 'La lionne vous salue.', success_habit: 'La lionne célèbre votre réussite.',
-    soft_encouragement: 'La lionne vous encourage avec douceur.', focus_academy: 'La lionne est concentrée avec vous.',
-    rest_evening: 'La lionne se repose : belle soirée.',
+    label: '{{name}}',
+    idle_welcome: '{{name}} vous salue.', success_habit: '{{name}} célèbre votre réussite.',
+    soft_encouragement: '{{name}} vous encourage avec douceur.', focus_academy: '{{name}} est concentrée avec vous.',
+    rest_evening: '{{name}} se repose : belle soirée.',
     greet: { morning: 'Bonjour', afternoon: 'Bon après-midi', evening: 'Bonsoir' },
     line: {
       idle_welcome: 'Une journée de plus pour avancer, pas à pas.',

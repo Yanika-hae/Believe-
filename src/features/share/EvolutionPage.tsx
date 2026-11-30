@@ -36,14 +36,14 @@ function EvolutionCard({ S }: Pick<P, 'S'>) {
   const [note, setNote] = useState<Note>(null), [busy, setBusy] = useState(false)
   const go = async () => {
     setBusy(true); setNote(null)
-    try { setNote(await shareOrDownload(await evolutionBlob(e, box.current?.querySelector('svg') ?? null), 'believe-ma-lionne.png', 'Je grandis avec Believe.')) }
+    try { setNote(await shareOrDownload(await evolutionBlob(e, box.current?.querySelector('svg') ?? null), 'believe-mon-evolution.png', 'Je grandis avec Believe.')) }
     catch (x) { setNote({ e: 1, t: (x as Error).message === 'canvas' ? 'Ce navigateur ne sait pas dessiner l’image.' : 'Image non créée. Réessayez.' }) }
     finally { setBusy(false) }
   }
   return (
     <section className="card evo" aria-labelledby="evo-h">
       <div className="ti"><h2 id="evo-h">Ma carte d’évolution</h2>
-        <InfoButton topic="Carte d’évolution"><p>Une image au format story, créée sur votre appareil. Elle montre uniquement votre lionne, son étape, vos points, votre série, votre taux d’habitudes de la semaine et vos badges.</p><p>Jamais le nom de vos habitudes, vos prières, vos notes ni vos données de santé. C’est vous qui choisissez où l’envoyer.</p></InfoButton>
+        <InfoButton topic="Carte d’évolution"><p>Une image au format story, créée sur votre appareil. Elle montre uniquement votre compagne, son étape, vos points, votre série, votre taux d’habitudes de la semaine et vos badges.</p><p>Jamais le nom de vos habitudes, vos prières, vos notes ni vos données de santé. C’est vous qui choisissez où l’envoyer.</p></InfoButton>
       </div>
       <div className="evo-prev" aria-label="Aperçu de la carte">
         <div ref={box} className="evo-lion"><Lion state="success_habit" size={150} stage={e.stage} decorative /></div>
@@ -100,7 +100,7 @@ function InviteLink({ uid }: { uid: string }) {
 export default function EvolutionPage({ S, account }: P) {
   return (
     <>
-      <h1>Ma lionne & Invitations</h1>
+      <h1>Mon évolution & Invitations</h1>
       <EvolutionCard S={S} />
       <InviteCard account={account} />
     </>

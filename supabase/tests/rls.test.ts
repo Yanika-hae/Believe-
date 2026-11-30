@@ -237,10 +237,10 @@ describe('Contenus, tables système et Storage', () => {
   it('bibliothèque : 1 fiche premium débloquée par mois en gratuit', async () => {
     const [b1] = await rows<{ id: string }>(db, service, "INSERT INTO public.library_books (title, author, summary) VALUES ('L1', 'X', 'r') RETURNING id")
     const [b2] = await rows<{ id: string }>(db, service, "INSERT INTO public.library_books (title, author, summary) VALUES ('L2', 'X', 'r') RETURNING id")
-    expect(await rows(db, user(A), 'SELECT id FROM public.library_books')).toEqual([])
+    expect(await rows(db, user(A), 'SELECT id FROM public.library_books WHERE is_premium')).toEqual([])
     expect((await rows<{ ok: boolean }>(db, user(A), 'SELECT public.unlock_library_book($1) AS ok', [b1.id]))[0].ok).toBe(true)
     expect((await rows<{ ok: boolean }>(db, user(A), 'SELECT public.unlock_library_book($1) AS ok', [b2.id]))[0].ok).toBe(false)
-    expect(await rows(db, user(A), 'SELECT id FROM public.library_books')).toEqual([{ id: b1.id }])
+    expect(await rows(db, user(A), 'SELECT id FROM public.library_books WHERE is_premium')).toEqual([{ id: b1.id }])
   })
 
   it('tables système inaccessibles au client', async () => {

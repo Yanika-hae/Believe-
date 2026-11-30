@@ -35,7 +35,7 @@ function LionHero({ S, upd }: { S: State; upd: P['upd'] }) {
   return (
     <>
       <LionSays state={moment === 'streak_risk' ? 'soft_encouragement' : state} size={104} stage={g.stage} onOpen={() => setOpen(true)} label={'Voir le chemin de ' + name}>
-        {line(moment, k, { n: best, me: S.ui.lionName ?? 'ta lionne' })}
+        {line(moment, k, { n: best, me: lionNameOf(S) })}
       </LionSays>
       <DailyGrowth S={S} upd={upd} onOpen={() => setOpen(true)} />
       <JourneySheet S={S} upd={upd} open={open} onClose={() => setOpen(false)} />

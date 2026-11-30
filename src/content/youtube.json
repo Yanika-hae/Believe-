@@ -1,20 +1,110 @@
 {
-  "_note": "Sélection Believe : uniquement des vidéos publiées par les artistes, ministères ou créatrices eux-mêmes (clips officiels, chaînes officielles). Lecture par le lecteur intégré officiel de YouTube (youtube-nocookie.com) : aucun téléchargement ni réhébergement. Une vidéo retirée par son auteur s'affiche « indisponible » dans le lecteur : la retirer de cette liste.",
+  "_note": "Sélection Believe : uniquement des vidéos publiées par les artistes, ministères ou créatrices eux-mêmes (clips officiels, chaînes officielles). Lecture par le lecteur intégré officiel de YouTube (youtube-nocookie.com) : aucun téléchargement ni réhébergement. Une vidéo retirée par son auteur s'affiche « indisponible » dans le lecteur : la retirer de cette liste.",
   "items": [
-    { "id": "NM-eXztJFc4", "type": "louange", "lang": "fr", "title": "Souffle", "by": "Dena Mwana (clip officiel)" },
-    { "id": "pOTbbTE1Wq0", "type": "louange", "lang": "fr", "title": "Nous te couronnons", "by": "Dena Mwana · EMCI Musique" },
-    { "id": "P7JjgV7yweg", "type": "louange", "lang": "fr", "title": "Goodness", "by": "Sandra Mbuyi (clip officiel)" },
-    { "id": "Gd81n0mDCNE", "type": "louange", "lang": "fr", "title": "Mahombi", "by": "Sandra Mbuyi (clip officiel)" },
-    { "id": "5cHChJ-JM68", "type": "louange", "lang": "fr", "title": "Tel que je suis", "by": "Hillsong En Français" },
-    { "id": "kddtHCTLGgs", "type": "louange", "lang": "fr", "title": "Là dans le feu", "by": "Hillsong En Français" },
-    { "id": "mC-zw0zCCtg", "type": "louange", "lang": "en", "title": "Jireh", "by": "Elevation Worship & Maverick City Music" },
-    { "id": "SMMklQTUJ18", "type": "louange", "lang": "en", "title": "Holy", "by": "Maverick City Music" },
-    { "id": "HDeVfP7vErE", "type": "louange", "lang": "en", "title": "Graves Into Gardens", "by": "Elevation Worship" },
-    { "id": "XkP41WipPPM", "type": "danse", "lang": "en", "title": "Wake Up & Worship : étirements dansés du matin", "by": "Praise dance workout" },
-    { "id": "mjL5IbjuIoA", "type": "danse", "lang": "en", "title": "Praise workout débutante", "by": "Praise dance workout" },
-    { "id": "iysAn3kLe78", "type": "podcast", "lang": "fr", "title": "Rien n’est hors du contrôle de Dieu (1/2)", "by": "Joyce Meyer Ministries Français" },
-    { "id": "AmhyIu73uLM", "type": "podcast", "lang": "fr", "title": "Nettoyez vos pensées (1/3)", "by": "Joyce Meyer Ministries Français" },
-    { "id": "lo3z7csfqno", "type": "podcast", "lang": "fr", "title": "Tenir bon quand tout secoue : témoignage d’une femme de foi", "by": "ENTRE’L, podcast" },
-    { "id": "8ioBHCwSa5g", "type": "elan", "lang": "fr", "title": "Vivre avec courage (1/2) : 2 minutes", "by": "Joyce Meyer Ministries Français" }
+    {
+      "id": "NM-eXztJFc4",
+      "type": "louange",
+      "lang": "fr",
+      "title": "Souffle",
+      "by": "Dena Mwana (clip officiel)"
+    },
+    {
+      "id": "pOTbbTE1Wq0",
+      "type": "louange",
+      "lang": "fr",
+      "title": "Nous te couronnons",
+      "by": "Dena Mwana · EMCI Musique"
+    },
+    {
+      "id": "P7JjgV7yweg",
+      "type": "louange",
+      "lang": "fr",
+      "title": "Goodness",
+      "by": "Sandra Mbuyi (clip officiel)"
+    },
+    {
+      "id": "Gd81n0mDCNE",
+      "type": "louange",
+      "lang": "fr",
+      "title": "Mahombi",
+      "by": "Sandra Mbuyi (clip officiel)"
+    },
+    {
+      "id": "5cHChJ-JM68",
+      "type": "louange",
+      "lang": "fr",
+      "title": "Tel que je suis",
+      "by": "Hillsong En Français"
+    },
+    {
+      "id": "kddtHCTLGgs",
+      "type": "louange",
+      "lang": "fr",
+      "title": "Là dans le feu",
+      "by": "Hillsong En Français"
+    },
+    {
+      "id": "mC-zw0zCCtg",
+      "type": "louange",
+      "lang": "en",
+      "title": "Jireh",
+      "by": "Elevation Worship & Maverick City Music"
+    },
+    {
+      "id": "SMMklQTUJ18",
+      "type": "louange",
+      "lang": "en",
+      "title": "Holy",
+      "by": "Maverick City Music"
+    },
+    {
+      "id": "HDeVfP7vErE",
+      "type": "louange",
+      "lang": "en",
+      "title": "Graves Into Gardens",
+      "by": "Elevation Worship"
+    },
+    {
+      "id": "XkP41WipPPM",
+      "type": "danse",
+      "lang": "en",
+      "title": "Wake Up & Worship : étirements dansés du matin",
+      "by": "Praise dance workout"
+    },
+    {
+      "id": "mjL5IbjuIoA",
+      "type": "danse",
+      "lang": "en",
+      "title": "Praise workout débutante",
+      "by": "Praise dance workout"
+    },
+    {
+      "id": "iysAn3kLe78",
+      "type": "podcast",
+      "lang": "fr",
+      "title": "Rien n’est hors du contrôle de Dieu (1/2)",
+      "by": "Joyce Meyer Ministries Français"
+    },
+    {
+      "id": "AmhyIu73uLM",
+      "type": "podcast",
+      "lang": "fr",
+      "title": "Nettoyez vos pensées (1/3)",
+      "by": "Joyce Meyer Ministries Français"
+    },
+    {
+      "id": "lo3z7csfqno",
+      "type": "podcast",
+      "lang": "fr",
+      "title": "Tenir bon quand tout secoue : témoignage d’une femme de foi",
+      "by": "ENTRE’L, podcast"
+    },
+    {
+      "id": "8ioBHCwSa5g",
+      "type": "elan",
+      "lang": "fr",
+      "title": "Vivre avec courage (1/2) : 2 minutes",
+      "by": "Joyce Meyer Ministries Français"
+    }
   ]
 }

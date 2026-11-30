@@ -120,7 +120,7 @@ describe('Rubrique 2 : fluidité des transitions', () => {
   it('chaque pilier liste ses rubriques ; les fonctions des lots suivants sont annoncées « Bientôt », sans lien mort', async () => {
     await mount('#/lifestyle')
     for (const [name, href] of [[/Recettes & Espace Courses/, '#/recettes'], [/Shopping Élégance/, '#/shopping'], [/Scanner/, '#/scanner'], [/Sport & Podomètre/, '#/7'], [/Santé/, '#/8'], [/Espace Pro/, '#/9'], [/Notes/, '#/11']] as const) expect(within(main()).getByRole('link', { name }).getAttribute('href')).toBe(href)
-    await go('#/communaute'); expect(within(main()).getByRole('link', { name: /Partage avec des amis/ }).getAttribute('href')).toBe('#/5/partage'); expect(within(main()).getByRole('link', { name: /Ma lionne & Invitations/ }).getAttribute('href')).toBe('#/evolution'); expect(screen.queryByRole('link', { name: /Messagerie/ })).toBeNull(); expect(screen.getAllByText('Bientôt').length).toBe(3)
+    await go('#/communaute'); expect(within(main()).getByRole('link', { name: /Partage avec des amis/ }).getAttribute('href')).toBe('#/5/partage'); expect(within(main()).getByRole('link', { name: /Mon évolution & Invitations/ }).getAttribute('href')).toBe('#/evolution'); expect(screen.queryByRole('link', { name: /Messagerie/ })).toBeNull(); expect(screen.getAllByText('Bientôt').length).toBe(3)
     await go('#/academie'); expect(within(main()).getByRole('link', { name: /Bibliothèque/ }).getAttribute('href')).toBe('#/12')
   })
 })
