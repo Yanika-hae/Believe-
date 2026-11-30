@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { CATS, addD, dayPct, iso, isoWk, monday, streak, today, uid } from './lib'
 import { needsProForHabit } from './features/billing/plans'
+import { CalmAndNudges, Suggestions } from './features/habits/HabitExtras'
 import type { Habit } from './lib'
 import { DN, Dialog, Flash } from './ui'
 import type { P } from './ui'
@@ -56,6 +57,7 @@ export default function Habits({ S, upd, m, setM, account, ent, paywall }: P) {
       <h1>Habitudes</h1>
       <p className="mut">Semaine {w}, {range}{range.endsWith('.') ? '' : '.'}<br />Réussite sur les jours écoulés : <b>{rate} %</b></p>
       <Flash m={m} />
+      <CalmAndNudges S={S} upd={upd} />
       <div className="chips" role="group" aria-label="Filtrer par catégorie">{['Tous', ...CATS].map(c => <button key={c} className="chip" aria-pressed={flt === c} onClick={() => setFlt(c)}>{c}</button>)}</div>
       <div className="sc">
         <div className="hg">
@@ -79,6 +81,7 @@ export default function Habits({ S, upd, m, setM, account, ent, paywall }: P) {
           <button className="btn" onClick={add}>Ajouter</button>
         </div>
       </div>
+      <Suggestions S={S} upd={upd} />
       <h2>Cette semaine</h2>
       <div className="bars" role="img" aria-label="Part d’habitudes validées par jour">{days.map((d, i) => <div key={i}><i style={{ height: dayPct(S, iso(d)) * 0.7, opacity: iso(d) > t ? 0.25 : 1 }} />{DN[i]}</div>)}</div>
       <h2>Historique des semaines</h2>

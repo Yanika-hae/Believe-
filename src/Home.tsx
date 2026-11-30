@@ -9,6 +9,7 @@ import PrayerWall from './Prayers'
 import { useTranslation } from 'react-i18next'
 import { Lion, lionStateFor } from './components/ui/Lion'
 import { addD, iso } from './lib'
+import { StepsCard, TodayHabits } from './features/steps/StepsCards'
 
 /** Mascotte en tête de l'accueil : son état suit l'heure et l'avancement des habitudes du jour. */
 function LionHero({ S }: { S: State }) {
@@ -82,6 +83,8 @@ export default function Home({ S, upd, m, sub }: P) {
         <div className="st"><span className="mut">Poids</span>{p ? <><b className="sens">{p.w} → {p.t} kg</b>{g !== null && <small className="sens mut">jauge {g} %</small>}</> : <b>—</b>}</div>
         <a className="st" href="#/7"><span className="mut">Pas du jour</span><b>{S.steps[today()] ?? '—'}</b></a><a className="st" href="#/8"><span className="mut">Kcal et eau</span><b className="sens">{kc} kcal</b><small>{S.water[today()] ?? 0} ml</small></a><a className="st" href="#/9"><span className="mut">Priorité P1</span><b>{S.tasks.filter(x => !x.done && quad(x) === 1).length}</b></a>
       </div>
+      <TodayHabits S={S} upd={upd} />
+      <StepsCard S={S} upd={upd} />
       <section className="verse" aria-label="Verset du jour">
         <p className="q">« {v[1]} »</p>
         <p className="mut">{v[0]}, {trLabel(v)}</p>

@@ -7,6 +7,7 @@ import type { Task } from './cal'
 import type { P } from './ui'
 import { remindAt, startsReminded, when } from './remind'
 import { RemindCard } from './Reminders'
+import { WeekCalendar } from './features/work/WeekCalendar'
 
 export default function ProPage({ S, upd, m, setM }: P) {
   const pomo = usePomo(), [t, setT] = useState(''), [imp, setImp] = useState(false), [due, setDue] = useState(''), [pend, setPend] = useState<string | null>(null)
@@ -58,6 +59,7 @@ export default function ProPage({ S, upd, m, setM }: P) {
     <>
       <h1>Professionnel et calendrier</h1>
       {m && <p className={m.e ? 'ko' : 'ok'} role="status">{m.t}</p>}
+      <WeekCalendar S={S} upd={upd} />
       <div className="card"><h2>Pomodoro</h2>
         <div className="chips" role="group" aria-label="Durée">{[25, 45].map(x => <button key={x} className="chip" aria-pressed={pomo.mins === x} disabled={pomo.st !== 'idle'} onClick={() => setMins(x)}>{x} min</button>)}</div>
         <p style={{ fontSize: '2.2rem', margin: '4px 0' }}><b>{clock(rem)}</b></p>

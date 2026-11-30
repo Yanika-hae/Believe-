@@ -4,6 +4,9 @@ import type { Prayer, State } from './lib'
 import * as V from './schema'
 import { Flash } from './ui'
 import type { Msg, Upd } from './ui'
+import { InfoButton } from './components/ui/kit'
+import { filterPrayers, lockVault, revealWithoutPin, unlockVault, useVault, type Kind, type Status } from './features/prayers/vault'
+import { hasPin } from './pin'
 
 const MAX_ITEMS = 1000, MAX_TXT = 500
 /** Intitulé court d'un sujet, repris dans le nom accessible de ses boutons (« Supprimer : … »). */
@@ -16,10 +19,10 @@ const newest = (l: Prayer[], key: 'c' | 'a') => [...l].reverse().sort((x, y) => 
 export const focusPrayerField = () => { const el = document.getElementById('pnew'); if (el) { el.scrollIntoView?.({ block: 'center' }); el.focus() } }
 
 /** `note(texte, enregistré)` : l'état est déjà modifié en mémoire quand le stockage refuse l'écriture ; le message le dit au lieu de faire croire à un enregistrement. */
-interface ItemProps { x: Prayer; upd: Upd; note: (t: string, saved: boolean) => void; moved: (id: string) => void; gone: () => void }
+interface ItemProps { x: Prayer; upd: Upd; note: (t: string, saved: boolean) => void; moved: (id: string) => void; gone: () => void; open: boolean }
 
-function Item({ x, upd, note, moved, gone }: ItemProps) {
-  const g = x.k === 'g', nm = short(x.t)
+function Item({ x, upd, note, moved, gone, open }: ItemProps) {
+  const g = x.k === 'g', masked = !!x.h && !open, nm = masked ? (g ? 'gratitude masquée' : 'prière masquée') : short(x.t)
   const [edit, setEdit] = useState(false), [del, setDel] = useState(false), [er, setEr] = useState(''), [val, setVal] = useState(x.t), [dv, setDv] = useState(x.a ?? '')
   const back = useRef(false), mod = useRef<HTMLButtonElement>(null), box = useRef<HTMLTextAreaElement>(null)
   useEffect(() => { setDv(x.a ?? '') }, [x.a])
@@ -69,14 +72,17 @@ function Item({ x, upd, note, moved, gone }: ItemProps) {
   }
   return (
     <li className="pt">
-      <p className="pq">{x.t}</p>
+      {masked
+        ? <p className="pq vault"><span aria-hidden="true">{x.t.replace(/\S/g, '•').slice(0, 120)}</span><span className="sr">Contenu masqué : déverrouillez le coffre pour le lire.</span></p>
+        : <p className="pq">{x.t}</p>}
       <p className="mut" style={{ margin: '0 0 2px' }}><small>{g ? 'Gratitude' : 'Prière'} du <time dateTime={x.c}>{frDay(x.c)}</time>{x.a && <> · exaucée le <time dateTime={x.a}>{frDay(x.a)}</time></>}</small></p>
       <div className="row">
         {!g && <label className="rd"><input type="checkbox" data-pcb={x.id} checked={x.a !== null} aria-label={'Exaucée : ' + nm} onChange={e => toggle(e.target.checked)} />Exaucée</label>}
         {!g && x.a !== null && <span className="pdt"><label htmlFor={'pd-' + x.id}>Date d’exaucement</label><input id={'pd-' + x.id} type="date" aria-label={'Date d’exaucement : ' + nm} min={x.c} max={today()} value={dv} onChange={e => setDate(e.target.value)} /></span>}
       </div>
       <div className="row" style={{ marginTop: 8 }}>
-        <button ref={mod} className="chip" aria-label={'Modifier : ' + nm} onClick={() => { setVal(x.t); setEr(''); setEdit(true) }}>Modifier</button>
+        {!masked && <button ref={mod} className="chip" aria-label={'Modifier : ' + nm} onClick={() => { setVal(x.t); setEr(''); setEdit(true) }}>Modifier</button>}
+        {!masked && <button className="chip" aria-pressed={!!x.h} aria-label={(x.h ? 'Retirer du coffre : ' : 'Mettre au coffre : ') + nm} onClick={() => note(x.h ? 'Retiré du coffre.' : 'Mis au coffre : le texte sera masqué.', upd(s => { const y = s.prayers.find(z => z.id === x.id); if (y) { if (y.h) delete y.h; else y.h = true } }))}>{x.h ? 'Retirer du coffre' : 'Au coffre'}</button>}
         {del
           ? <span className="row" role="group" aria-label={'Supprimer : ' + nm}><span>{g ? 'Supprimer cette gratitude ?' : 'Supprimer ce sujet ?'}</span><button className="chip" onClick={remove}>Oui, supprimer</button><button className="chip" onClick={() => setDel(false)}>Annuler</button></span>
           : <button className="chip" aria-label={'Supprimer : ' + nm} onClick={() => setDel(true)}>Supprimer</button>}
@@ -119,12 +125,20 @@ export default function PrayerWall({ S, upd, focus }: { S: State; upd: Upd; focu
     setEr(''); setTxt('') // l'élément est déjà dans la liste, même si le stockage a refusé : le champ est vidé pour ne pas créer de doublon
     note(kind === 'g' ? 'Gratitude ajoutée au mur.' : 'Sujet de prière ajouté au mur.', saved)
   }
-  const pend = newest(S.prayers.filter(x => x.k !== 'g' && x.a === null), 'c'), done = newest(S.prayers.filter(x => x.k !== 'g' && x.a !== null), 'a'), gr = newest(S.prayers.filter(x => x.k === 'g'), 'c')
-  const common = { upd, note, moved: setFid, gone: () => setFid('-') }
+  const open = useVault(), [q, setQ] = useState(''), [kf, setKf] = useState<Kind>('all'), [sf, setSf] = useState<Status>('all')
+  const shown = filterPrayers(S.prayers, { q, kind: kf, status: sf }, open), filtering = q.trim() !== '' || kf !== 'all' || sf !== 'all'
+  const pend = newest(shown.filter(x => x.k !== 'g' && x.a === null), 'c'), done = newest(shown.filter(x => x.k !== 'g' && x.a !== null), 'a'), gr = newest(shown.filter(x => x.k === 'g'), 'c')
+  const common = { upd, note, moved: setFid, gone: () => setFid('-'), open }
+  const hidden = S.prayers.some(x => x.h)
   return (
     <section className="wall" aria-label="Mur de prières et gratitudes">
-      <h2 tabIndex={-1} ref={head}>Mur de prières et gratitudes</h2>
-      <p className="mut">Notez ce que vous confiez à Dieu et ce dont vous êtes reconnaissant. Tout reste sur cet appareil. Vos sujets de prière ne sont partagés que si vous le choisissez dans la rubrique 5 ; vos gratitudes ne le sont jamais.</p>
+      <div className="ti">
+        <h2 tabIndex={-1} ref={head}>Mur de prières et gratitudes</h2>
+        <InfoButton topic="Mur de prières et gratitudes">
+          <p>Notez ce que vous confiez à Dieu et ce dont vous êtes reconnaissant. Tout reste sur cet appareil. Vos sujets de prière ne sont partagés que si vous le choisissez dans la rubrique 5 ; vos gratitudes ne le sont jamais.</p>
+          <p>« Au coffre » masque le texte d’une prière intime : il n’apparaît, flouté, qu’après déverrouillage du coffre par votre code PIN (Face ID ou empreinte dans l’application mobile). Le coffre se referme dès que vous quittez l’application.</p>
+        </InfoButton>
+      </div>
       <form onSubmit={e => { e.preventDefault(); add() }} noValidate>
         <fieldset className="pk"><legend>Type</legend>
           <label className="rd"><input type="radio" name="pkind" checked={kind === 'p'} onChange={() => { setKind('p'); setEr('') }} />Prière</label>
@@ -138,9 +152,44 @@ export default function PrayerWall({ S, upd, focus }: { S: State; upd: Upd; focu
       </form>
       <Flash m={fb} />
       {!S.prayers.length && <p>Le mur est vide : écrivez ci-dessus votre premier sujet de prière ou votre premier motif de gratitude.</p>}
+      {hidden && <VaultBar open={open} />}
+      {S.prayers.length > 0 && (
+        <div className="pf" role="search" aria-label="Filtrer le mur">
+          <input type="search" aria-label="Rechercher dans le mur" placeholder="Rechercher…" value={q} onChange={e => setQ(e.target.value)} />
+          <div className="chips" role="group" aria-label="Type">{([['all', 'Tout'], ['p', 'Prières'], ['g', 'Gratitudes']] as const).map(([k, l]) => <button key={k} className="chip" aria-pressed={kf === k} onClick={() => setKf(k)}>{l}</button>)}</div>
+          <div className="chips" role="group" aria-label="État">{([['all', 'Tous les états'], ['open', 'En cours'], ['answered', 'Exaucées'], ['vault', 'Au coffre']] as const).map(([k, l]) => <button key={k} className="chip" aria-pressed={sf === k} onClick={() => setSf(k)}>{l}</button>)}</div>
+          {filtering && !shown.length && <p className="mut" role="status">Aucun élément ne correspond à ces filtres.</p>}
+        </div>
+      )}
       <Group title="Prières en cours" list={pend} {...common} />
       <Group title="Prières exaucées" list={done} {...common} />
       <Group title="Gratitudes" list={gr} {...common} />
     </section>
+  )
+}
+
+/** Barre du coffre : déverrouillage par le code PIN (jamais enregistré, reverrouillage automatique en quittant l'application). */
+function VaultBar({ open }: { open: boolean }) {
+  const [pin, setPin] = useState(''), [msg, setMsg] = useState(''), [busy, setBusy] = useState(false)
+  if (open) return <div className="row vb"><span className="ok">Coffre ouvert</span><button className="chip" onClick={lockVault}>Refermer le coffre</button></div>
+  if (!hasPin()) return (
+    <div className="vb">
+      <p className="mut" style={{ margin: '0 0 6px' }}>Sans code PIN, le coffre masque vos prières aux regards mais ne les protège pas. <a href="#/5/confidentialite">Définir un code PIN</a></p>
+      <button className="chip" onClick={revealWithoutPin}>Afficher les prières masquées</button>
+    </div>
+  )
+  const go = async () => {
+    setBusy(true); setMsg('')
+    const r = await unlockVault(pin)
+    setBusy(false); setPin('')
+    if (!r.ok) setMsg(r.reason === 'blocked' ? 'Trop d’essais : réessayez dans ' + Math.ceil(r.wait / 1000) + ' s.' : r.reason === 'wrong' ? 'Code incorrect.' : '')
+  }
+  return (
+    <form className="row vb" onSubmit={e => { e.preventDefault(); void go() }}>
+      <label htmlFor="vpin">Code PIN du coffre</label>
+      <input id="vpin" inputMode="numeric" autoComplete="off" maxLength={4} pattern="[0-9]{4}" style={{ width: '6em' }} value={pin} onChange={e => setPin(e.target.value.replace(/\D/g, ''))} />
+      <button className="btn alt" disabled={busy || pin.length !== 4}>Déverrouiller</button>
+      {msg && <span className="ko" role="alert">{msg}</span>}
+    </form>
   )
 }

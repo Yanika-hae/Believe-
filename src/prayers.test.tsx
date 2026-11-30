@@ -33,7 +33,8 @@ describe('Rubrique 4 : mur de prières et gratitudes', () => {
     type('Motif de gratitude', 'Merci pour cette journée'); fireEvent.click(btn('Ajouter au mur'))
     expect(screen.getByText('Gratitude ajoutée au mur.')).toBeTruthy(); expect(stored().prayers).toEqual([{ id: expect.stringMatching(/^p/), t: 'Merci pour cette journée', c: day(0), a: null, k: 'g' }])
     expect(h3('Gratitudes (1)')).toBeTruthy(); expect(h3('Prières en cours (1)')).toBeNull(); expect(screen.queryByLabelText('Exaucée : Merci pour cette journée')).toBeNull(); expect(screen.queryByLabelText(/^Date d’exaucement/)).toBeNull()
-    expect(screen.getByText(/vos gratitudes ne le sont jamais/)).toBeTruthy()
+    expect(screen.queryByText(/vos gratitudes ne le sont jamais/)).toBeNull() // explication rangée derrière le bouton (i)
+    fireEvent.click(screen.getByRole('button', { name: 'En savoir plus : Mur de prières et gratitudes' })); expect(screen.getByText(/vos gratitudes ne le sont jamais/)).toBeTruthy(); fireEvent.click(screen.getByRole('button', { name: 'Fermer' }))
   })
 
   it('exaucée : la prière change de groupe et le focus la suit, date proposée aujourd’hui, modifiable entre la création et aujourd’hui seulement, décocher la remet en cours', async () => {
@@ -93,11 +94,11 @@ describe('Rubrique 4 : mur de prières et gratitudes', () => {
     const many = Array.from({ length: 25 }, (_, i) => P('p' + i, 'Sujet numéro ' + i, day(-(25 - i)))) // p24 est le plus récent
     await mount('#/4', s => { s.prayers = [...many, P('p-long', 'A'.repeat(480), day(0))] })
     expect(h3('Prières en cours (26)')).toBeTruthy()
-    expect(screen.getAllByRole('listitem').map(li => li.querySelector('.pq')!.textContent!.slice(0, 15))).toEqual(['A'.repeat(15), ...[24, 23, 22, 21, 20, 19, 18, 17, 16].map(i => 'Sujet numéro ' + i)]) // aujourd’hui d’abord, puis du plus récent au plus ancien
+    expect(within(screen.getByRole('region', { name: 'Mur de prières et gratitudes' })).getAllByRole('listitem').map(li => li.querySelector('.pq')!.textContent!.slice(0, 15))).toEqual(['A'.repeat(15), ...[24, 23, 22, 21, 20, 19, 18, 17, 16].map(i => 'Sujet numéro ' + i)]) // aujourd’hui d’abord, puis du plus récent au plus ancien
     expect(btn('Supprimer : ' + 'A'.repeat(57) + '…')).toBeTruthy(); expect(box('Exaucée : ' + 'A'.repeat(57) + '…')).toBeTruthy()
     expect(screen.getByText('A'.repeat(480))).toBeTruthy() // le texte entier reste affiché
-    expect(screen.queryByText('Sujet numéro 0')).toBeNull(); fireEvent.click(btn('Afficher la suite (16 restants)')); expect(screen.getAllByRole('listitem')).toHaveLength(20)
-    fireEvent.click(btn('Afficher la suite (6 restants)')); expect(screen.getAllByRole('listitem')).toHaveLength(26); expect(screen.queryByRole('button', { name: /Afficher la suite/ })).toBeNull(); expect(screen.getByText('Sujet numéro 0')).toBeTruthy()
+    expect(screen.queryByText('Sujet numéro 0')).toBeNull(); fireEvent.click(btn('Afficher la suite (16 restants)')); expect(within(screen.getByRole('region', { name: 'Mur de prières et gratitudes' })).getAllByRole('listitem')).toHaveLength(20)
+    fireEvent.click(btn('Afficher la suite (6 restants)')); expect(within(screen.getByRole('region', { name: 'Mur de prières et gratitudes' })).getAllByRole('listitem')).toHaveLength(26); expect(screen.queryByRole('button', { name: /Afficher la suite/ })).toBeNull(); expect(screen.getByText('Sujet numéro 0')).toBeTruthy()
   })
 
   it('1 000 éléments au plus : le suivant est refusé avec un message, sans rien perdre', async () => {

@@ -12,7 +12,7 @@ export interface Archive { week: string; start: string; rate: number; n: number;
 export interface Workout { d: string; act: string; km: number; sec: number; kcal: number; gain: number | null }
 export interface Note { id: string; cat: NoteCat; t: string; b: string; c: string; u: string }
 /** Sujet du mur de prières : `c` date de création, `a` date d'exaucement (null tant que la prière n'est pas exaucée) ; `k: 'g'` : gratitude (jamais exaucée, jamais partagée). */
-export interface Prayer { id: string; t: string; c: string; a: string | null; k?: 'g' }
+export interface Prayer { id: string; t: string; c: string; a: string | null; k?: 'g'; /** Au coffre : texte masqué (flou) tant que le coffre n'est pas déverrouillé. */ h?: boolean }
 export type BookSrc = 'cat' | 'ol' | 'gb' | 'gu' | 'lv' | 'perso'
 /** Fiche de lecture générée par IA à la demande de l'utilisateur, gardée avec le livre (m : modèle utilisé, d : date de génération). */
 export interface Fiche { idee: string; points: string[]; retenir: string; pour: string; fia: string; m: string; d: string }
@@ -52,6 +52,8 @@ export interface State {
   art9?: Partial<Record<Art9, Art9Entry>>
   /** Mode « Journée calme » (lot 3) : jours où la série d'habitudes est gelée (ni gagnée ni perdue). */
   calm?: string[]
+  /** Trois rappels quotidiens des habitudes (08 h, 13 h, 20 h) : activés ou non, dernier créneau donné (« AAAA-MM-JJ@H »). */
+  nudge?: { on: boolean; last: string | null }
   v: 2; profile: Profile | null; habits: Habit[]; checks: Record<string, string[]>; weekStart: string | null
   archives: Archive[]; discret: boolean; verse: { d: string; i: number } | null; consents: Consents
   workouts: Workout[]; steps: Record<string, number>
@@ -138,7 +140,7 @@ const schema = V.obj({
   playlist: V.arr(V.obj({ id: V.pat(/^[A-Za-z0-9_-]{11}$/), t: V.str(300), k: V.lit('danse', 'louange') }), 100),
   notes: V.arr(V.obj({ id: V.str(80, 1), cat: V.lit(...NOTE_CATS), t: V.str(120), b: V.str(20000), c: V.stamp, u: V.stamp }), 3000),
   prompter: V.obj({ text: V.str(20000), speed: V.num(5, 300), size: V.num(14, 96), bpm: V.num(30, 240), beats: V.lit(2, 3, 4, 6) }),
-  prayers: V.arr(V.obj({ id: V.str(80, 1), t: V.str(500, 1), c: V.day, a: V.nul(V.day), k: V.opt(V.lit('g')) }), 1000),
+  prayers: V.arr(V.obj({ id: V.str(80, 1), t: V.str(500, 1), c: V.day, a: V.nul(V.day), k: V.opt(V.lit('g')), h: V.opt(V.bool) }), 1000),
   books: V.arr(V.obj({ id: V.str(80, 1), t: V.str(200, 1), a: V.str(200), src: V.lit('cat', 'ol', 'gb', 'gu', 'lv', 'perso'), ref: V.str(200), cover: link, url: link, total: V.nul(V.int(1, 50000)), page: V.int(0, 50000), st: V.lit('lire', 'cours', 'fini'), desc: V.opt(V.str(700)), f: V.opt(V.nul(fiche)) }), 500),
   pages: V.rec(V.num(0, 100000), 5000),
   course: V.obj({ n: V.str(120), page: V.int(0, 50000), days: V.rec(V.num(0, 100000), 5000) }),
@@ -155,6 +157,7 @@ const schema = V.obj({
   settings: V.obj({ theme: V.lit('auto', 'light', 'dark', 'oled'), motion: V.lit('auto', 'reduced'), haptics: V.bool, sounds: V.bool, remind: V.lit(0, 10, 30, 60, 120) }),
   ui: V.obj({ onboard: V.bool, verseDay: V.nul(V.day), covers: V.bool, goal: V.opt(V.lit('elegance', 'discipline', 'sport', 'spiritualite')) }),
   calm: V.opt(V.arr(V.day, 400)),
+  nudge: V.opt(V.obj({ on: V.bool, last: V.nul(V.pat(/^\d{4}-\d{2}-\d{2}@\d{1,2}$/, 20)) })),
   art9: V.opt(V.strict({
     health_sport: V.opt(V.obj({ g: V.bool, at: V.stamp, v: V.str(20, 1) })),
     body_hair: V.opt(V.obj({ g: V.bool, at: V.stamp, v: V.str(20, 1) })),
@@ -187,7 +190,8 @@ export function convert(o: unknown): { s: State | null; err: string | null } {
   const base = DEF() as unknown as Record<string, unknown>
   for (const k of Object.keys(base)) if (k !== 'v' && o[k] !== undefined) out[k] = o[k]
   if (o.art9 !== undefined) out.art9 = o.art9
-  if (o.calm !== undefined) out.calm = o.calm // champ facultatif (absent de DEF) : conservé tel quel, validé par le schéma
+  if (o.calm !== undefined) out.calm = o.calm
+  if (o.nudge !== undefined) out.nudge = o.nudge // champ facultatif (absent de DEF) : conservé tel quel, validé par le schéma
   for (const k of NEST) if (V.isObj(o[k])) out[k] = { ...(base[k] as object), ...(o[k] as object) }
   if (o.v === 1 || V.isObj(out.profile)) out.ui = { ...(out.ui as object), onboard: true } // données existantes (ancienne version, import, profil déjà rempli) : pas d'accueil guidé
   if (Array.isArray(out.habits)) out.habits = JSON.parse(JSON.stringify(out.habits)) // copie : le document d'origine n'est jamais modifié
@@ -252,10 +256,17 @@ export const dayPct = (s: State, k: string) => {
   const c = (s.checks[k] ?? []).filter(id => s.habits.some(h => h.id === id)).length
   return s.habits.length ? Math.round(100 * c / s.habits.length) : 0
 }
+/** Série en cours (jours consécutifs cochés). Une « Journée calme » gèle la série : elle ne la casse pas et ne la fait pas avancer. */
 export function streak(s: State, id: string) {
+  const calm = new Set(s.calm ?? [])
   let d = new Date(), n = 0
   if (!(s.checks[iso(d)] ?? []).includes(id)) d = addD(d, -1)
-  while ((s.checks[iso(d)] ?? []).includes(id) && n < 3650) { n++; d = addD(d, -1) }
+  for (let guard = 0; guard < 3650; guard++) {
+    const k = iso(d)
+    if ((s.checks[k] ?? []).includes(id)) n++
+    else if (!calm.has(k)) break
+    d = addD(d, -1)
+  }
   return n
 }
 /** Versets proposés : ceux du profil choisi, ou la liste complète tant qu'aucun profil n'est renseigné. */

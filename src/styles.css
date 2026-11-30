@@ -241,3 +241,14 @@ a.hub-it:hover{border-color:var(--ink)}
 .hub-tx{display:flex;flex-direction:column;flex:1;min-width:0}.hub-tx b{font-weight:600}.hub-tx small{color:var(--mut);font-size:.86rem}
 .hub-soon{font-size:.75rem;padding:3px 8px;border-radius:999px;border:1px solid var(--line);color:var(--mut);flex:none}
 .lion-hero{display:flex;align-items:center;gap:12px;margin:4px 0 8px}.lion-hero p{margin:0}
+/* Lot 3 : coffre des prières et filtres du mur. */
+.pq.vault{filter:blur(5px);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);user-select:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pf{margin:12px 0}.pf input[type=search]{width:100%;margin-bottom:8px}
+.vb{margin:10px 0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft);align-items:center}
+/* Lot 3 : podomètre et habitudes du jour sur l'accueil. */
+.big{font-size:1.6rem;margin:4px 0}.big b{font-family:"Playfair Display",Georgia,serif;font-weight:600}
+.meter{height:8px;border-radius:99px;background:var(--soft);overflow:hidden;margin:6px 0 12px}.meter i{display:block;height:100%;background:var(--deco);border-radius:99px}
+.th{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}.th li{display:flex;align-items:center;gap:12px}
+.tbl{width:100%;border-collapse:collapse;margin-top:10px}.tbl th,.tbl td{text-align:left;padding:6px 4px;border-bottom:1px solid var(--line)}
+.wk{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}.wk>li{padding:8px 0;border-bottom:1px solid var(--line)}.wk ul{margin:4px 0 0;padding-left:18px}.wk time{font-variant-numeric:tabular-nums;color:var(--mut)}

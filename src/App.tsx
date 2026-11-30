@@ -13,6 +13,8 @@ import { Gem, GraduationCap, Home as HomeIcon, Plus, Users } from 'lucide-react'
 import { Icon } from './components/ui/kit'
 import { Lion } from './components/ui/Lion'
 import { Hub } from './features/hubs/Hubs'
+import { applyStarters } from './features/habits/habits'
+import { useHabitNudges } from './features/habits/useHabitNudges'
 import { useEntitlement } from './features/billing/useEntitlement'
 import { Paywall } from './features/billing/Paywall'
 import type { PaywallContext } from './features/billing/plans'
@@ -134,6 +136,7 @@ export default function App() {
   }, [S.settings.theme, S.settings.motion])
   useEffect(() => { if (pomo.finished) { pomo.finished = false; upd(s => { s.pomos[today()] = (s.pomos[today()] ?? 0) + 1 }, 'Pomodoro terminé : prenez une pause.') } })
   const rem = useReminders(S, upd, locked)
+  const hn = useHabitNudges(S, upd, locked)
   const account = useAccount(S, locked)
   const ent = useEntitlement(account)
   const [pw, setPw] = useState<PaywallContext | null>(null)
@@ -184,7 +187,7 @@ export default function App() {
   const QA: [string, string, string][] = [['✓', 'Cocher une habitude', '#/6'], ['✎', 'Nouvelle note', '#/11/notes'], ['●', 'Enregistrer un audio', '#/11/audio'], ['☑', 'Nouvelle tâche', '#/9'], ['♡', 'Ajouter une prière', '#/4/prieres'], ['↗', 'Démarrer une séance', '#/7'], ['✦', 'Demander au Compagnon Believe', '#/3']]
 
   if (locked) return <Lock onUnlock={() => { lock(false); askVerse() }} onForgot={async () => { const ok = await purge(); return ok }} />
-  if (!S.ui.onboard) return <Onboarding S={S} upd={upd} account={account} onFinish={() => { upd(s => { s.ui.onboard = true }); askVerse() }} />
+  if (!S.ui.onboard) return <Onboarding S={S} upd={upd} account={account} onFinish={() => { upd(s => { applyStarters(s, s.ui.goal); s.ui.onboard = true }); askVerse() }} />
   return (
     <>
       <header>
@@ -198,6 +201,7 @@ export default function App() {
       <RecBanner a={a} />
       {pomo.st === 'run' && a !== '9' && <a className="ban" href="#/9" style={{ display: 'block', color: 'inherit' }}>Pomodoro en cours : {clock(left(pomo.end))}</a>}
       <RemindBanner items={rem.items} discret={S.discret} onClose={rem.clear} />
+      {hn.nudge && <div className="ban rem" role="status"><b>{hn.nudge.title}</b> {S.discret ? 'Un petit moment pour vos habitudes ?' : hn.nudge.body} <span className="row"><a className="chip" href="#/6" onClick={hn.dismiss}>Mes habitudes</a><button className="chip" onClick={hn.dismiss}>Fermer</button></span></div>}
       <div className="app">
         <nav className="side" aria-label="Rubriques">
           {NB.map(([k, ic, lb]) => <a key={k} className="pil" href={'#/' + k} aria-current={k === a ? 'page' : undefined}><Icon of={ic} size={20} /> {t(lb)}</a>)}
