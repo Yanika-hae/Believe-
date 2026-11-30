@@ -6,6 +6,7 @@ import Home, { VerseModal } from './Home'
 import { focusPrayerField } from './Prayers'
 import Logo from './Logo'
 import Onboarding from './Onboarding'
+import { useAccount } from './features/auth/useAccount'
 import { Badge, Dialog, Skeleton, haptic, useSwipe } from './ui'
 import type { Msg, P, Upd } from './ui'
 import { abortRun, useRun } from './run'
@@ -120,6 +121,7 @@ export default function App() {
   }, [S.settings.theme, S.settings.motion])
   useEffect(() => { if (pomo.finished) { pomo.finished = false; upd(s => { s.pomos[today()] = (s.pomos[today()] ?? 0) + 1 }, 'Pomodoro terminé : prenez une pause.') } })
   const rem = useReminders(S, upd, locked)
+  const account = useAccount(S, locked)
   /** Verrouillage automatique : retour dans l'application après le délai choisi, ou inactivité (au moins 1 minute). */
   useEffect(() => {
     const cfg = readPin()
@@ -143,7 +145,7 @@ export default function App() {
   }, [])
 
   const [a, sub] = seg(h), n = /^\d+$/.test(a) ? +a : 0, r = n >= 1 && n <= 13 ? R[n - 1] : null
-  const p: P & { purge: () => Promise<boolean>; inst: (() => void) | null; pinChanged: () => void } = { S, upd, m, setM, sub, purge, inst: ip?.prompt ? () => { ip.prompt?.(); setIp(null) } : null, pinChanged: () => setPinV(v => v + 1) }
+  const p: P & { purge: () => Promise<boolean>; inst: (() => void) | null; pinChanged: () => void } = { S, upd, m, setM, sub, account, purge, inst: ip?.prompt ? () => { ip.prompt?.(); setIp(null) } : null, pinChanged: () => setPinV(v => v + 1) }
   const sw = useSwipe(d => {
     const i = MAIN.indexOf(a), j = i + d
     if (i < 0 || j < 0 || j >= MAIN.length) return false
@@ -164,7 +166,7 @@ export default function App() {
   const QA: [string, string, string][] = [['✓', 'Cocher une habitude', '#/6'], ['✎', 'Nouvelle note', '#/11/notes'], ['●', 'Enregistrer un audio', '#/11/audio'], ['☑', 'Nouvelle tâche', '#/9'], ['♡', 'Ajouter une prière', '#/4/prieres'], ['↗', 'Démarrer une séance', '#/7'], ['✦', 'Demander à Believe AI', '#/3']]
 
   if (locked) return <Lock onUnlock={() => { lock(false); askVerse() }} onForgot={async () => { const ok = await purge(); return ok }} />
-  if (!S.ui.onboard) return <Onboarding S={S} upd={upd} onFinish={() => { upd(s => { s.ui.onboard = true }); askVerse() }} />
+  if (!S.ui.onboard) return <Onboarding S={S} upd={upd} account={account} onFinish={() => { upd(s => { s.ui.onboard = true }); askVerse() }} />
   return (
     <>
       <header>

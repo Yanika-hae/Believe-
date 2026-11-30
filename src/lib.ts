@@ -39,7 +39,17 @@ export interface Exo { seen: string[]; cur: { d: string; ids: string[] } | null;
 export interface Impro { seen: string[]; hist: { d: string; id: string; diff: number | null; sec: number }[]; cur: string | null }
 /** Suivi facultatif de la rubrique 8. `starts` : débuts des règles (suivi du cycle) ; `en` : énergie du jour de 1 à 5 (suivi du cycle) ; `rec` : récupération nerveuse, force et vitalité du jour, de 1 à 5 (suivi de la récupération). Les notes des deux suivis sont gardées séparément : changer de suivi n'en efface ni n'en confond aucune. */
 export interface Cycle { mode: 'off' | 'cycle' | 'recup'; starts: string[]; rec: Record<string, [number, number, number]>; en: Record<string, number> }
+/** Consentements RGPD Art. 9 (données sensibles) : preuve horodatée sur l'appareil, recopiée dans user_consents une fois connecté. */
+export type Art9 = 'health_sport' | 'body_hair' | 'spiritual_prayers'
+export const ART9: readonly Art9[] = ['health_sport', 'body_hair', 'spiritual_prayers']
+/** Version du texte de consentement présenté (à incrémenter si le texte change : un nouvel accord est alors demandé). */
+export const ART9_VERSION = '1.0'
+export interface Art9Entry { g: boolean; at: string; v: string }
+export type Goal = 'elegance' | 'discipline' | 'sport' | 'spiritualite'
+export const GOALS: readonly Goal[] = ['elegance', 'discipline', 'sport', 'spiritualite']
 export interface State {
+  /** Facultatif (absent des données créées avant le lot 1). */
+  art9?: Partial<Record<Art9, Art9Entry>>
   v: 2; profile: Profile | null; habits: Habit[]; checks: Record<string, string[]>; weekStart: string | null
   archives: Archive[]; discret: boolean; verse: { d: string; i: number } | null; consents: Consents
   workouts: Workout[]; steps: Record<string, number>
@@ -48,7 +58,7 @@ export interface State {
   notes: Note[]; prompter: Prompter; prayers: Prayer[]; books: MyBook[]; pages: Record<string, number>; course: Course
   quiz: Quiz; exo: Exo; impro: Impro; cycle: Cycle
   /** ui.covers : afficher les couvertures de livres hébergées par des sites tiers (désactivé par défaut : ces sites verraient l'adresse IP). */
-  share: { vis: Record<string, boolean> }; settings: Settings; ui: { onboard: boolean; verseDay: string | null; covers: boolean }
+  share: { vis: Record<string, boolean> }; settings: Settings; ui: { onboard: boolean; verseDay: string | null; covers: boolean; goal?: Goal }
 }
 
 /** Clé de l'état courant (v2). L'ancienne clé v1 est lue une fois pour migrer, puis retirée : un retour à une ancienne version ne peut pas écraser les données v2. */
@@ -141,7 +151,12 @@ const schema = V.obj({
   cycle: V.obj({ mode: V.lit('off', 'cycle', 'recup'), starts: V.arr(V.day, 400), rec: V.rec(tri, 4000, DAYKEY), en: V.rec(V.int(1, 5), 4000, DAYKEY) }),
   share: V.obj({ vis: V.rec(V.bool, 20, shareKey) }),
   settings: V.obj({ theme: V.lit('auto', 'light', 'dark', 'oled'), motion: V.lit('auto', 'reduced'), haptics: V.bool, sounds: V.bool, remind: V.lit(0, 10, 30, 60, 120) }),
-  ui: V.obj({ onboard: V.bool, verseDay: V.nul(V.day), covers: V.bool })
+  ui: V.obj({ onboard: V.bool, verseDay: V.nul(V.day), covers: V.bool, goal: V.opt(V.lit('elegance', 'discipline', 'sport', 'spiritualite')) }),
+  art9: V.opt(V.strict({
+    health_sport: V.opt(V.obj({ g: V.bool, at: V.stamp, v: V.str(20, 1) })),
+    body_hair: V.opt(V.obj({ g: V.bool, at: V.stamp, v: V.str(20, 1) })),
+    spiritual_prayers: V.opt(V.obj({ g: V.bool, at: V.stamp, v: V.str(20, 1) }))
+  }))
 })
 /** Premier défaut d'un état (message avec le chemin du champ), ou null s'il est valide. */
 export const why = (o: unknown): string | null => schema(o, 'état')
@@ -168,6 +183,7 @@ export function convert(o: unknown): { s: State | null; err: string | null } {
   const out = DEF() as unknown as Record<string, unknown>
   const base = DEF() as unknown as Record<string, unknown>
   for (const k of Object.keys(base)) if (k !== 'v' && o[k] !== undefined) out[k] = o[k]
+  if (o.art9 !== undefined) out.art9 = o.art9 // champ facultatif (absent de DEF) : conservé tel quel, validé par le schéma
   for (const k of NEST) if (V.isObj(o[k])) out[k] = { ...(base[k] as object), ...(o[k] as object) }
   if (o.v === 1 || V.isObj(out.profile)) out.ui = { ...(out.ui as object), onboard: true } // données existantes (ancienne version, import, profil déjà rempli) : pas d'accueil guidé
   if (Array.isArray(out.habits)) out.habits = JSON.parse(JSON.stringify(out.habits)) // copie : le document d'origine n'est jamais modifié

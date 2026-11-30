@@ -1,3 +1,4 @@
+import type { Account } from './features/auth/useAccount'
 import { useEffect, useRef, useState } from 'react'
 import type { PointerEvent as RPE, ReactNode } from 'react'
 import type { CK, State } from './lib'
@@ -7,7 +8,7 @@ export type Msg = { e?: 1; t: string } | null
 /** Met à jour l'état et renvoie true si l'enregistrement local est confirmé. `ok` : message affiché une fois l'enregistrement confirmé. `quiet` : enregistrement silencieux (curseurs, saisie continue), qui ne remplace pas le message affiché. */
 export type Upd = (f: (s: State) => void, ok?: string, quiet?: boolean) => boolean
 /** Propriétés communes des pages : état, mise à jour, message affiché, sous-section demandée par l'adresse (#/11/audio). */
-export interface P { S: State; upd: Upd; m: Msg; setM: (m: Msg) => void; sub: string }
+export interface P { S: State; upd: Upd; m: Msg; setM: (m: Msg) => void; sub: string; account?: Account }
 
 /** Message d'état (succès ou erreur), annoncé aux lecteurs d'écran. */
 export const Flash = ({ m }: { m: Msg }) => (m ? <p className={m.e ? 'ko' : 'ok'} role="status">{m.t}</p> : null)

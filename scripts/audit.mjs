@@ -499,10 +499,12 @@ await T('vercel.json : la CSP autorise les images des domaines de BOOK_HOSTS et 
   const BH = [...readFileSync('src/data.ts', 'utf8').split('\n').find(l => l.startsWith('export const BOOK_HOSTS')).matchAll(/'([a-z0-9.-]+\.[a-z]+)'/g)].map(m => m[1]), img = dir('img-src')
   for (const host of BH) yes(img.includes('https://' + host), host + ' absent de img-src')
   for (const x of img.filter(y => y.startsWith('https://'))) yes(BH.includes(x.replace('https://', '').replace('*.', '')), 'domaine hors liste dans img-src : ' + x)
-  eq(dir('script-src'), ["'self'"]); eq(dir('connect-src'), ["'self'"]); eq(dir('object-src'), ["'none'"]); eq(dir('frame-ancestors'), ["'none'"]); eq(dir('base-uri'), ["'self'"]); eq(dir('form-action'), ["'self'"]); eq(dir('default-src'), ["'self'"])
+  // connect-src : le compte en ligne (Supabase) est le seul tiers autorisé.
+  eq(dir('script-src'), ["'self'"]); eq(dir('connect-src'), ["'self'", 'https://*.supabase.co', 'wss://*.supabase.co']); eq(dir('object-src'), ["'none'"]); eq(dir('frame-ancestors'), ["'none'"]); eq(dir('base-uri'), ["'self'"]); eq(dir('form-action'), ["'self'"]); eq(dir('default-src'), ["'self'"])
   yes(!/unsafe-eval|http:\/\/|data:\s*;?$/.test(csp.replace(/img-src[^;]*/, '')), 'CSP trop permissive hors images : ' + csp)
   for (const k of ['X-Content-Type-Options', 'X-Frame-Options', 'Referrer-Policy', 'Permissions-Policy']) yes(h[k], k + ' absent')
-  yes(/camera=\(\)/.test(h['Permissions-Policy']) && /microphone=\(self\)/.test(h['Permissions-Policy']), 'Permissions-Policy')
+  // Caméra : autorisée pour l'application seule (scanner, validé au lot 1), jamais pour un site tiers intégré.
+  yes(/camera=\(self\)/.test(h['Permissions-Policy']) && /microphone=\(self\)/.test(h['Permissions-Policy']), 'Permissions-Policy')
   for (const f of ['api/ai.ts', 'api/ext.ts', 'api/yt.ts']) yes(v.functions[f]?.maxDuration > 0 && v.functions[f].maxDuration <= 30, f + ' : durée maximale absente')
   eq(v.functions['api/img.ts']?.maxDuration, 60, 'api/img.ts : la création d’une image peut durer jusqu’à une minute')
 })

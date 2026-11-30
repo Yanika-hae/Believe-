@@ -14,58 +14,84 @@ const fill = () => {
   fireEvent.change(screen.getByLabelText('Sexe utilisé dans les formules de santé'), { target: { value: 'F' } })
 }
 
-describe('Rubriques 1 et 2 : accueil guidé du premier lancement', () => {
-  it('trois étapes : bienvenue et données, profil, premier verset ; le titre de chaque étape reçoit le focus, rien n’est enregistré avant la fin', async () => {
+describe('Rubriques 1 et 2 : accueil guidé du premier lancement (orientation, autorisations, espace)', () => {
+  const toProfile = () => { fireEvent.click(btn('Commencer')); fireEvent.click(btn('Continuer')) }
+
+  it('trois étapes : orientation, autorisations et consentements, espace ; le titre de chaque étape reçoit le focus', async () => {
     await mount('#/4', first)
     expect(h1()).toBe('Bienvenue dans Believe'); expect(document.activeElement?.id).toBe('onb-t'); expect(screen.getByText('Étape 1 sur 3')).toBeTruthy()
     expect(screen.queryByRole('navigation')).toBeNull(); expect(screen.queryByRole('link', { name: /Actions rapides|IA/ })).toBeNull() // pas de navigation tant que l’accueil guidé n’est pas fini
-    expect(screen.getByText(/Tout est enregistré sur cet appareil, sans compte/)).toBeTruthy(); expect(screen.getByText(/ne sont demandés qu’au moment où vous utilisez la fonction/)).toBeTruthy()
+    expect(screen.getByText(/Sans compte, tout reste enregistré sur cet appareil/)).toBeTruthy()
     expect(stored().ui.onboard).toBe(false); expect(win()).toBeNull()
-    fireEvent.click(btn('Commencer')); expect(h1()).toBe('Faisons connaissance'); expect(document.activeElement?.id).toBe('onb-t'); expect(screen.getByText('Étape 2 sur 3')).toBeTruthy()
-    fireEvent.click(btn('Enregistrer et continuer')); expect(screen.getByText('Choisissez Femme ou Homme.')).toBeTruthy(); expect(h1()).toBe('Faisons connaissance'); expect(stored().profile).toBeNull()
-    fill(); type('Poids cible (kg)', '40'); fireEvent.click(btn('Enregistrer et continuer')); expect(screen.getByText(/Objectif refusé/)).toBeTruthy(); expect(h1()).toBe('Faisons connaissance'); expect(stored().profile).toBeNull() // les contrôles du profil s’appliquent aussi ici
-    type('Poids cible (kg)', '60'); fireEvent.click(btn('Enregistrer et continuer'))
-    expect(h1()).toBe('Ada, tout est prêt'); expect(screen.getByText('Étape 3 sur 3')).toBeTruthy(); expect(screen.getByText(/Vous êtes prête : voici votre premier verset du jour/)).toBeTruthy()
-    expect(stored().profile).toMatchObject({ name: 'Ada', g: 'F', w: 65, t: 60, ws: 71 }); expect(stored().ui.onboard).toBe(false) // profil gardé, accueil guidé pas encore terminé
-    fireEvent.click(btn('Voir mon verset du jour'))
-    expect(stored().ui.onboard).toBe(true); expect(screen.getByText('Bonjour Ada')).toBeTruthy(); expect(screen.getByRole('navigation', { name: 'Navigation principale' })).toBeTruthy()
+    fireEvent.click(screen.getByRole('radio', { name: 'Spiritualité' })); fireEvent.click(btn('Commencer'))
+    expect(h1()).toBe('Vos autorisations'); expect(document.activeElement?.id).toBe('onb-t'); expect(screen.getByText('Étape 2 sur 3')).toBeTruthy()
+    expect(stored().ui.goal).toBe('spiritualite')
+    fireEvent.click(btn('Continuer')); expect(h1()).toBe('Votre espace'); expect(screen.getByText('Étape 3 sur 3')).toBeTruthy()
+    expect(screen.getByText(/organisé autour de votre objectif : Spiritualité/)).toBeTruthy()
+    fireEvent.click(btn('Enregistrer et commencer')); expect(screen.getByText('Choisissez Femme ou Homme.')).toBeTruthy(); expect(h1()).toBe('Votre espace'); expect(stored().profile).toBeNull()
+    fill(); type('Poids cible (kg)', '40'); fireEvent.click(btn('Enregistrer et commencer')); expect(screen.getByText(/Objectif refusé/)).toBeTruthy(); expect(stored().profile).toBeNull() // les contrôles du profil s’appliquent aussi ici
+    type('Poids cible (kg)', '60'); fireEvent.click(btn('Enregistrer et commencer'))
+    expect(stored().profile).toMatchObject({ name: 'Ada', g: 'F', w: 65, t: 60, ws: 71 }); expect(stored().ui.onboard).toBe(true)
+    expect(screen.getByText('Bonjour Ada')).toBeTruthy(); expect(screen.getByRole('navigation', { name: 'Navigation principale' })).toBeTruthy()
     const d = win()!; expect(d).toBeTruthy(); expect(VF.some(v => within(d).queryByText('« ' + v[1] + ' »'))).toBe(true) // le premier verset est celui du profil
     fireEvent.click(within(d).getByRole('button', { name: 'Continuer' })); expect(win()).toBeNull(); expect(stored().ui.verseDay).toBe(today())
   })
 
+  it('consentements Art. 9 : jamais pré-cochés, chaque choix enregistré et horodaté (accord comme refus)', async () => {
+    await mount('#/4', first)
+    fireEvent.click(btn('Commencer'))
+    const boxes = screen.getAllByRole('checkbox') as HTMLInputElement[]
+    expect(boxes).toHaveLength(3); expect(boxes.every(b => !b.checked)).toBe(true)
+    expect(stored().art9).toBeUndefined() // rien n’est enregistré avant « Continuer »
+    fireEvent.click(screen.getByRole('checkbox', { name: /Santé et sport/ }))
+    const before = Date.now(); fireEvent.click(btn('Continuer'))
+    const a = stored().art9
+    expect(a.health_sport).toMatchObject({ g: true, v: '1.0' }); expect(a.body_hair).toMatchObject({ g: false }); expect(a.spiritual_prayers).toMatchObject({ g: false })
+    expect(Date.parse(a.health_sport.at)).toBeGreaterThanOrEqual(before - 1000)
+    fireEvent.click(btn('Retour')); expect((screen.getByRole('checkbox', { name: /Santé et sport/ }) as HTMLInputElement).checked).toBe(true) // le choix est repris
+  })
+
+  it('autorisations non bloquantes : un refus de la caméra ou des notifications laisse continuer', async () => {
+    vi.stubGlobal('Notification', { requestPermission: () => Promise.resolve('denied') })
+    Object.defineProperty(navigator, 'mediaDevices', { configurable: true, value: { getUserMedia: () => Promise.reject(new Error('NotAllowedError')) } })
+    await mount('#/4', first)
+    fireEvent.click(btn('Commencer'))
+    const [n, c] = screen.getAllByRole('button', { name: 'Autoriser' })
+    fireEvent.click(n); fireEvent.click(c); await tick(10)
+    expect(screen.getAllByRole('button', { name: /Refusé/ })).toHaveLength(2)
+    fireEvent.click(btn('Continuer')); expect(h1()).toBe('Votre espace')
+    Object.defineProperty(navigator, 'mediaDevices', { configurable: true, value: undefined })
+  })
+
   it('profil Homme : accord masculin et verset de la liste Homme', async () => {
     await mount('#/4', first)
-    fireEvent.click(btn('Commencer')); fireEvent.click(screen.getByRole('radio', { name: 'Homme' })); type('Prénom', 'Léo'); type('Âge', '30'); type('Taille (cm)', '180'); type('Poids de départ (kg)', '85'); type('Poids actuel (kg)', '80'); type('Poids cible (kg)', '75')
-    fireEvent.change(screen.getByLabelText('Sexe utilisé dans les formules de santé'), { target: { value: 'M' } }); fireEvent.click(btn('Enregistrer et continuer'))
-    expect(screen.getByText(/Vous êtes prêt : voici/)).toBeTruthy(); fireEvent.click(btn('Voir mon verset du jour'))
+    toProfile(); fireEvent.click(screen.getByRole('radio', { name: 'Homme' })); type('Prénom', 'Léo'); type('Âge', '30'); type('Taille (cm)', '180'); type('Poids de départ (kg)', '85'); type('Poids actuel (kg)', '80'); type('Poids cible (kg)', '75')
+    fireEvent.change(screen.getByLabelText('Sexe utilisé dans les formules de santé'), { target: { value: 'M' } }); fireEvent.click(btn('Enregistrer et commencer'))
     expect(screen.getByText('Prêt pour aujourd’hui ?')).toBeTruthy(); expect(VM.some(v => within(win()!).queryByText('« ' + v[1] + ' »'))).toBe(true)
   })
 
-  it('« Passer pour l’instant » à chaque étape : aucun profil enregistré, l’application s’ouvre et le verset du jour s’affiche', async () => {
+  it('« Passer pour l’instant » aux deux premières étapes, « Commencer sans profil » à la dernière : aucun profil, l’application s’ouvre', async () => {
     await mount('#/4', first)
     fireEvent.click(btn('Passer pour l’instant')); expect(stored().ui.onboard).toBe(true); expect(stored().profile).toBeNull()
     expect(screen.getByText('Bienvenue')).toBeTruthy(); expect(screen.getByText('Renseignez votre profil pour recevoir des versets adaptés.')).toBeTruthy()
     expect([...VF, ...VM].some(v => within(win()!).queryByText('« ' + v[1] + ' »'))).toBe(true) // sans profil : liste complète
-    cleanup(); await mount('#/4', first); fireEvent.click(btn('Commencer')); type('Prénom', 'Ada') // saisie non enregistrée
-    fireEvent.click(btn('Passer pour l’instant')); expect(stored().profile).toBeNull(); expect(stored().ui.onboard).toBe(true); expect(win()).toBeTruthy()
-    cleanup(); await mount('#/4', first); fireEvent.click(btn('Commencer')); fill(); fireEvent.click(btn('Enregistrer et continuer')); expect(h1()).toBe('Ada, tout est prêt')
-    expect(btn('Retour')).toBeTruthy(); expect(screen.queryByRole('button', { name: 'Passer pour l’instant' })).toBeNull() // à la dernière étape, le bouton principal suffit
+    cleanup(); await mount('#/4', first); fireEvent.click(btn('Commencer')); fireEvent.click(btn('Passer pour l’instant')); expect(stored().ui.onboard).toBe(true); expect(win()).toBeTruthy()
+    cleanup(); await mount('#/4', first); toProfile(); type('Prénom', 'Ada') // saisie non enregistrée
+    expect(screen.queryByRole('button', { name: 'Passer pour l’instant' })).toBeNull()
+    fireEvent.click(btn('Commencer sans profil')); expect(stored().profile).toBeNull(); expect(stored().ui.onboard).toBe(true); expect(win()).toBeTruthy()
   })
 
-  it('« Retour » revient à l’étape précédente ; le profil déjà enregistré préremplit le formulaire', async () => {
+  it('« Retour » revient à l’étape précédente à chaque écran', async () => {
     await mount('#/4', first)
     fireEvent.click(btn('Commencer')); fireEvent.click(btn('Retour')); expect(h1()).toBe('Bienvenue dans Believe')
-    fireEvent.click(btn('Commencer')); fill(); fireEvent.click(btn('Enregistrer et continuer')); expect(h1()).toBe('Ada, tout est prêt')
-    fireEvent.click(btn('Retour')); expect(h1()).toBe('Faisons connaissance'); expect((screen.getByLabelText('Prénom') as HTMLInputElement).value).toBe('Ada'); expect((screen.getByRole('radio', { name: 'Femme' }) as HTMLInputElement).checked).toBe(true)
+    toProfile(); fireEvent.click(btn('Retour')); expect(h1()).toBe('Vos autorisations'); fireEvent.click(btn('Continuer')); expect(h1()).toBe('Votre espace')
   })
 
-  it('fermer l’application en cours de route : sans profil enregistré, l’accueil guidé reprend à la première étape ; avec un profil enregistré, l’application s’ouvre directement, verset du jour compris', async () => {
-    await mount('#/4', first); fireEvent.click(btn('Commencer')); type('Prénom', 'Ada') // saisie jamais enregistrée
+  it('fermer l’application en cours de route : sans profil enregistré, l’accueil guidé reprend à la première étape ; avec un profil, l’application s’ouvre directement', async () => {
+    await mount('#/4', first); toProfile(); type('Prénom', 'Ada') // saisie jamais enregistrée
     cleanup(); await reopen('#/4'); expect(h1()).toBe('Bienvenue dans Believe'); expect(screen.getByText('Étape 1 sur 3')).toBeTruthy(); expect(stored().ui.onboard).toBe(false)
-    fireEvent.click(btn('Commencer')); expect((screen.getByLabelText('Prénom') as HTMLInputElement).value).toBe(''); fill(); fireEvent.click(btn('Enregistrer et continuer')) // profil enregistré, puis l’application est fermée à l’étape 3
+    toProfile(); expect((screen.getByLabelText('Prénom') as HTMLInputElement).value).toBe(''); fill(); fireEvent.click(btn('Enregistrer et commencer'))
     cleanup(); await reopen('#/4'); expect(screen.getByText('Bonjour Ada')).toBeTruthy(); expect(screen.queryByText('Étape 1 sur 3')).toBeNull(); expect(stored().ui.onboard).toBe(true)
-    expect(win()).toBeTruthy(); fireEvent.click(within(win()!).getByRole('button', { name: 'Continuer' })) // un profil existe : il n’y a rien à refaire, et le verset du jour n’est pas perdu
-    cleanup(); await reopen('#/4'); expect(screen.getByText('Bonjour Ada')).toBeTruthy(); expect(win()).toBeNull()
   })
 
   it('un utilisateur existant ne revoit jamais l’accueil guidé (état déjà marqué) ; les liens de la page ne le contournent pas', async () => {

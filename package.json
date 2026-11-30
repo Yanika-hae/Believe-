@@ -12,13 +12,18 @@
     "test": "vitest run",
     "e2e": "node scripts/e2e.mjs",
     "verify:verses": "node scripts/verify-verses.mjs",
-    "contrast": "node scripts/contrast.mjs"
+    "contrast": "node scripts/contrast.mjs",
+    "test:db": "vitest run supabase/tests",
+    "check:functions": "cd supabase/functions && npx -y deno@2.1.4 check --import-map=import_map.json sync-onboarding-migration/index.ts"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.45.4",
     "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "react-dom": "^18.3.1",
+    "zod": "^3.23.8"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.2.12",
     "@testing-library/dom": "^10.4.0",
     "@testing-library/react": "^16.1.0",
     "@types/node": "^22.10.0",

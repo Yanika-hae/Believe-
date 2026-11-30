@@ -1,0 +1,30 @@
+# Configuration Supabase CLI (développement local et déploiement des Edge Functions).
+# Remplacer project_id par l'identifiant du projet (supabase link --project-ref <ref>).
+project_id = "believe"
+
+[api]
+schemas = ["public"]
+extra_search_path = ["public"]
+max_rows = 1000
+
+[auth]
+site_url = "http://localhost:5173"
+additional_redirect_urls = ["http://localhost:5173", "http://localhost:4173", "capacitor://localhost", "https://localhost"]
+jwt_expiry = 3600
+enable_refresh_token_rotation = true
+enable_signup = true
+
+[auth.external.google]
+enabled = true
+client_id = "env(SUPABASE_AUTH_GOOGLE_CLIENT_ID)"
+secret = "env(SUPABASE_AUTH_GOOGLE_SECRET)"
+skip_nonce_check = false
+
+[auth.external.apple]
+enabled = true
+client_id = "env(SUPABASE_AUTH_APPLE_CLIENT_ID)"
+secret = "env(SUPABASE_AUTH_APPLE_SECRET)"
+
+[functions.sync-onboarding-migration]
+verify_jwt = true
+import_map = "./functions/import_map.json"

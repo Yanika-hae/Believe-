@@ -1,22 +1,53 @@
 import { useEffect, useState } from 'react'
-import type { State } from './lib'
+import { ART9, GOALS } from './lib'
+import type { Art9, Goal, State } from './lib'
 import { Flash } from './ui'
 import type { Msg, Upd } from './ui'
 import Logo from './Logo'
 import { ProfileForm } from './ProfileForm'
+import { AccountCard } from './features/auth/AccountCard'
+import { ART9_TEXT, setLocalConsent } from './features/auth/consents'
+import type { Account } from './features/auth/useAccount'
 
-const TITLES = ['Bienvenue dans Believe', 'Faisons connaissance', 'Tout est prêt']
+const TITLES = ['Bienvenue dans Believe', 'Vos autorisations', 'Votre espace']
+const GOAL_LABEL: Record<Goal, string> = { elegance: 'Élégance', discipline: 'Discipline', sport: 'Sport', spiritualite: 'Spiritualité' }
+
+type Perm = 'idle' | 'granted' | 'denied' | 'unavailable'
+
+/** Demande la permission des notifications du système, sans jamais bloquer l'accueil (refus ou absence : on continue). */
+async function askNotifications(): Promise<Perm> {
+  if (typeof Notification === 'undefined') return 'unavailable'
+  try { const r = await Notification.requestPermission(); return r === 'granted' ? 'granted' : 'denied' } catch { return 'denied' }
+}
+
+/** Vérifie l'accès à la caméra (le flux est coupé aussitôt : rien n'est filmé ni enregistré). */
+async function askCamera(): Promise<Perm> {
+  const md = typeof navigator !== 'undefined' ? navigator.mediaDevices : undefined
+  if (!md?.getUserMedia) return 'unavailable'
+  try { const st = await md.getUserMedia({ video: true }); st.getTracks().forEach(t => t.stop()); return 'granted' } catch { return 'denied' }
+}
+
+const PERM_TXT: Record<Perm, string> = { idle: 'Autoriser', granted: 'Autorisé', denied: 'Refusé (modifiable dans les réglages)', unavailable: 'Non disponible ici' }
 
 /**
- * Accueil guidé du premier lancement, en trois étapes : bienvenue et usage des données, profil, premier verset.
- * Rien n'est obligatoire : « Passer pour l'instant » reste proposé jusqu'à la dernière étape. L'accueil n'est marqué terminé (`onFinish`)
- * qu'à la fin ou au saut ; le profil, lui, n'est enregistré qu'au clic sur « Enregistrer et continuer » et seulement s'il est valide.
+ * Accueil guidé en trois écrans (cahier des charges 6.1) : 1. orientation (objectif, compte facultatif), 2. autorisations et consentements
+ * explicites (jamais pré-cochés, tous facultatifs), 3. espace personnalisé (profil facultatif). Rien n'est obligatoire : « Passer pour l'instant »
+ * reste proposé à chaque écran. Les choix de consentement sont enregistrés, horodatés, au passage de l'écran 2 ; l'accueil n'est marqué
+ * terminé (`onFinish`) qu'à la fin ou au saut.
  */
-export default function Onboarding({ S, upd, onFinish }: { S: State; upd: Upd; onFinish: () => void }) {
-  const [st, setSt] = useState(0), [m, setM] = useState<Msg>(null), p = S.profile
+export default function Onboarding({ S, upd, onFinish, account }: { S: State; upd: Upd; onFinish: () => void; account?: Account }) {
+  const [st, setSt] = useState(0), [m, setM] = useState<Msg>(null)
+  const [goal, setGoal] = useState<Goal | null>(S.ui.goal ?? null)
+  const [art9, setArt9] = useState<Record<Art9, boolean>>(() => ({ health_sport: S.art9?.health_sport?.g === true, body_hair: S.art9?.body_hair?.g === true, spiritual_prayers: S.art9?.spiritual_prayers?.g === true }))
+  const [notif, setNotif] = useState<Perm>('idle'), [cam, setCam] = useState<Perm>('idle')
   const go = (n: number) => { setM(null); setSt(n) }
   useEffect(() => { document.getElementById('onb-t')?.focus() }, [st]) // le lecteur d'écran annonce le titre de chaque étape
   const skip = <button className="btn alt" onClick={onFinish}>Passer pour l’instant</button>
+  const saveGoal = () => { if (goal) upd(s => { s.ui.goal = goal }, undefined, true); go(1) }
+  const saveConsents = () => {
+    upd(s => { const now = new Date(); for (const t of ART9) setLocalConsent(s, t, art9[t], now) }, undefined, true)
+    go(2)
+  }
   return (
     <div className="onb">
       <div className="oh">
@@ -25,42 +56,51 @@ export default function Onboarding({ S, upd, onFinish }: { S: State; upd: Upd; o
         <p className="mut" style={{ margin: '14px 0 4px' }}>Étape {st + 1} sur 3</p>
         <div className="onb-dots" aria-hidden="true">{TITLES.map((t, i) => <i key={t} className={i <= st ? 'on' : ''} />)}</div>
       </div>
-      <h1 id="onb-t" tabIndex={-1}>{st === 2 && p ? p.name + ', tout est prêt' : TITLES[st]}</h1>
+      <h1 id="onb-t" tabIndex={-1}>{TITLES[st]}</h1>
       {st === 0 && (
         <>
-          <p>Un espace doux pour avancer chaque jour : foi, habitudes, sport, santé, travail et créativité, au même endroit.</p>
-          <div className="card">
-            <h2>Vos données restent chez vous</h2>
-            <ul>
-              <li>Tout est enregistré sur cet appareil, sans compte.</li>
-              <li>Rien n’est envoyé sans votre accord : l’IA, la photo d’un plat et le partage avec des amis demandent chacun le vôtre, retirable à tout moment dans la rubrique 5.</li>
-              <li>Le micro, le GPS, le mouvement et les notifications ne sont demandés qu’au moment où vous utilisez la fonction ; un refus ne bloque pas le reste.</li>
-            </ul>
-          </div>
-          <div className="row"><button className="btn" onClick={() => go(1)}>Commencer</button>{skip}</div>
+          <p>Un espace pour avancer chaque jour : discipline, sport, spiritualité et élégance, au même endroit.</p>
+          <fieldset className="card">
+            <legend>Votre objectif principal (facultatif)</legend>
+            <div className="row" role="radiogroup" aria-label="Objectif principal">
+              {GOALS.map(g => (
+                <button key={g} type="button" role="radio" aria-checked={goal === g} className={'btn' + (goal === g ? '' : ' alt')} onClick={() => setGoal(goal === g ? null : g)}>{GOAL_LABEL[g]}</button>
+              ))}
+            </div>
+          </fieldset>
+          {account && <AccountCard account={account} compact />}
+          <p className="mut">Sans compte, tout reste enregistré sur cet appareil. Avec un compte, vos données sont sauvegardées et synchronisées entre vos appareils.</p>
+          <div className="row"><button className="btn" onClick={saveGoal}>Commencer</button>{skip}</div>
         </>
       )}
       {st === 1 && (
         <>
-          <p>Votre profil adapte les versets et les accords (Prêt ou Prête), et sert aux repères de santé. Tout reste modifiable dans la rubrique 1.</p>
-          <Flash m={m} />
-          <ProfileForm S={S} upd={upd} setM={setM} onDone={() => go(2)} cta="Enregistrer et continuer" />
-          <div className="row"><button className="btn alt" onClick={() => go(0)}>Retour</button>{skip}</div>
+          <p>Chaque autorisation est facultative et modifiable à tout moment dans les réglages. Un refus ne bloque rien.</p>
+          <div className="card">
+            <h2>Autorisations de l’appareil</h2>
+            <div className="row"><span>Rappels (3 par jour au plus)</span><button className="btn alt" disabled={notif !== 'idle'} onClick={async () => setNotif(await askNotifications())}>{PERM_TXT[notif]}</button></div>
+            <div className="row"><span>Caméra (scanner)</span><button className="btn alt" disabled={cam !== 'idle'} onClick={async () => setCam(await askCamera())}>{PERM_TXT[cam]}</button></div>
+            <p className="mut">Le podomètre de votre téléphone est proposé dans l’application mobile. Sur le web, vous pouvez saisir vos pas.</p>
+          </div>
+          <fieldset className="card">
+            <legend>Données sensibles (facultatif)</legend>
+            {ART9.map(t => (
+              <label key={t} className="chk">
+                <input type="checkbox" checked={art9[t]} onChange={e => setArt9(a => ({ ...a, [t]: e.target.checked }))} />
+                <span><b>{ART9_TEXT[t].title}</b> — {ART9_TEXT[t].body}</span>
+              </label>
+            ))}
+            <p className="mut">Vous pouvez retirer chaque accord à tout moment, sans perdre l’accès aux autres fonctions.</p>
+          </fieldset>
+          <div className="row"><button className="btn" onClick={saveConsents}>Continuer</button><button className="btn alt" onClick={() => go(0)}>Retour</button>{skip}</div>
         </>
       )}
       {st === 2 && (
         <>
-          <p>{p ? 'Vous êtes prêt' + (p.g === 'F' ? 'e' : '') + ' : voici votre premier verset du jour, puis votre accueil.' : 'Voici votre premier verset du jour, puis votre accueil. Vous pourrez renseigner votre profil quand vous voudrez (rubrique 1).'}</p>
-          <div className="card">
-            <h2>Pour bien commencer</h2>
-            <ul>
-              <li>Le bouton + en bas de l’écran ouvre les actions rapides.</li>
-              <li>Balayez l’écran vers la gauche ou la droite pour passer d’une section à l’autre ; les boutons de navigation restent toujours visibles.</li>
-              <li>Le bouton Discret, en haut, floute vos informations sensibles.</li>
-              <li>La rubrique 5 réunit les accords, le code PIN, l’export et la suppression de vos données.</li>
-            </ul>
-          </div>
-          <div className="row"><button className="btn" onClick={onFinish}>Voir mon verset du jour</button><button className="btn alt" onClick={() => go(1)}>Retour</button></div>
+          <p>{goal ? 'Votre accueil sera organisé autour de votre objectif : ' + GOAL_LABEL[goal] + '. ' : ''}Votre profil adapte les versets et les repères de santé. Il reste modifiable à tout moment.</p>
+          <Flash m={m} />
+          <ProfileForm S={S} upd={upd} setM={setM} onDone={onFinish} cta="Enregistrer et commencer" />
+          <div className="row"><button className="btn alt" onClick={() => go(1)}>Retour</button><button className="btn alt" onClick={onFinish}>Commencer sans profil</button></div>
         </>
       )}
     </div>

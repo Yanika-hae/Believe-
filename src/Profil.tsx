@@ -3,8 +3,9 @@ import { Flash } from './ui'
 import type { P } from './ui'
 import { BadgeList } from './BilanPage'
 import { ProfileForm } from './ProfileForm'
+import { AccountCard } from './features/auth/AccountCard'
 
-export default function ProfilePage({ S, upd, m, setM }: P) {
+export default function ProfilePage({ S, upd, m, setM, account }: P) {
   const p = S.profile
   const est = p && (() => {
     const b = bmr(p), imc = bmi(p.w, p.h).toFixed(1)
@@ -14,6 +15,7 @@ export default function ProfilePage({ S, upd, m, setM }: P) {
     <>
       <h1>Identité et profil</h1>
       <Flash m={m} />
+      {account && <AccountCard account={account} />}
       <ProfileForm S={S} upd={upd} setM={setM} />
       {est}
       <BadgeList S={S} />

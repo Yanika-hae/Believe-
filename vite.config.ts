@@ -8,7 +8,7 @@ const headers: Record<string, string> = Object.fromEntries((JSON.parse(readFileS
 
 export default defineConfig({
   preview: { headers },
-  test: { environment: 'jsdom', include: ['src/**/*.test.tsx'] },
+  test: { environment: 'jsdom', include: ['src/**/*.test.{ts,tsx}', 'supabase/tests/**/*.test.ts'] },
   plugins: [
     react(),
     VitePWA({

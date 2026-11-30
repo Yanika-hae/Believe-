@@ -217,13 +217,13 @@ const swipe = async (page, x1, y1, x2, y2) => {
 const swipeArea = async (page, sel) => { const l = page.locator(sel).first(); await l.scrollIntoViewIfNeeded(); const b = await l.boundingBox(); return { y: Math.round(b.y + b.height / 2), w: 390 } }
 const pressed = page => page.evaluate(() => [...document.querySelectorAll('[role=group][aria-label="Section de la bibliothèque"] .chip[aria-pressed=true]')].map(b => b.textContent))
 
-await T('Sécurité : en-têtes servis avec la page (CSP sans script en ligne ni eval, pas d’iframe parasite, caméra coupée)', async () => {
+await T('Sécurité : en-têtes servis avec la page (CSP sans script en ligne ni eval, pas d’iframe parasite, connexions limitées à l’application et à Supabase, caméra réservée à l’application)', async () => {
   const r = await fetch(URL0), h = k => r.headers.get(k) ?? ''
   const csp = h('content-security-policy'), dir = n => csp.split(';').map(x => x.trim()).find(x => x.startsWith(n + ' ')) ?? ''
   yes(csp, 'pas de Content-Security-Policy')
-  eq(dir('script-src'), "script-src 'self'"); eq(dir('connect-src'), "connect-src 'self'"); eq(dir('object-src'), "object-src 'none'"); eq(dir('frame-ancestors'), "frame-ancestors 'none'"); eq(dir('base-uri'), "base-uri 'self'"); eq(dir('form-action'), "form-action 'self'")
+  eq(dir('script-src'), "script-src 'self'"); eq(dir('connect-src'), "connect-src 'self' https://*.supabase.co wss://*.supabase.co"); eq(dir('object-src'), "object-src 'none'"); eq(dir('frame-ancestors'), "frame-ancestors 'none'"); eq(dir('base-uri'), "base-uri 'self'"); eq(dir('form-action'), "form-action 'self'")
   yes(!csp.includes('unsafe-eval') && !csp.includes('http://') && !/(^|[\s;])\*([\s;]|$)/.test(csp), 'CSP trop large : ' + csp)
-  eq(h('x-content-type-options'), 'nosniff'); eq(h('x-frame-options'), 'DENY'); yes(/strict-origin/.test(h('referrer-policy')), 'Referrer-Policy'); yes(/camera=\(\)/.test(h('permissions-policy')), 'Permissions-Policy')
+  eq(h('x-content-type-options'), 'nosniff'); eq(h('x-frame-options'), 'DENY'); yes(/strict-origin/.test(h('referrer-policy')), 'Referrer-Policy'); yes(/camera=\(self\)/.test(h('permissions-policy')), 'Permissions-Policy')
 })
 
 await T('Sécurité : la CSP est appliquée par le navigateur (image, requête, script en ligne et iframe d’un site non autorisé bloqués ; site de couvertures autorisé accepté)', async () => {
@@ -898,25 +898,26 @@ await T('Accueil guidé (Chromium réel) : trois étapes au premier lancement, a
   eq(await pf.evaluate(() => document.activeElement?.id), 'onb-t', 'le titre devrait avoir le focus')
   yes(await flat(pf), 'débordement horizontal (étape 1)'); await themed(pf, 'accueil/étape 1'); await shot(pf, 'accueil-guide-1')
   eq((await store(pf)).profile, null, 'profil créé avant toute saisie')
-  await pf.getByRole('button', { name: 'Commencer' }).click(); await pf.waitForSelector('h1:has-text("Faisons connaissance")')
+  await pf.getByRole('button', { name: 'Commencer' }).click(); await pf.waitForSelector('h1:has-text("Vos autorisations")')
   eq(await pf.evaluate(() => document.activeElement?.id), 'onb-t', 'focus non rendu au titre de l’étape 2')
-  await pf.getByRole('button', { name: 'Enregistrer et continuer' }).click(); await pf.getByText('Choisissez Femme ou Homme.').waitFor()
-  yes(await flat(pf), 'débordement horizontal (étape 2)'); await themed(pf, 'accueil/étape 2 avec erreur'); await shot(pf, 'accueil-guide-2')
+  eq(await pf.getByRole('checkbox', { checked: true }).count(), 0, 'consentement pré-coché')
+  yes(await flat(pf), 'débordement horizontal (étape 2)'); await themed(pf, 'accueil/étape 2'); await shot(pf, 'accueil-guide-2')
+  await pf.getByRole('button', { name: 'Continuer' }).click(); await pf.waitForSelector('h1:has-text("Votre espace")')
+  await pf.getByRole('button', { name: 'Enregistrer et commencer' }).click(); await pf.getByText('Choisissez Femme ou Homme.').waitFor()
+  yes(await flat(pf), 'débordement horizontal (étape 3)'); await themed(pf, 'accueil/étape 3 avec erreur'); await shot(pf, 'accueil-guide-3')
   await pf.getByRole('radio', { name: 'Femme' }).check(); await pf.getByLabel('Prénom', { exact: true }).fill('Ada'); await pf.getByLabel('Âge', { exact: true }).fill('34'); await pf.getByLabel('Taille (cm)', { exact: true }).fill('168')
   await pf.getByLabel('Poids de départ (kg)', { exact: true }).fill('72,5'); await pf.getByLabel('Poids actuel (kg)', { exact: true }).fill('68'); await pf.getByLabel('Poids cible (kg)', { exact: true }).fill('40')
   await pf.getByLabel('Sexe utilisé dans les formules de santé', { exact: true }).selectOption('F')
-  await pf.getByRole('button', { name: 'Enregistrer et continuer' }).click(); await pf.getByText(/Objectif refusé/).waitFor()
-  eq(await pf.locator('h1').textContent(), 'Faisons connaissance'); eq((await store(pf)).profile, null, 'profil enregistré malgré l’objectif dangereux')
-  await pf.getByLabel('Poids cible (kg)', { exact: true }).fill('60'); await pf.getByRole('button', { name: 'Enregistrer et continuer' }).click()
-  await pf.waitForSelector('h1:has-text("Ada, tout est prêt")')
-  const s = await store(pf); eq([s.profile.name, s.profile.g, s.profile.sx, s.profile.ws, s.profile.w, s.profile.t], ['Ada', 'F', 'F', 72.5, 68, 60]); eq(s.ui.onboard, false, 'accueil marqué terminé avant la dernière étape')
-  yes(await pf.getByText(/Vous êtes prête : voici votre premier verset/).isVisible(), 'accord au féminin absent')
-  yes(await flat(pf), 'débordement horizontal (étape 3)'); await themed(pf, 'accueil/étape 3'); await shot(pf, 'accueil-guide-3')
+  await pf.getByRole('button', { name: 'Enregistrer et commencer' }).click(); await pf.getByText(/Objectif refusé/).waitFor()
+  eq(await pf.locator('h1').textContent(), 'Votre espace'); eq((await store(pf)).profile, null, 'profil enregistré malgré l’objectif dangereux')
+  await pf.getByLabel('Poids cible (kg)', { exact: true }).fill('60'); await pf.getByRole('button', { name: 'Enregistrer et commencer' }).click()
+  await pf.getByRole('dialog', { name: 'Verset du jour' }).waitFor()
+  const s = await store(pf); eq([s.profile.name, s.profile.g, s.profile.sx, s.profile.ws, s.profile.w, s.profile.t], ['Ada', 'F', 'F', 72.5, 68, 60]); eq(s.ui.onboard, true, 'accueil non marqué terminé')
+  eq([s.art9.health_sport.g, s.art9.body_hair.g, s.art9.spiritual_prayers.g], [false, false, false], 'consentements : refus non enregistrés')
   eq(reqF.filter(u => !u.startsWith(URL0)), [], 'requêtes hors de l’application'); eq(reqF.filter(u => /\/api\//.test(u)), [], 'appel à une fonction serveur')
 })
 
 await T('Verset du jour (Chromium réel) : fenêtre à la fin de l’accueil, verset de la liste Femme avec référence et traduction, focus piégé, « Écouter » lit le verset, « Nouveau verset » parcourt les 28, Échap ferme, rien le même jour', async () => {
-  await pf.getByRole('button', { name: 'Voir mon verset du jour' }).click()
   const d = pf.getByRole('dialog', { name: 'Verset du jour' }); await d.waitFor(); await wait(400); await shot(pf, 'verset-fenetre')
   eq((await store(pf)).ui.onboard, true, 'accueil non marqué terminé')
   const s0 = await shown(d); yes(ofList(VERSES.VF, s0), 'verset hors de la liste Femme ou référence inexacte : ' + JSON.stringify(s0))
