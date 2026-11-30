@@ -8,6 +8,7 @@ import type { PaywallContext } from '../billing/plans'
 import type { Entitlement } from '../billing/useEntitlement'
 import type { Account } from '../auth/useAccount'
 import { Icon, InfoButton } from '../../components/ui/kit'
+import { celebrateDay, completesDay } from '../../components/ui/LionMoment'
 import { FREE_HISTORY_DAYS, STEP_GOAL, lastDays, monthly, setSteps } from './steps'
 
 const fmt = (n: number) => n.toLocaleString('fr-FR')
@@ -42,7 +43,11 @@ export function StepsCard({ S, upd }: { S: State; upd: Upd }) {
 export function TodayHabits({ S, upd }: { S: State; upd: Upd }) {
   const k = today(), done = new Set(S.checks[k] ?? [])
   if (!S.habits.length) return null
-  const tog = (id: string) => upd(s => { const a = s.checks[k] ?? (s.checks[k] = []), i = a.indexOf(id); if (i < 0) a.push(id); else a.splice(i, 1); if (!a.length) delete s.checks[k] })
+  const tog = (id: string) => {
+    const before = S.checks[k] ?? [], after = before.includes(id) ? before.filter(x => x !== id) : [...before, id]
+    upd(s => { const a = s.checks[k] ?? (s.checks[k] = []), i = a.indexOf(id); if (i < 0) a.push(id); else a.splice(i, 1); if (!a.length) delete s.checks[k] })
+    if (completesDay(S.habits.map(h => h.id), before, after)) celebrateDay(k)
+  }
   return (
     <section className="card" aria-label="Habitudes du jour">
       <div className="ti"><h2>Habitudes du jour</h2><a className="chip" href="#/6">Toutes</a></div>

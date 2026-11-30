@@ -4,10 +4,12 @@ Branche : `lot-3-ux`, créée à partir de `lot-2-backend`. Captures d'écran mo
 
 ## 1. Ce qui a été fait
 
-**Direction artistique « zéro effet app IA »**
-- **Palette du cahier des charges :** `#FDFBF7` (fond), `#F4EFEA` (beige), `#1A2238` (bleu nuit), `#D4AF37` (or doux, réservé aux décors et aux accents sur fond foncé : sur fond clair, il n'atteint que 2:1 de contraste). Les thèmes sombre et OLED sont re-teintés en bleu nuit. Tous les textes atteignent au moins 4,5:1 dans les 3 thèmes (`npm run contrast`).
-- **Typographie :** Playfair Display pour les titres, Inter pour le texte, **auto-hébergées**. Aucun appel à Google Fonts, donc aucun traceur.
-- **Icônes et Tailwind :** icônes Lucide au trait de 1,5 px. Tailwind CSS est ajouté **sans son reset global**, pour qu'aucun écran existant ne change ; ses couleurs suivent les variables de thème.
+**Direction artistique** (révisée à votre demande : proche de l'application actuelle, sans effet « appli IA »)
+- **Style « Believe vibrant » :** fond sombre profond (`#0B0D1A`, thème clair chaud `#FBF8F3`), tuiles des piliers en dégradés colorés (ambre, corail, émeraude, océan, rose, indigo), anneaux de progression sur l'accueil, verset du jour en carte héros, boutons arrondis. Le violet et l'or du logo restent les couleurs de marque.
+- **Anti « appli IA » :** aucune étoile scintillante ✦, le violet n'est plus la seule couleur, le Compagnon est représenté par le Lion.
+- **Lisibilité :** le texte blanc atteint au moins 5:1 sur chaque dégradé, et tous les textes au moins 4,5:1 dans les 3 thèmes (`npm run contrast`).
+- **Typographie :** Inter en gras pour les titres (comme l'application actuelle) et Playfair Display pour le verset, toutes deux **auto-hébergées**, donc sans appel à Google Fonts.
+- **Icônes et Tailwind :** icônes Lucide au trait fin ; Tailwind CSS est ajouté sans son reset global.
 - **Vocabulaire :** « Believe AI » devient « Compagnon Believe », « Généré par IA » devient « Conseil du Compagnon », et les boutons « Envoyer à l’IA » deviennent « Envoyer au Compagnon » (63 occurrences). La transparence exigée par le règlement européen sur l'IA reste assurée, discrètement : bouton (i) sur l'écran du Compagnon, consentements et pages légales.
 - **Bouton (i) et feuille du bas :** composant `InfoButton`. Les paragraphes d'aide du mur de prières, des habitudes, du podomètre, du scanner, du shopping et du planning y ont été rangés.
 - **Quatre états d'écran :** composant `StateView` (chargement, vide avec le Lion, erreur sans détail technique, hors ligne avec le cache affiché), utilisé par les nouveaux écrans.
@@ -17,10 +19,20 @@ Branche : `lot-3-ux`, créée à partir de `lot-2-backend`. Captures d'écran mo
 - **Pages des piliers :** elles regroupent les 13 rubriques existantes, dont aucune n'est perdue. Les fonctions des lots 4 et 5 apparaissent avec la mention « Bientôt », sans lien mort.
 - **Bouton Lion flottant :** il ouvre le Compagnon. Les actions rapides passent dans l'en-tête.
 
-**Mascotte Lion** (`src/components/ui/Lion.tsx`)
-- Dessin vectoriel original, au trait, avec les 5 états du cahier des charges, animés en CSS. Le mouvement réduit est respecté.
-- L'état de l'accueil suit l'heure et les habitudes du jour : célébration, encouragement après un oubli, repos le soir ou en Journée calme.
-- Le composant est prêt à recevoir un fichier **Rive** de l'illustrateur sans modifier les écrans.
+**Mascotte Lion manga, présente comme un compagnon d'apprentissage** (`src/components/ui/Lion.tsx`)
+- **Le personnage :** chibi original au corps entier (crinière en pics, grands yeux brillants, joues roses, écharpe verte, queue qui remue), animé en CSS. Le mouvement réduit est respecté.
+- **Les 5 états :**
+  - accueil : il salue de la patte ;
+  - célébration : il saute, au milieu de confettis ;
+  - encouragement : la patte sur le cœur ;
+  - concentration : avec lunettes et livre ;
+  - repos : il dort.
+- **Présence permanente :**
+  - au centre de la barre du bas (bouton du Compagnon) ;
+  - en tête de l'accueil, avec une bulle de dialogue ;
+  - dans les écrans vides ;
+  - en plein écran pour célébrer une **journée complète**, une fois par jour.
+- Le composant pourra être remplacé par un fichier Rive de l'illustrateur sans modifier les écrans.
 
 **Internationalisation**
 - react-i18next, avec la langue de l'appareil au premier lancement et un choix FR, EN ou « appareil » dans Réglages.
@@ -94,7 +106,7 @@ UPDATE public.profiles SET role = 'admin' WHERE email = 'votre-adresse@exemple.f
 
 - **TanStack Router :** il n'a pas été adopté à ce stade. Le routage par fragment (`#/…`) est conservé pour ne casser aucune adresse ni aucun des 70 parcours existants. La bascule est un chantier à part entière, qui demande votre accord.
 - **Traduction :** l'infrastructure i18n et la nouvelle interface (navigation, piliers, Lion, états, langue) sont bilingues. Les écrans hérités (environ 10 000 lignes de texte français) **ne sont pas encore traduits** en anglais : il faut les traduire écran par écran.
-- **Mascotte :** le dessin actuel est un lion original provisoire au trait. L'illustration finale (fichier Rive) reste à commander à un illustrateur.
+- **Mascotte :** le lion est dessiné en code (SVG animé). Si vous avez les fichiers de votre lion actuel (PNG, SVG, Rive ou Lottie), je peux l'utiliser à la place, avec les mêmes 5 états.
 - **Fonctions natives renvoyées au lot 5** (avec la configuration Capacitor iOS et Android) : Face ID, Touch ID et empreinte pour le coffre (le PIN est utilisé sur le Web), lecture native des pas (Apple Santé, Health Connect), notifications locales programmées application fermée, caméra native.
 - **Anciens écrans IA :** les écrans existants du Compagnon (`#/3`) et de la photo de repas (`#/8`) utilisent encore les fonctions Vercel. Le nouveau Scanner utilise déjà l'Edge Function. La bascule complète se fera une fois la clé Gemini fournie.
 - **Purge automatique après 3 ans d'inactivité :** elle est annoncée dans la politique de confidentialité, mais la tâche planifiée qui la réalise sera écrite au lot 5 (avec `pg_cron`).

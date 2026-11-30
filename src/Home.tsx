@@ -7,9 +7,14 @@ import { Dialog, Flash, canSay, say, stopSay } from './ui'
 import type { P, Upd } from './ui'
 import PrayerWall from './Prayers'
 import { useTranslation } from 'react-i18next'
-import { Lion, lionStateFor } from './components/ui/Lion'
+import { LionSays, lionStateFor } from './components/ui/Lion'
 import { addD, iso } from './lib'
 import { StepsCard, TodayHabits } from './features/steps/StepsCards'
+
+/** Anneau de progression (indicateurs du jour), dessiné en CSS. */
+function Ring({ p, c, children }: { p: number; c: string; children: React.ReactNode }) {
+  return <span className="ring" style={{ '--p': Math.max(0, Math.min(100, p)), '--c': c } as React.CSSProperties}><span>{children}</span></span>
+}
 
 /** Mascotte en tête de l'accueil : son état suit l'heure et l'avancement des habitudes du jour. */
 function LionHero({ S }: { S: State }) {
@@ -19,12 +24,7 @@ function LionHero({ S }: { S: State }) {
   const done = (S.checks[k] ?? []).filter(id => ids.has(id)).length
   const hadHistory = Object.keys(S.checks).some(d => d < y)
   const state = lionStateFor({ hour: now.getHours(), done, total: S.habits.length, missedYesterday: hadHistory && !(S.checks[y] ?? []).length, calm: (S.calm ?? []).includes(k) })
-  return (
-    <div className="lion-hero">
-      <Lion state={state} size={84} />
-      <p className="mut">{t(`lion.line.${state}`)}</p>
-    </div>
-  )
+  return <LionSays state={state} size={92}>{t(`lion.line.${state}`)}</LionSays>
 }
 
 /** Texte lu à voix haute : le verset, puis sa référence prononcée (« Psaume 46, verset 6 »). */
@@ -79,13 +79,14 @@ export default function Home({ S, upd, m, sub }: P) {
       <LionHero S={S} />
       <Flash m={m} />
       <div className="story" aria-label="Indicateurs du jour">
-        <a className="st" href="#/6"><span className="mut">Habitudes du jour</span><b>{dayPct(S, today())} %</b></a>
-        <div className="st"><span className="mut">Poids</span>{p ? <><b className="sens">{p.w} → {p.t} kg</b>{g !== null && <small className="sens mut">jauge {g} %</small>}</> : <b>—</b>}</div>
-        <a className="st" href="#/7"><span className="mut">Pas du jour</span><b>{S.steps[today()] ?? '—'}</b></a><a className="st" href="#/8"><span className="mut">Kcal et eau</span><b className="sens">{kc} kcal</b><small>{S.water[today()] ?? 0} ml</small></a><a className="st" href="#/9"><span className="mut">Priorité P1</span><b>{S.tasks.filter(x => !x.done && quad(x) === 1).length}</b></a>
+        <a className="st" href="#/6"><Ring p={dayPct(S, today())} c="var(--r1)"><b>{dayPct(S, today())} %</b></Ring><span className="mut">Habitudes du jour</span></a>
+        <div className="st"><Ring p={g ?? 0} c="var(--r2)">{p ? <b className="sens">{p.w}<small>kg</small></b> : <b>—</b>}</Ring><span className="mut">Poids{p ? <> → <span className="sens">{p.t} kg</span></> : ''}</span>{p && g !== null && <small className="sens mut">jauge {g} %</small>}</div>
+        <a className="st" href="#/7"><Ring p={Math.min(100, Math.round(((S.steps[today()] ?? 0) / 10000) * 100))} c="var(--r3)"><b>{S.steps[today()] ?? '—'}</b></Ring><span className="mut">Pas du jour</span></a><a className="st" href="#/8"><Ring p={Math.min(100, Math.round(((S.water[today()] ?? 0) / 2000) * 100))} c="var(--r4)"><b className="sens">{kc}<small>kcal</small></b></Ring><span className="mut">Kcal et eau</span><small>{S.water[today()] ?? 0} ml</small></a><a className="st" href="#/9"><Ring p={S.tasks.some(x => !x.done && quad(x) === 1) ? 100 : 0} c="var(--r5)"><b>{S.tasks.filter(x => !x.done && quad(x) === 1).length}</b></Ring><span className="mut">Priorité P1</span></a>
       </div>
       <TodayHabits S={S} upd={upd} />
       <StepsCard S={S} upd={upd} />
       <section className="verse" aria-label="Verset du jour">
+        <span className="verse-tag">Verset du jour</span>
         <p className="q">« {v[1]} »</p>
         <p className="mut">{v[0]}, {trLabel(v)}</p>
         <div className="row">

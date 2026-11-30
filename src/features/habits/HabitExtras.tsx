@@ -40,7 +40,7 @@ export function Suggestions({ S, upd }: { S: State; upd: Upd }) {
       <ul className="hub" role="list">
         {list.map(x => (
           <li key={x.k}>
-            <button className="hub-it" style={{ width: '100%', textAlign: 'left', font: 'inherit', cursor: 'pointer' }} onClick={() => upd(s => { addSuggestion(s, x.k) }, 'Habitude ajoutée : ' + x.n + '.')}>
+            <button className="hub-it t-emerald" style={{ width: '100%', textAlign: 'left', font: 'inherit', cursor: 'pointer' }} onClick={() => upd(s => { addSuggestion(s, x.k) }, 'Habitude ajoutée : ' + x.n + '.')}>
               <span className="hub-ic"><Icon of={Plus} /></span><span className="hub-tx"><b>{x.n}</b><small>{x.c}</small></span>
             </button>
           </li>

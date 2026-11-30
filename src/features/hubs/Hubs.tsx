@@ -2,34 +2,35 @@
 // Les entrées des lots suivants sont visibles mais marquées « Bientôt », sans lien mort.
 import { useTranslation } from 'react-i18next'
 import type { LucideIcon } from 'lucide-react'
-import { BookOpen, Camera, CalendarDays, ChefHat, Dumbbell, HeartPulse, Languages, Mic, MessagesSquare, Music, NotebookPen, Puzzle, Share2, Shirt, Sparkles, Users } from 'lucide-react'
+import { BookOpen, Camera, CalendarDays, ChefHat, Dumbbell, HeartPulse, Languages, Mic, MessagesSquare, Music, NotebookPen, Puzzle, Share2, Shirt, Gem, Users } from 'lucide-react'
 import { Icon } from '../../components/ui/kit'
 
-type Entry = { key: string; icon: LucideIcon; href: string | null }
+type Tone = 'violet' | 'amber' | 'emerald' | 'coral' | 'ocean' | 'rose' | 'indigo' | 'gold'
+type Entry = { key: string; icon: LucideIcon; href: string | null; tone: Tone }
 type Pillar = 'academy' | 'lifestyle' | 'community'
 
 export const HUBS: Record<Pillar, Entry[]> = {
   academy: [
-    { key: 'library', icon: BookOpen, href: '#/12' },
-    { key: 'eloquence', icon: Mic, href: '#/13' },
-    { key: 'media', icon: Music, href: '#/10' },
-    { key: 'elegance', icon: Sparkles, href: null },
-    { key: 'languages', icon: Languages, href: null },
+    { key: 'library', icon: BookOpen, href: '#/12', tone: 'amber' },
+    { key: 'eloquence', icon: Mic, href: '#/13', tone: 'indigo' },
+    { key: 'media', icon: Music, href: '#/10', tone: 'violet' },
+    { key: 'elegance', icon: Gem, href: null, tone: 'rose' },
+    { key: 'languages', icon: Languages, href: null, tone: 'ocean' },
   ],
   lifestyle: [
-    { key: 'recipes', icon: ChefHat, href: '#/recettes' },
-    { key: 'shopping', icon: Shirt, href: '#/shopping' },
-    { key: 'scanner', icon: Camera, href: '#/scanner' },
-    { key: 'sport', icon: Dumbbell, href: '#/7' },
-    { key: 'health', icon: HeartPulse, href: '#/8' },
-    { key: 'work', icon: CalendarDays, href: '#/9' },
-    { key: 'notes', icon: NotebookPen, href: '#/11' },
+    { key: 'recipes', icon: ChefHat, href: '#/recettes', tone: 'coral' },
+    { key: 'shopping', icon: Shirt, href: '#/shopping', tone: 'rose' },
+    { key: 'scanner', icon: Camera, href: '#/scanner', tone: 'emerald' },
+    { key: 'sport', icon: Dumbbell, href: '#/7', tone: 'amber' },
+    { key: 'health', icon: HeartPulse, href: '#/8', tone: 'coral' },
+    { key: 'work', icon: CalendarDays, href: '#/9', tone: 'ocean' },
+    { key: 'notes', icon: NotebookPen, href: '#/11', tone: 'indigo' },
   ],
   community: [
-    { key: 'share', icon: Share2, href: '#/5/partage' },
-    { key: 'friends', icon: Users, href: null },
-    { key: 'messages', icon: MessagesSquare, href: null },
-    { key: 'challenges', icon: Puzzle, href: null },
+    { key: 'share', icon: Share2, href: '#/5/partage', tone: 'violet' },
+    { key: 'friends', icon: Users, href: null, tone: 'emerald' },
+    { key: 'messages', icon: MessagesSquare, href: null, tone: 'ocean' },
+    { key: 'challenges', icon: Puzzle, href: null, tone: 'gold' },
   ],
 }
 
@@ -51,7 +52,7 @@ export function Hub({ pillar }: { pillar: Pillar }) {
               {!e.href && <span className="hub-soon">{t('hubs.community.soon')}</span>}
             </>
           )
-          return <li key={e.key}>{e.href ? <a className="hub-it" href={e.href}>{body}</a> : <div className="hub-it off" aria-disabled="true">{body}</div>}</li>
+          return <li key={e.key}>{e.href ? <a className={'hub-it t-' + e.tone} href={e.href}>{body}</a> : <div className={'hub-it off t-' + e.tone} aria-disabled="true">{body}</div>}</li>
         })}
       </ul>
     </>

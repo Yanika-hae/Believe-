@@ -1021,7 +1021,7 @@ await T('Balayage tactile des 4 piliers (Chromium réel) : Accueil → Académie
   eq(await at(), '#/4'); await left(); eq(await at(), '#/academie'); await left(); eq(await at(), '#/lifestyle'); await left(); eq(await at(), '#/communaute')
   eq(await pg.evaluate(() => window.__vib), [10, 10, 10], 'vibrations demandées'); await left(); eq(await at(), '#/communaute'); eq(await nv(), 3, 'vibration au bout du dernier pilier')
   await right(); eq(await at(), '#/lifestyle'); await right(); await right(); eq(await at(), '#/4'); await right(); eq(await at(), '#/4'); eq(await nv(), 6, 'vibrations au retour')
-  const nav = pg.getByRole('navigation', { name: 'Navigation principale' }); eq(await nav.getByRole('link').allTextContents(), ['Accueil', 'Académie', 'Lifestyle', 'Communauté'], 'boutons du bas'); yes(await pg.getByRole('button', { name: 'Actions rapides' }).isVisible())
+  const nav = pg.getByRole('navigation', { name: 'Navigation principale' }); eq(await nav.getByRole('link').allTextContents(), ['Accueil', 'Académie', '', 'Lifestyle', 'Communauté'], 'boutons du bas (le Lion du Compagnon au centre)'); eq(await nav.getByRole('link', { name: 'Ouvrir le Compagnon Believe' }).getAttribute('href'), '#/3'); yes(await pg.getByRole('button', { name: 'Actions rapides' }).isVisible())
   // gestes ignorés : départ sur un champ, sur la bande des indicateurs, geste trop vertical
   await wall(); const f = await pg.locator('#pnew').boundingBox(); await swipe(pg, f.x + f.width - 20, f.y + f.height / 2, f.x + 20, f.y + f.height / 2); await wait(500); eq(await at(), '#/4/prieres', 'balayage parti d’un champ')
   await pg.goto(URL0 + '#/4'); await pg.reload(); await pg.waitForSelector('.story'); await wait(400)

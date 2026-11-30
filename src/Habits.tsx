@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { CATS, addD, dayPct, iso, isoWk, monday, streak, today, uid } from './lib'
 import { needsProForHabit } from './features/billing/plans'
 import { CalmAndNudges, Suggestions } from './features/habits/HabitExtras'
+import { celebrateDay, completesDay } from './components/ui/LionMoment'
 import type { Habit } from './lib'
 import { DN, Dialog, Flash } from './ui'
 import type { P } from './ui'
@@ -41,7 +42,12 @@ export default function Habits({ S, upd, m, setM, account, ent, paywall }: P) {
   let tot = 0
   S.habits.forEach(h => days.forEach(d => { if (iso(d) <= t && (S.checks[iso(d)] ?? []).includes(h.id)) tot++ }))
   const rate = S.habits.length && el ? Math.round(100 * tot / (S.habits.length * el)) : 0
-  const tog = (id: string, k: string) => upd(s => { const a = s.checks[k] ?? (s.checks[k] = []), i = a.indexOf(id); if (i < 0) a.push(id); else a.splice(i, 1); if (!a.length) delete s.checks[k] })
+  const tog = (id: string, k: string) => {
+    const before = S.checks[k] ?? [], after = before.includes(id) ? before.filter(x => x !== id) : [...before, id]
+    const ok = upd(s => { const a = s.checks[k] ?? (s.checks[k] = []), i = a.indexOf(id); if (i < 0) a.push(id); else a.splice(i, 1); if (!a.length) delete s.checks[k] })
+    if (k === t && completesDay(S.habits.map(h => h.id), before, after)) celebrateDay(k)
+    return ok
+  }
   const add = () => {
     const n = nn.trim().slice(0, 60)
     if (!n) return setM({ e: 1, t: 'Saisissez un nom d’habitude.' })

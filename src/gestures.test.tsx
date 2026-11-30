@@ -105,15 +105,15 @@ describe('Rubrique 2 : fluidité des transitions', () => {
     expect(stored().water[iso(new Date())]).toBe(500); expect(location.hash).toBe('#/9'); expect(screen.getAllByText('Eau : + 250 ml.').length).toBeGreaterThan(0); expect(screen.queryByRole('dialog', { name: 'Actions rapides' })).toBeNull()
   })
 
-  it('le bouton Lion du Compagnon est présent partout sauf sur sa page ; la barre du bas a 4 piliers et marque celui de la rubrique ouverte', async () => {
+  it('le Lion du Compagnon est au centre de la barre du bas, entre les 4 piliers ; le pilier de la rubrique ouverte est marqué', async () => {
     await mount('#/4'); expect(screen.getByRole('link', { name: 'Ouvrir le Compagnon Believe' }).getAttribute('href')).toBe('#/3')
     const nav = within(screen.getByRole('navigation', { name: 'Navigation principale' }))
-    expect(nav.getAllByRole('link').map(l => l.textContent)).toEqual(['Accueil', 'Académie', 'Lifestyle', 'Communauté'])
+    expect(nav.getAllByRole('link').map(l => l.textContent || l.getAttribute('aria-label'))).toEqual(['Accueil', 'Académie', 'Ouvrir le Compagnon Believe', 'Lifestyle', 'Communauté'])
     expect(nav.getByRole('link', { name: /Accueil/ }).getAttribute('aria-current')).toBe('page'); expect(nav.getByRole('link', { name: /Académie/ }).getAttribute('aria-current')).toBeNull()
     await go('#/6'); expect(nav.getByRole('link', { name: /Accueil/ }).getAttribute('aria-current')).toBe('page') // les habitudes appartiennent à l'accueil
     await go('#/12'); expect(nav.getByRole('link', { name: /Académie/ }).getAttribute('aria-current')).toBe('page'); expect(nav.getByRole('link', { name: /Accueil/ }).getAttribute('aria-current')).toBeNull()
     await go('#/11'); expect(nav.getByRole('link', { name: /Lifestyle/ }).getAttribute('aria-current')).toBe('page')
-    await go('#/3'); expect(screen.queryByRole('link', { name: 'Ouvrir le Compagnon Believe' })).toBeNull()
+    await go('#/3'); expect(screen.getByRole('link', { name: 'Ouvrir le Compagnon Believe' }).getAttribute('aria-current')).toBe('page')
     await go('#/statut'); for (const l of nav.getAllByRole('link')) expect(l.getAttribute('aria-current')).toBeNull() // page hors piliers : aucun faux repère
   })
 

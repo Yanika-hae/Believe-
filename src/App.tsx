@@ -12,6 +12,7 @@ import type { LucideIcon } from 'lucide-react'
 import { Gem, GraduationCap, Home as HomeIcon, Plus, Users } from 'lucide-react'
 import { Icon } from './components/ui/kit'
 import { Lion } from './components/ui/Lion'
+import { LionMoment } from './components/ui/LionMoment'
 import { Hub } from './features/hubs/Hubs'
 import { applyStarters } from './features/habits/habits'
 import { useHabitNudges } from './features/habits/useHabitNudges'
@@ -192,7 +193,7 @@ function Shell() {
 
   const closeVerse = () => { setVm(false); upd(s => { s.ui.verseDay = today() }) }
   const water = () => { setSheet(false); upd(s => { s.water[today()] = (s.water[today()] ?? 0) + 250 }, 'Eau : + 250 ml.') }
-  const QA: [string, string, string][] = [['✓', 'Cocher une habitude', '#/6'], ['✎', 'Nouvelle note', '#/11/notes'], ['●', 'Enregistrer un audio', '#/11/audio'], ['☑', 'Nouvelle tâche', '#/9'], ['♡', 'Ajouter une prière', '#/4/prieres'], ['↗', 'Démarrer une séance', '#/7'], ['✦', 'Demander au Compagnon Believe', '#/3']]
+  const QA: [string, string, string][] = [['✓', 'Cocher une habitude', '#/6'], ['✎', 'Nouvelle note', '#/11/notes'], ['●', 'Enregistrer un audio', '#/11/audio'], ['☑', 'Nouvelle tâche', '#/9'], ['♡', 'Ajouter une prière', '#/4/prieres'], ['↗', 'Démarrer une séance', '#/7'], ['♌', 'Demander au Compagnon Believe', '#/3']]
 
   if (locked) return <Lock onUnlock={() => { lock(false); askVerse() }} onForgot={async () => { const ok = await purge(); return ok }} />
   if (!S.ui.onboard) return <Onboarding S={S} upd={upd} account={account} onFinish={() => { upd(s => { applyStarters(s, s.ui.goal); s.ui.onboard = true }); askVerse() }} />
@@ -219,9 +220,10 @@ function Shell() {
         </nav>
         <main {...sw}><View key={a} cls={dir > 0 ? ' fwd' : dir < 0 ? ' back' : ''}>{body}</View></main>
       </div>
-      {a !== '3' && <a className="fab lion-fab" href="#/3" aria-label={t('nav.companionOpen')}><Lion state="idle_welcome" size={44} decorative /></a>}
       <nav className="bot" aria-label={t('nav.main')}>
-        {NB.map(([k, ic, lb]) => <a key={k} href={'#/' + k} aria-current={k === (PILLAR_OF[a] ?? a) ? 'page' : undefined}><Icon of={ic} size={22} /><span>{t(lb)}</span></a>)}
+        {NB.slice(0, 2).map(([k, ic, lb]) => <a key={k} href={'#/' + k} aria-current={k === (PILLAR_OF[a] ?? a) ? 'page' : undefined}><Icon of={ic} size={22} /><span>{t(lb)}</span></a>)}
+        <a className="lion-nav" href="#/3" aria-label={t('nav.companionOpen')} aria-current={a === '3' ? 'page' : undefined}><span className="lion-btn"><Lion state="idle_welcome" size={50} decorative /></span></a>
+        {NB.slice(2).map(([k, ic, lb]) => <a key={k} href={'#/' + k} aria-current={k === (PILLAR_OF[a] ?? a) ? 'page' : undefined}><Icon of={ic} size={22} /><span>{t(lb)}</span></a>)}
       </nav>
       <Dialog open={sheet} onClose={() => setSheet(false)} label="Actions rapides" sheet>
         <h2 style={{ marginTop: 0 }}>Actions rapides</h2>
@@ -233,6 +235,7 @@ function Shell() {
       </Dialog>
       <VerseModal S={S} upd={upd} open={vm} onClose={closeVerse} />
       {pw && <Paywall context={pw} account={account} ent={ent} onClose={() => setPw(null)} />}
+      <LionMoment />
     </>
   )
 }
