@@ -16,15 +16,15 @@ const view = () => document.querySelector('.view') as HTMLElement
 const settle = async () => { await tick(10); await ready() }
 const withVibrate = () => Object.defineProperty(navigator, 'vibrate', { value: vib, configurable: true, writable: true })
 
-describe('Rubrique 2 : balayage entre les sections principales', () => {
+describe('Rubrique 2 : balayage entre les 4 piliers (Accueil, Académie, Lifestyle, Communauté)', () => {
   it('un balayage vers la gauche passe à la section suivante, vers la droite à la précédente ; aux extrémités, rien ne se passe', async () => {
     await mount('#/4')
     swipe(main(), 200); expect(location.hash).toBe('#/4') // accueil : pas de section avant
-    swipe(main(), -200); await settle(); expect(location.hash).toBe('#/6'); expect(screen.getByRole('heading', { level: 1, name: /Habitudes/ })).toBeTruthy()
-    swipe(main(), -200); await settle(); expect(location.hash).toBe('#/3')
-    swipe(main(), -200); await settle(); expect(location.hash).toBe('#/menu'); expect(screen.getByRole('heading', { level: 1, name: 'Rubriques' })).toBeTruthy()
-    swipe(main(), -200); await settle(); expect(location.hash).toBe('#/menu') // dernière section
-    swipe(main(), 200); await settle(); expect(location.hash).toBe('#/3'); swipe(main(), 200); await settle(); expect(location.hash).toBe('#/6'); swipe(main(), 200); await settle(); expect(location.hash).toBe('#/4')
+    swipe(main(), -200); await settle(); expect(location.hash).toBe('#/academie'); expect(screen.getByRole('heading', { level: 1, name: 'Académie' })).toBeTruthy()
+    swipe(main(), -200); await settle(); expect(location.hash).toBe('#/lifestyle')
+    swipe(main(), -200); await settle(); expect(location.hash).toBe('#/communaute'); expect(screen.getByRole('heading', { level: 1, name: 'Communauté' })).toBeTruthy()
+    swipe(main(), -200); await settle(); expect(location.hash).toBe('#/communaute') // dernier pilier
+    swipe(main(), 200); await settle(); expect(location.hash).toBe('#/lifestyle'); swipe(main(), 200); await settle(); expect(location.hash).toBe('#/academie'); swipe(main(), 200); await settle(); expect(location.hash).toBe('#/4')
   })
 
   it('geste trop court, trop lent, trop vertical, à la souris ou sans mouvement : ignoré', async () => {
@@ -34,7 +34,7 @@ describe('Rubrique 2 : balayage entre les sections principales', () => {
     swipe(main(), -200, 150); expect(location.hash).toBe('#/4') // plutôt vertical (défilement)
     swipe(main(), -200, 4, 200, 'mouse'); expect(location.hash).toBe('#/4') // souris : on utilise les boutons
     fireEvent.pointerDown(main(), { clientX: 300, clientY: 300, pointerType: 'touch' }); fireEvent.pointerCancel(main()); fireEvent.pointerUp(main(), { clientX: 50, clientY: 300, pointerType: 'touch' }); expect(location.hash).toBe('#/4') // geste annulé par le système
-    swipe(main(), -200); await settle(); expect(location.hash).toBe('#/6') // le même geste, bien fait, passe
+    swipe(main(), -200); await settle(); expect(location.hash).toBe('#/academie') // le même geste, bien fait, passe
   })
 
   it('un geste qui démarre dans un champ, un curseur ou une zone qui défile en largeur est laissé à ce champ', async () => {
@@ -43,7 +43,7 @@ describe('Rubrique 2 : balayage entre les sections principales', () => {
     swipe(document.querySelector('.story')!, -200); expect(location.hash).toBe('#/4/prieres') // indicateurs qui défilent
     swipe(document.querySelector('.story a')!, -200); expect(location.hash).toBe('#/4/prieres') // même sur un de leurs liens
     swipe(screen.getByRole('radio', { name: 'Prière' }), -200); expect(location.hash).toBe('#/4/prieres')
-    swipe(screen.getByText('Mur de prières et gratitudes'), -200); await settle(); expect(location.hash).toBe('#/6') // sur du texte : le geste compte
+    swipe(screen.getByText('Mur de prières et gratitudes'), -200); await settle(); expect(location.hash).toBe('#/academie') // sur du texte : le geste compte
   })
 
   it('hors des quatre sections principales (une rubrique du menu), le balayage ne change pas de page', async () => {
@@ -57,7 +57,7 @@ describe('Rubrique 2 : balayage entre les sections principales', () => {
     expect(view().className).not.toMatch(/fwd|back/)
     swipe(main(), -200); await settle(); expect(view().classList.contains('fwd')).toBe(true)
     swipe(main(), 200); await settle(); expect(view().classList.contains('back')).toBe(true)
-    await go('#/menu'); expect(view().classList.contains('fwd')).toBe(true) // le bouton de la barre du bas anime aussi dans le bon sens (accueil → rubriques)
+    await go('#/communaute'); expect(view().classList.contains('fwd')).toBe(true) // le bouton de la barre du bas anime aussi dans le bon sens (accueil → communauté)
     await go('#/11'); expect(view().className).not.toMatch(/fwd|back/)
   })
 
@@ -65,13 +65,13 @@ describe('Rubrique 2 : balayage entre les sections principales', () => {
     withVibrate()
     await mount('#/4'); swipe(main(), 200); expect(vib).not.toHaveBeenCalled() // geste sans effet : pas de vibration
     swipe(main(), -200); expect(vib).toHaveBeenCalledTimes(1); expect(vib).toHaveBeenCalledWith(10)
-    cleanup(); vib.mockClear(); await mount('#/4', s => { s.settings.haptics = false }); swipe(main(), -200); await settle(); expect(location.hash).toBe('#/6'); expect(vib).not.toHaveBeenCalled()
-    cleanup(); await mount('#/4', s => { s.settings.motion = 'reduced' }); swipe(main(), -200); await settle(); expect(location.hash).toBe('#/6'); expect(vib).not.toHaveBeenCalled()
+    cleanup(); vib.mockClear(); await mount('#/4', s => { s.settings.haptics = false }); swipe(main(), -200); await settle(); expect(location.hash).toBe('#/academie'); expect(vib).not.toHaveBeenCalled()
+    cleanup(); await mount('#/4', s => { s.settings.motion = 'reduced' }); swipe(main(), -200); await settle(); expect(location.hash).toBe('#/academie'); expect(vib).not.toHaveBeenCalled()
     expect(document.documentElement.getAttribute('data-motion')).toBe('reduced')
   })
 
   it('sans API de vibration (iPhone), le balayage fonctionne sans erreur', async () => {
-    await mount('#/4'); expect('vibrate' in navigator).toBe(false); swipe(main(), -200); await settle(); expect(location.hash).toBe('#/6')
+    await mount('#/4'); expect('vibrate' in navigator).toBe(false); swipe(main(), -200); await settle(); expect(location.hash).toBe('#/academie')
   })
 })
 
@@ -89,7 +89,7 @@ describe('Rubrique 2 : fluidité des transitions', () => {
     await mount('#/4')
     const plus = btn('Actions rapides'); expect(plus.getAttribute('aria-haspopup')).toBe('dialog'); plus.focus(); fireEvent.click(plus) // jsdom ne donne pas le focus au clic : comme un doigt ou le clavier, on le donne d’abord
     const sh = screen.getByRole('dialog', { name: 'Actions rapides' }); expect(sh.className).toBe('sheet')
-    expect([...sh.querySelectorAll('.qa a, .qa button')].map(e => e.textContent!.slice(1))).toEqual(['Cocher une habitude', 'Nouvelle note', 'Enregistrer un audio', 'Nouvelle tâche', 'Ajouter une prière', 'Démarrer une séance', 'Demander à Believe AI', 'Eau et sommeil'])
+    expect([...sh.querySelectorAll('.qa a, .qa button')].map(e => e.textContent!.slice(1))).toEqual(['Cocher une habitude', 'Nouvelle note', 'Enregistrer un audio', 'Nouvelle tâche', 'Ajouter une prière', 'Démarrer une séance', 'Demander au Compagnon Believe', 'Eau et sommeil'])
     expect([...sh.querySelectorAll('.qa a')].map(a => a.getAttribute('href'))).toEqual(['#/6', '#/11/notes', '#/11/audio', '#/9', '#/4/prieres', '#/7', '#/3', '#/8/eau'])
     expect(sh.contains(document.activeElement)).toBe(true)
     fireEvent.keyDown(document, { key: 'Escape' }); expect(screen.queryByRole('dialog', { name: 'Actions rapides' })).toBeNull(); expect(document.activeElement).toBe(plus)
@@ -105,12 +105,22 @@ describe('Rubrique 2 : fluidité des transitions', () => {
     expect(stored().water[iso(new Date())]).toBe(500); expect(location.hash).toBe('#/9'); expect(screen.getAllByText('Eau : + 250 ml.').length).toBeGreaterThan(0); expect(screen.queryByRole('dialog', { name: 'Actions rapides' })).toBeNull()
   })
 
-  it('la bulle IA est présente partout sauf sur la page IA ; la navigation du bas marque la section courante', async () => {
-    await mount('#/4'); expect(screen.getByRole('link', { name: 'IA : ouvrir Believe AI' }).getAttribute('href')).toBe('#/3')
+  it('le Lion du Compagnon est au centre de la barre du bas, entre les 4 piliers ; le pilier de la rubrique ouverte est marqué', async () => {
+    await mount('#/4'); expect(screen.getByRole('link', { name: 'Ouvrir le Compagnon Believe' }).getAttribute('href')).toBe('#/3')
     const nav = within(screen.getByRole('navigation', { name: 'Navigation principale' }))
-    expect(nav.getByRole('link', { name: /Accueil/ }).getAttribute('aria-current')).toBe('page'); expect(nav.getByRole('link', { name: /Habitudes/ }).getAttribute('aria-current')).toBeNull()
-    await go('#/6'); expect(nav.getByRole('link', { name: /Habitudes/ }).getAttribute('aria-current')).toBe('page'); expect(nav.getByRole('link', { name: /Accueil/ }).getAttribute('aria-current')).toBeNull()
-    await go('#/3'); expect(screen.queryByRole('link', { name: 'IA : ouvrir Believe AI' })).toBeNull(); expect(nav.getByRole('link', { name: 'IA' }).getAttribute('aria-current')).toBe('page')
-    await go('#/11'); for (const l of nav.getAllByRole('link')) expect(l.getAttribute('aria-current')).toBeNull() // rubrique hors barre du bas : aucun faux repère
+    expect(nav.getAllByRole('link').map(l => l.textContent || l.getAttribute('aria-label'))).toEqual(['Accueil', 'Académie', 'Ouvrir le Compagnon Believe', 'Lifestyle', 'Communauté'])
+    expect(nav.getByRole('link', { name: /Accueil/ }).getAttribute('aria-current')).toBe('page'); expect(nav.getByRole('link', { name: /Académie/ }).getAttribute('aria-current')).toBeNull()
+    await go('#/6'); expect(nav.getByRole('link', { name: /Accueil/ }).getAttribute('aria-current')).toBe('page') // les habitudes appartiennent à l'accueil
+    await go('#/12'); expect(nav.getByRole('link', { name: /Académie/ }).getAttribute('aria-current')).toBe('page'); expect(nav.getByRole('link', { name: /Accueil/ }).getAttribute('aria-current')).toBeNull()
+    await go('#/11'); expect(nav.getByRole('link', { name: /Lifestyle/ }).getAttribute('aria-current')).toBe('page')
+    await go('#/3'); expect(screen.getByRole('link', { name: 'Ouvrir le Compagnon Believe' }).getAttribute('aria-current')).toBe('page')
+    await go('#/statut'); for (const l of nav.getAllByRole('link')) expect(l.getAttribute('aria-current')).toBeNull() // page hors piliers : aucun faux repère
+  })
+
+  it('chaque pilier liste ses rubriques ; toutes les fonctions sont ouvertes, sans lien mort', async () => {
+    await mount('#/lifestyle')
+    for (const [name, href] of [[/Recettes & Espace Courses/, '#/recettes'], [/Shopping Élégance/, '#/shopping'], [/Scanner/, '#/scanner'], [/Sport & Podomètre/, '#/7'], [/Santé/, '#/8'], [/Espace Pro/, '#/9'], [/Notes/, '#/11']] as const) expect(within(main()).getByRole('link', { name }).getAttribute('href')).toBe(href)
+    await go('#/communaute'); expect(within(main()).getByRole('link', { name: /Partage avec des amis/ }).getAttribute('href')).toBe('#/5/partage'); expect(within(main()).getByRole('link', { name: /Mon évolution & Invitations/ }).getAttribute('href')).toBe('#/evolution'); for (const [n, h] of [[/Amis & Stories/, '#/amis'], [/Messagerie/, '#/messages'], [/Jeux & Défis/, '#/defis']] as const) expect(within(main()).getByRole('link', { name: n }).getAttribute('href')).toBe(h); expect(screen.queryAllByText('Bientôt')).toHaveLength(0)
+    await go('#/academie'); expect(within(main()).getByRole('link', { name: /Bibliothèque/ }).getAttribute('href')).toBe('#/12')
   })
 })

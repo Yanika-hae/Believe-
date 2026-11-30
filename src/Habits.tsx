@@ -1,5 +1,9 @@
 import { useState } from 'react'
 import { CATS, addD, dayPct, iso, isoWk, monday, streak, today, uid } from './lib'
+import { needsProForHabit } from './features/billing/plans'
+import { CalmAndNudges, Suggestions } from './features/habits/HabitExtras'
+import { celebrateDay, completesDay, lionSay } from './components/ui/LionMoment'
+import { line } from './features/lioness/voice'
 import type { Habit } from './lib'
 import { DN, Dialog, Flash } from './ui'
 import type { P } from './ui'
@@ -30,7 +34,7 @@ function EditHabit({ h, S, upd, onClose }: { h: Habit; S: P['S']; upd: P['upd'];
   )
 }
 
-export default function Habits({ S, upd, m, setM }: P) {
+export default function Habits({ S, upd, m, setM, account, ent, paywall }: P) {
   const [flt, setFlt] = useState('Tous'), [pend, setPend] = useState<string | null>(null), [ren, setRen] = useState<Habit | null>(null), [nn, setNn] = useState(''), [nc, setNc] = useState<string>(CATS[0])
   const mon = monday(new Date()), days = [0, 1, 2, 3, 4, 5, 6].map(i => addD(mon, i)), t = today(), w = isoWk(mon)[1]
   const fm = (d: Date) => d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })
@@ -39,11 +43,21 @@ export default function Habits({ S, upd, m, setM }: P) {
   let tot = 0
   S.habits.forEach(h => days.forEach(d => { if (iso(d) <= t && (S.checks[iso(d)] ?? []).includes(h.id)) tot++ }))
   const rate = S.habits.length && el ? Math.round(100 * tot / (S.habits.length * el)) : 0
-  const tog = (id: string, k: string) => upd(s => { const a = s.checks[k] ?? (s.checks[k] = []), i = a.indexOf(id); if (i < 0) a.push(id); else a.splice(i, 1); if (!a.length) delete s.checks[k] })
+  const tog = (id: string, k: string) => {
+    const before = S.checks[k] ?? [], after = before.includes(id) ? before.filter(x => x !== id) : [...before, id]
+    const ok = upd(s => { const a = s.checks[k] ?? (s.checks[k] = []), i = a.indexOf(id); if (i < 0) a.push(id); else a.splice(i, 1); if (!a.length) delete s.checks[k] })
+    if (k === t && completesDay(S.habits.map(h => h.id), before, after)) celebrateDay(k)
+    else if (after.length > before.length) lionSay(line('habit_checked', id + after.length))
+    return ok
+  }
   const add = () => {
     const n = nn.trim().slice(0, 60)
     if (!n) return setM({ e: 1, t: 'Saisissez un nom d’habitude.' })
     if (S.habits.some(h => h.n.toLowerCase() === n.toLowerCase())) return setM({ e: 1, t: 'Cette habitude existe déjà.' })
+    // Offre gratuite : 3 habitudes personnalisées (les suggestions ne comptent pas, les habitudes existantes ne sont jamais retirées).
+    // Appliqué seulement quand Believe Pro est disponible sur ce déploiement et que l'état de l'abonnement est connu (jamais de blocage hors ligne).
+    const custom = S.habits.filter(h => !h.k).length
+    if (account?.available && ent && paywall && (ent.status === 'ready' || ent.status === 'signed_out') && needsProForHabit(custom, ent.isPro)) return paywall('habits')
     setNn(''); upd(s => { s.habits.push({ id: uid('h'), n, c: nc }) }, 'Habitude ajoutée.')
   }
   return (
@@ -51,6 +65,7 @@ export default function Habits({ S, upd, m, setM }: P) {
       <h1>Habitudes</h1>
       <p className="mut">Semaine {w}, {range}{range.endsWith('.') ? '' : '.'}<br />Réussite sur les jours écoulés : <b>{rate} %</b></p>
       <Flash m={m} />
+      <CalmAndNudges S={S} upd={upd} />
       <div className="chips" role="group" aria-label="Filtrer par catégorie">{['Tous', ...CATS].map(c => <button key={c} className="chip" aria-pressed={flt === c} onClick={() => setFlt(c)}>{c}</button>)}</div>
       <div className="sc">
         <div className="hg">
@@ -74,6 +89,7 @@ export default function Habits({ S, upd, m, setM }: P) {
           <button className="btn" onClick={add}>Ajouter</button>
         </div>
       </div>
+      <Suggestions S={S} upd={upd} />
       <h2>Cette semaine</h2>
       <div className="bars" role="img" aria-label="Part d’habitudes validées par jour">{days.map((d, i) => <div key={i}><i style={{ height: dayPct(S, iso(d)) * 0.7, opacity: iso(d) > t ? 0.25 : 1 }} />{DN[i]}</div>)}</div>
       <h2>Historique des semaines</h2>

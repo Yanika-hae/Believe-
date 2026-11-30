@@ -1,3 +1,4 @@
+import EditorialBooks from './features/library/EditorialBooks'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { BCATS, searchBooksLocal } from './books'
 import type { Book, Lang } from './books'
@@ -192,6 +193,7 @@ export default function Library(p: P) {
   return (
     <>
       <h1>12. Bibliothèque et recherche de livres</h1>
+      <EditorialBooks {...p} />
       <Flash m={m} />
       <form className="card" role="search" aria-label="Recherche de livres" onSubmit={e => { e.preventDefault(); void go() }}>
         <label htmlFor="bq">Rechercher un livre</label>

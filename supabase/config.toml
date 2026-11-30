@@ -1,0 +1,92 @@
+# Configuration Supabase CLI (développement local et déploiement des Edge Functions).
+# Remplacer project_id par l'identifiant du projet (supabase link --project-ref <ref>).
+project_id = "believe"
+
+[api]
+schemas = ["public"]
+extra_search_path = ["public"]
+max_rows = 1000
+
+[auth]
+site_url = "http://localhost:5173"
+additional_redirect_urls = ["http://localhost:5173", "http://localhost:4173", "capacitor://localhost", "https://localhost"]
+jwt_expiry = 3600
+enable_refresh_token_rotation = true
+enable_signup = true
+
+[auth.external.google]
+enabled = true
+client_id = "env(SUPABASE_AUTH_GOOGLE_CLIENT_ID)"
+secret = "env(SUPABASE_AUTH_GOOGLE_SECRET)"
+skip_nonce_check = false
+
+[auth.external.apple]
+enabled = true
+client_id = "env(SUPABASE_AUTH_APPLE_CLIENT_ID)"
+secret = "env(SUPABASE_AUTH_APPLE_SECRET)"
+
+# verify_jwt = false : authentification propre à la fonction (signature Stripe, secret RevenueCat) ou connexion facultative (redirection affiliée).
+
+[functions.sync-onboarding-migration]
+verify_jwt = true
+import_map = "./functions/import_map.json"
+
+[functions.ai-consult]
+verify_jwt = true
+import_map = "./functions/import_map.json"
+
+[functions.scanner-analyze]
+verify_jwt = true
+import_map = "./functions/import_map.json"
+
+[functions.stripe-checkout]
+verify_jwt = true
+import_map = "./functions/import_map.json"
+
+[functions.stripe-portal]
+verify_jwt = true
+import_map = "./functions/import_map.json"
+
+[functions.account-export]
+verify_jwt = true
+import_map = "./functions/import_map.json"
+
+[functions.account-delete]
+verify_jwt = true
+import_map = "./functions/import_map.json"
+
+[functions.webhooks-stripe]
+verify_jwt = false
+import_map = "./functions/import_map.json"
+
+[functions.webhooks-revenuecat]
+verify_jwt = false
+import_map = "./functions/import_map.json"
+
+[functions.affiliate-redirect]
+verify_jwt = false
+import_map = "./functions/import_map.json"
+
+[functions.admin-users]
+verify_jwt = true
+import_map = "./functions/import_map.json"
+
+[functions.referral-claim]
+verify_jwt = true
+import_map = "./functions/import_map.json"
+
+[functions.library-fiche]
+verify_jwt = true
+import_map = "./functions/import_map.json"
+
+[functions.maintenance]
+verify_jwt = false
+import_map = "./functions/import_map.json"
+
+[functions.admin-moderate]
+verify_jwt = true
+import_map = "./functions/import_map.json"
+
+[functions.ai-coach]
+verify_jwt = true
+import_map = "./functions/import_map.json"

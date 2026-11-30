@@ -7,6 +7,12 @@ const fmt = (ms: number) => { const s = Math.ceil(ms / 1000); return Math.floor(
 export default function Lock({ onUnlock, onForgot }: { onUnlock: () => void; onForgot: () => Promise<boolean> }) {
   const [d, setD] = useState(''), [msg, setMsg] = useState(''), [busy, setBusy] = useState(false), [wait, setWait] = useState(() => waitMs()), [forgot, setForgot] = useState(false)
   const alive = useRef(true)
+  const [bio, setBio] = useState(false)
+  useEffect(() => { // mobile : Face ID / Touch ID / empreinte proposés d'emblée, le PIN reste disponible
+    let on = true
+    void import('./native').then(async n => { if (await n.biometryAvailable() && on) { setBio(true); if (await n.unlockWithBiometry() && on) onUnlock() } })
+    return () => { on = false }
+  }, [])
   useEffect(() => { alive.current = true; return () => { alive.current = false } }, [])
   useEffect(() => {
     if (wait <= 0) return
@@ -46,6 +52,7 @@ export default function Lock({ onUnlock, onForgot }: { onUnlock: () => void; onF
         <span /><button disabled={busy || wait > 0} onClick={() => push('0')}>0</button>
         <button aria-label="Effacer le dernier chiffre" disabled={busy || wait > 0} onClick={() => setD(x => x.slice(0, -1))}>⌫</button>
       </div>
+      {bio && <p><button className="btn alt" onClick={() => void import('./native').then(async n => { if (await n.unlockWithBiometry()) onUnlock() })}>Déverrouiller avec la biométrie</button></p>}
       {!forgot
         ? <p><button className="chip" onClick={() => setForgot(true)}>PIN oublié ?</button></p>
         : <div className="card" style={{ maxWidth: 360 }}><p style={{ marginTop: 0 }}>Sans le PIN, la seule solution est d’effacer toutes les données Believe de cet appareil (profil, habitudes, notes, enregistrements audio). Elles ne pourront pas être récupérées.</p>

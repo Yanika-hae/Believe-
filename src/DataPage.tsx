@@ -1,3 +1,4 @@
+import { LanguageCard } from './features/settings/LanguageCard'
 import { useState } from 'react'
 import { DEF, KEY_BAK, convert, roll } from './lib'
 import type { CK, State } from './lib'
@@ -12,13 +13,13 @@ import { discardRec, useRec } from './rec'
 export interface DP extends P { purge: () => Promise<boolean>; inst: (() => void) | null; pinChanged: () => void }
 
 const CONSENTS: [CK, string, string][] = [
-  ['ai', 'Believe AI', 'Envoyer vos questions à l’IA (Google Gemini), sur action de votre part. Rien n’est envoyé automatiquement.'],
+  ['ai', 'Compagnon Believe', 'Envoyer vos questions à l’IA (Google Gemini), sur action de votre part. Rien n’est envoyé automatiquement.'],
   ['photo', 'Photos envoyées à l’IA', 'Photos de plats ou de frigo, réduites sur l’appareil avant l’envoi.'],
   ['health', 'Santé et poids', 'Enregistrer sur cet appareil poids, repas, eau, sommeil, cycle ou récupération.'],
   ['gps', 'Position (GPS)', 'Lire la position pendant une séance de sport que vous démarrez.'],
   ['motion', 'Mouvement (podomètre)', 'Lire l’accéléromètre pour compter les pas, comptage démarré par vous.'],
   ['mic', 'Microphone', 'Enregistrer des audios (dictaphone, exercices), uniquement quand vous appuyez sur le bouton. L’audio reste sur l’appareil.'],
-  ['speech', 'Dictée vocale', 'Dicter vos questions à Believe AI avec la reconnaissance vocale du navigateur, le temps d’une phrase lancée par un bouton. Selon le navigateur (Chrome, Safari), le son est envoyé à Google ou à Apple pour être transcrit ; Believe ne reçoit que le texte.'],
+  ['speech', 'Dictée vocale', 'Dicter vos questions au Compagnon Believe avec la reconnaissance vocale du navigateur, le temps d’une phrase lancée par un bouton. Selon le navigateur (Chrome, Safari), le son est envoyé à Google ou à Apple pour être transcrit ; Believe ne reçoit que le texte.'],
   ['notif', 'Notifications', 'Rappels de tâches avant leur échéance, pendant que l’application est ouverte : dans l’application, et par notification du système si le navigateur l’autorise. Rien n’est envoyé à un serveur.'],
   ['share', 'Partage avec des amis', 'Créer une carte de progression à partager, avec les seuls éléments que vous choisissez.']
 ]
@@ -79,6 +80,7 @@ const THEMES: [State['settings']['theme'], string][] = [['auto', 'Suivre le syst
 function Settings({ S, upd, inst }: DP) {
   return (
     <>
+      <LanguageCard />
       <div className="card"><h2>Affichage</h2>
         <div role="radiogroup" aria-label="Thème">{THEMES.map(([k, t]) => <label className="rd" key={k}><input type="radio" name="theme" checked={S.settings.theme === k} onChange={() => upd(s => { s.settings.theme = k })} /> {t}</label>)}</div>
         <label className="rd" style={{ marginTop: 10 }}><input type="checkbox" checked={S.settings.motion === 'reduced'} onChange={e => upd(s => { s.settings.motion = e.target.checked ? 'reduced' : 'auto' })} /> Réduire les animations</label>

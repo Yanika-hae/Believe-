@@ -12,7 +12,7 @@ export interface Archive { week: string; start: string; rate: number; n: number;
 export interface Workout { d: string; act: string; km: number; sec: number; kcal: number; gain: number | null }
 export interface Note { id: string; cat: NoteCat; t: string; b: string; c: string; u: string }
 /** Sujet du mur de prières : `c` date de création, `a` date d'exaucement (null tant que la prière n'est pas exaucée) ; `k: 'g'` : gratitude (jamais exaucée, jamais partagée). */
-export interface Prayer { id: string; t: string; c: string; a: string | null; k?: 'g' }
+export interface Prayer { id: string; t: string; c: string; a: string | null; k?: 'g'; /** Au coffre : texte masqué (flou) tant que le coffre n'est pas déverrouillé. */ h?: boolean }
 export type BookSrc = 'cat' | 'ol' | 'gb' | 'gu' | 'lv' | 'perso'
 /** Fiche de lecture générée par IA à la demande de l'utilisateur, gardée avec le livre (m : modèle utilisé, d : date de génération). */
 export interface Fiche { idee: string; points: string[]; retenir: string; pour: string; fia: string; m: string; d: string }
@@ -27,7 +27,7 @@ export interface Settings { theme: 'auto' | 'light' | 'dark' | 'oled'; motion: '
 export interface Prompter { text: string; speed: number; size: number; bpm: number; beats: 2 | 3 | 4 | 6 }
 /** Un quiz terminé : date de début, nombre de questions, bonnes réponses, catégories abordées ; `rev` : quiz de révision (questions déjà vues). */
 export interface QuizRun { d: string; n: number; ok: number; cats: string[]; rev?: boolean }
-/** Question générée par IA et gardée sur l'appareil (`o` : les 4 réponses, `a` : indice de la bonne). */
+/** Question proposée par le Compagnon et gardée sur l'appareil (`o` : les 4 réponses, `a` : indice de la bonne). */
 export interface GenQ { id: string; c: QCat; q: string; o: string[]; a: number; e: string }
 /**
  * Quiz de l'Académie. `seen` : identifiants des questions déjà servies ; `hashes` : empreintes de leur texte (contrôle des doublons même si l'identifiant diffère) ;
@@ -39,7 +39,36 @@ export interface Exo { seen: string[]; cur: { d: string; ids: string[] } | null;
 export interface Impro { seen: string[]; hist: { d: string; id: string; diff: number | null; sec: number }[]; cur: string | null }
 /** Suivi facultatif de la rubrique 8. `starts` : débuts des règles (suivi du cycle) ; `en` : énergie du jour de 1 à 5 (suivi du cycle) ; `rec` : récupération nerveuse, force et vitalité du jour, de 1 à 5 (suivi de la récupération). Les notes des deux suivis sont gardées séparément : changer de suivi n'en efface ni n'en confond aucune. */
 export interface Cycle { mode: 'off' | 'cycle' | 'recup'; starts: string[]; rec: Record<string, [number, number, number]>; en: Record<string, number> }
+/** Consentements RGPD Art. 9 (données sensibles) : preuve horodatée sur l'appareil, recopiée dans user_consents une fois connecté. */
+export type Art9 = 'health_sport' | 'body_hair' | 'spiritual_prayers'
+export const ART9: readonly Art9[] = ['health_sport', 'body_hair', 'spiritual_prayers']
+/** Version du texte de consentement présenté (à incrémenter si le texte change : un nouvel accord est alors demandé). */
+export const ART9_VERSION = '1.0'
+export interface Art9Entry { g: boolean; at: string; v: string }
+export type Goal = 'elegance' | 'discipline' | 'sport' | 'spiritualite'
+export const GOALS: readonly Goal[] = ['elegance', 'discipline', 'sport', 'spiritualite']
 export interface State {
+  /** Facultatif (absent des données créées avant le lot 1). */
+  art9?: Partial<Record<Art9, Art9Entry>>
+  /** Mode « Journée calme » (lot 3) : jours où la série d'habitudes est gelée (ni gagnée ni perdue). */
+  calm?: string[]
+  /** Trois rappels quotidiens des habitudes (08 h, 13 h, 20 h) : activés ou non, dernier créneau donné (« AAAA-MM-JJ@H »). */
+  nudge?: { on: boolean; last: string | null }
+  /** Académie Élégance : leçons terminées (identifiant → jour). */
+  eleg?: { done: Record<string, string> }
+  /** Profil soin facultatif (consentement « corps et cheveux » requis). */
+  bodyHair?: { skin: 'seche' | 'mixte' | 'grasse' | 'sensible' | 'normale'; hair: 'raides' | 'ondules' | 'boucles' | 'crepus'; goal: 'eclat' | 'hydratation' | 'pousse' | 'simplicite' }
+  /** Académie Langues : langue étudiée, leçons terminées, révisions espacées (mot → boîte de Leitner et prochaine date). */
+  lang?: { target: 'en' | 'fr'; done: Record<string, string> }
+  srs?: Record<string, { b: number; due: string }>
+  /** Bibliothèque, offre gratuite : fiche débloquée ce mois-ci. */
+  libUnlock?: { month: string; id: string }
+  /** Offre gratuite : fiches déjà choisies (gardées). */
+  libKept?: string[]
+  /** « Ma liste » : produits du shop gardés pour plus tard (aucun prix ni donnée de paiement). */
+  wish?: { id: string; t: string; m: string }[]
+  /** Liste de courses (Espace Courses) : gardée sur l'appareil. */
+  groceries?: { id: string; t: string; done: boolean }[]
   v: 2; profile: Profile | null; habits: Habit[]; checks: Record<string, string[]>; weekStart: string | null
   archives: Archive[]; discret: boolean; verse: { d: string; i: number } | null; consents: Consents
   workouts: Workout[]; steps: Record<string, number>
@@ -48,7 +77,7 @@ export interface State {
   notes: Note[]; prompter: Prompter; prayers: Prayer[]; books: MyBook[]; pages: Record<string, number>; course: Course
   quiz: Quiz; exo: Exo; impro: Impro; cycle: Cycle
   /** ui.covers : afficher les couvertures de livres hébergées par des sites tiers (désactivé par défaut : ces sites verraient l'adresse IP). */
-  share: { vis: Record<string, boolean> }; settings: Settings; ui: { onboard: boolean; verseDay: string | null; covers: boolean }
+  share: { vis: Record<string, boolean> }; settings: Settings; ui: { onboard: boolean; verseDay: string | null; covers: boolean; goal?: Goal; /** Dernière étape de la lionne déjà célébrée (0 à 4). */ lionStage?: number; /** Nom donné à la lionne. */ lionName?: string; /** Jour où la jauge quotidienne a été vue, et points à ce moment. */ growSeen?: string; growXp?: number }
 }
 
 /** Clé de l'état courant (v2). L'ancienne clé v1 est lue une fois pour migrer, puis retirée : un retour à une ancienne version ne peut pas écraser les données v2. */
@@ -126,7 +155,7 @@ const schema = V.obj({
   playlist: V.arr(V.obj({ id: V.pat(/^[A-Za-z0-9_-]{11}$/), t: V.str(300), k: V.lit('danse', 'louange') }), 100),
   notes: V.arr(V.obj({ id: V.str(80, 1), cat: V.lit(...NOTE_CATS), t: V.str(120), b: V.str(20000), c: V.stamp, u: V.stamp }), 3000),
   prompter: V.obj({ text: V.str(20000), speed: V.num(5, 300), size: V.num(14, 96), bpm: V.num(30, 240), beats: V.lit(2, 3, 4, 6) }),
-  prayers: V.arr(V.obj({ id: V.str(80, 1), t: V.str(500, 1), c: V.day, a: V.nul(V.day), k: V.opt(V.lit('g')) }), 1000),
+  prayers: V.arr(V.obj({ id: V.str(80, 1), t: V.str(500, 1), c: V.day, a: V.nul(V.day), k: V.opt(V.lit('g')), h: V.opt(V.bool) }), 1000),
   books: V.arr(V.obj({ id: V.str(80, 1), t: V.str(200, 1), a: V.str(200), src: V.lit('cat', 'ol', 'gb', 'gu', 'lv', 'perso'), ref: V.str(200), cover: link, url: link, total: V.nul(V.int(1, 50000)), page: V.int(0, 50000), st: V.lit('lire', 'cours', 'fini'), desc: V.opt(V.str(700)), f: V.opt(V.nul(fiche)) }), 500),
   pages: V.rec(V.num(0, 100000), 5000),
   course: V.obj({ n: V.str(120), page: V.int(0, 50000), days: V.rec(V.num(0, 100000), 5000) }),
@@ -141,7 +170,22 @@ const schema = V.obj({
   cycle: V.obj({ mode: V.lit('off', 'cycle', 'recup'), starts: V.arr(V.day, 400), rec: V.rec(tri, 4000, DAYKEY), en: V.rec(V.int(1, 5), 4000, DAYKEY) }),
   share: V.obj({ vis: V.rec(V.bool, 20, shareKey) }),
   settings: V.obj({ theme: V.lit('auto', 'light', 'dark', 'oled'), motion: V.lit('auto', 'reduced'), haptics: V.bool, sounds: V.bool, remind: V.lit(0, 10, 30, 60, 120) }),
-  ui: V.obj({ onboard: V.bool, verseDay: V.nul(V.day), covers: V.bool })
+  ui: V.obj({ onboard: V.bool, verseDay: V.nul(V.day), covers: V.bool, goal: V.opt(V.lit('elegance', 'discipline', 'sport', 'spiritualite')), lionStage: V.opt(V.int(0, 4)), lionName: V.opt(V.pat(/^[\p{L}][\p{L} '’-]{0,19}$/u, 20)), growSeen: V.opt(V.day), growXp: V.opt(V.int(0, 10_000_000)) }),
+  calm: V.opt(V.arr(V.day, 400)),
+  eleg: V.opt(V.obj({ done: V.rec(V.day, 500, /^[0-9a-f-]{36}$/) })),
+  bodyHair: V.opt(V.obj({ skin: V.lit('seche', 'mixte', 'grasse', 'sensible', 'normale'), hair: V.lit('raides', 'ondules', 'boucles', 'crepus'), goal: V.lit('eclat', 'hydratation', 'pousse', 'simplicite') })),
+  lang: V.opt(V.obj({ target: V.lit('en', 'fr'), done: V.rec(V.day, 2000, /^[0-9a-f-]{36}$/) })),
+  libUnlock: V.opt(V.obj({ month: V.pat(/^\d{4}-\d{2}$/, 7), id: V.pat(/^[0-9a-f-]{36}$/, 36) })),
+  libKept: V.opt(V.arr(V.pat(/^[0-9a-f-]{36}$/, 36), 5000)),
+  wish: V.opt(V.arr(V.obj({ id: V.pat(/^[0-9a-f-]{36}$/, 36), t: V.str(160, 1), m: V.str(80, 1) }), 200)),
+  srs: V.opt(V.rec(V.obj({ b: V.int(1, 6), due: V.day }), 20000, /^[0-9a-f-]{36}$/)),
+  groceries: V.opt(V.arr(V.obj({ id: V.str(80, 1), t: V.str(120, 1), done: V.bool }), 300)),
+  nudge: V.opt(V.obj({ on: V.bool, last: V.nul(V.pat(/^\d{4}-\d{2}-\d{2}@\d{1,2}$/, 20)) })),
+  art9: V.opt(V.strict({
+    health_sport: V.opt(V.obj({ g: V.bool, at: V.stamp, v: V.str(20, 1) })),
+    body_hair: V.opt(V.obj({ g: V.bool, at: V.stamp, v: V.str(20, 1) })),
+    spiritual_prayers: V.opt(V.obj({ g: V.bool, at: V.stamp, v: V.str(20, 1) }))
+  }))
 })
 /** Premier défaut d'un état (message avec le chemin du champ), ou null s'il est valide. */
 export const why = (o: unknown): string | null => schema(o, 'état')
@@ -168,6 +212,11 @@ export function convert(o: unknown): { s: State | null; err: string | null } {
   const out = DEF() as unknown as Record<string, unknown>
   const base = DEF() as unknown as Record<string, unknown>
   for (const k of Object.keys(base)) if (k !== 'v' && o[k] !== undefined) out[k] = o[k]
+  if (o.art9 !== undefined) out.art9 = o.art9
+  if (o.calm !== undefined) out.calm = o.calm
+  if (o.nudge !== undefined) out.nudge = o.nudge
+  if (o.groceries !== undefined) out.groceries = o.groceries
+  for (const k of ['eleg', 'bodyHair', 'lang', 'srs', 'libUnlock', 'wish', 'libKept'] as const) if (o[k] !== undefined) out[k] = o[k] // champ facultatif (absent de DEF) : conservé tel quel, validé par le schéma
   for (const k of NEST) if (V.isObj(o[k])) out[k] = { ...(base[k] as object), ...(o[k] as object) }
   if (o.v === 1 || V.isObj(out.profile)) out.ui = { ...(out.ui as object), onboard: true } // données existantes (ancienne version, import, profil déjà rempli) : pas d'accueil guidé
   if (Array.isArray(out.habits)) out.habits = JSON.parse(JSON.stringify(out.habits)) // copie : le document d'origine n'est jamais modifié
@@ -232,10 +281,17 @@ export const dayPct = (s: State, k: string) => {
   const c = (s.checks[k] ?? []).filter(id => s.habits.some(h => h.id === id)).length
   return s.habits.length ? Math.round(100 * c / s.habits.length) : 0
 }
+/** Série en cours (jours consécutifs cochés). Une « Journée calme » gèle la série : elle ne la casse pas et ne la fait pas avancer. */
 export function streak(s: State, id: string) {
+  const calm = new Set(s.calm ?? [])
   let d = new Date(), n = 0
   if (!(s.checks[iso(d)] ?? []).includes(id)) d = addD(d, -1)
-  while ((s.checks[iso(d)] ?? []).includes(id) && n < 3650) { n++; d = addD(d, -1) }
+  for (let guard = 0; guard < 3650; guard++) {
+    const k = iso(d)
+    if ((s.checks[k] ?? []).includes(id)) n++
+    else if (!calm.has(k)) break
+    d = addD(d, -1)
+  }
   return n
 }
 /** Versets proposés : ceux du profil choisi, ou la liste complète tant qu'aucun profil n'est renseigné. */

@@ -6,15 +6,53 @@ import { askAI, errText } from './ai'
 import { Dialog, Flash, canSay, say, stopSay } from './ui'
 import type { P, Upd } from './ui'
 import PrayerWall from './Prayers'
+import { LionSays, lionStateFor } from './components/ui/Lion'
+import { lionNameOf, nextStep, xpFrom } from './features/lioness/growth'
+import { DailyGrowth, JourneySheet } from './features/lioness/Journey'
+import { useLionLife } from './features/lioness/life'
+import { homeMoment, line } from './features/lioness/voice'
+import { addD, iso, streak } from './lib'
+import { StepsCard, TodayHabits } from './features/steps/StepsCards'
+
+/** Anneau de progression (indicateurs du jour), dessiné en CSS. */
+function Ring({ p, c, children }: { p: number; c: string; children: React.ReactNode }) {
+  return <span className="ring" style={{ '--p': Math.max(0, Math.min(100, p)), '--c': c } as React.CSSProperties}><span>{children}</span></span>
+}
+
+/** La lionne en tête de l'accueil : elle parle selon le moment, montre sa jauge du jour, et ouvre son chemin quand on la touche. */
+function LionHero({ S, upd }: { S: State; upd: P['upd'] }) {
+  const [open, setOpen] = useState(false)
+  const now = new Date(), k = today(), y = iso(addD(now, -1))
+  const ids = new Set(S.habits.map(h => h.id))
+  const done = (S.checks[k] ?? []).filter(id => ids.has(id)).length
+  const past = Object.keys(S.checks).filter(d => d < k && (S.checks[d] ?? []).length).sort()
+  const last = past[past.length - 1]
+  const daysAway = last ? Math.round((Date.parse(k + 'T12:00:00') - Date.parse(last + 'T12:00:00')) / 864e5) : 0
+  const best = Math.max(0, ...S.habits.map(h => streak(S, h.id)))
+  const calm = (S.calm ?? []).includes(k)
+  const state = lionStateFor({ hour: now.getHours(), done, total: S.habits.length, missedYesterday: past.length > 0 && !(S.checks[y] ?? []).length, calm })
+  const moment = homeMoment({ hour: now.getHours(), done, total: S.habits.length, streak: best, calm, daysAway, firstDay: past.length === 0 && done === 0 && S.archives.length === 0 })
+  const life = useLionLife(moment === 'streak_risk' ? 'soft_encouragement' : state)
+  const g = nextStep(xpFrom(S)), name = lionNameOf(S)
+  return (
+    <>
+      <LionSays state={life.state} size={104} stage={g.stage} onOpen={() => { life.poke('love'); setOpen(true) }} label={'Voir le chemin de ' + name}>
+        {line(moment, k, { n: best, me: lionNameOf(S) })}
+      </LionSays>
+      <DailyGrowth S={S} upd={upd} onOpen={() => setOpen(true)} />
+      <JourneySheet S={S} upd={upd} open={open} onClose={() => setOpen(false)} />
+    </>
+  )
+}
 
 /** Texte lu à voix haute : le verset, puis sa référence prononcée (« Psaume 46, verset 6 »). */
 const readVerse = (v: Verse) => v[1] + ' ' + refSpoken(v[0])
 const nextVerse = (s: State) => { const c = s.verse && s.verse.d === today() ? s.verse.i : dayIdx(); s.verse = { d: today(), i: (c + 1) % vlist(s).length } }
 
-/** Encouragement de Believe AI, clairement distingué du texte biblique ; envoie uniquement le verset affiché, sur clic. */
+/** Encouragement du Compagnon Believe, clairement distingué du texte biblique ; envoie uniquement le verset affiché, sur clic. */
 function Encourage({ S, v }: { S: State; v: Verse }) {
   const [txt, setTxt] = useState(''), [busy, setBusy] = useState(false), [er, setEr] = useState(''), ac = useRef<AbortController | null>(null)
-  if (!S.consents.ai) return <p className="mut">Pour recevoir un encouragement écrit par Believe AI, donnez votre accord à l’IA dans la rubrique 3.</p>
+  if (!S.consents.ai) return <p className="mut">Pour recevoir un encouragement écrit par le Compagnon Believe, donnez votre accord à l’IA dans la rubrique 3.</p>
   const go = async () => {
     setBusy(true); setEr(''); ac.current = new AbortController()
     try {
@@ -24,10 +62,10 @@ function Encourage({ S, v }: { S: State; v: Verse }) {
   }
   return (
     <div style={{ marginTop: 10 }}>
-      <button className="btn alt" disabled={busy} onClick={go}>Encouragement de Believe AI</button>
-      {busy && <> <span className="mut" role="status">Believe AI écrit…</span> <button className="chip" onClick={() => ac.current?.abort()}>Annuler</button></>}
+      <button className="btn alt" disabled={busy} onClick={go}>Encouragement du Compagnon Believe</button>
+      {busy && <> <span className="mut" role="status">Le Compagnon Believe écrit…</span> <button className="chip" onClick={() => ac.current?.abort()}>Annuler</button></>}
       {er && <p className="ko" role="alert">{errText(er)}</p>}
-      {txt && <div className="ai"><span className="tag">Généré par IA, distinct du texte biblique</span><p>{txt}</p></div>}
+      {txt && <div className="ai"><span className="tag">Conseil du Compagnon, distinct du texte biblique</span><p>{txt}</p></div>}
     </div>
   )
 }
@@ -56,13 +94,17 @@ export default function Home({ S, upd, m, sub }: P) {
     <>
       <h1>{p ? 'Bonjour ' + p.name : 'Bienvenue'}</h1>
       <p className="mut">{p ? 'Prêt' + (p.g === 'F' ? 'e' : '') + ' pour aujourd’hui ?' : 'Renseignez votre profil pour recevoir des versets adaptés.'}</p>
+      <LionHero S={S} upd={upd} />
       <Flash m={m} />
       <div className="story" aria-label="Indicateurs du jour">
-        <a className="st" href="#/6"><span className="mut">Habitudes du jour</span><b>{dayPct(S, today())} %</b></a>
-        <div className="st"><span className="mut">Poids</span>{p ? <><b className="sens">{p.w} → {p.t} kg</b>{g !== null && <small className="sens mut">jauge {g} %</small>}</> : <b>—</b>}</div>
-        <a className="st" href="#/7"><span className="mut">Pas du jour</span><b>{S.steps[today()] ?? '—'}</b></a><a className="st" href="#/8"><span className="mut">Kcal et eau</span><b className="sens">{kc} kcal</b><small>{S.water[today()] ?? 0} ml</small></a><a className="st" href="#/9"><span className="mut">Priorité P1</span><b>{S.tasks.filter(x => !x.done && quad(x) === 1).length}</b></a>
+        <a className="st" href="#/6"><Ring p={dayPct(S, today())} c="var(--r1)"><b>{dayPct(S, today())} %</b></Ring><span className="mut">Habitudes du jour</span></a>
+        <div className="st"><Ring p={g ?? 0} c="var(--r2)">{p ? <b className="sens">{p.w}<small>kg</small></b> : <b>—</b>}</Ring><span className="mut">Poids{p ? <> → <span className="sens">{p.t} kg</span></> : ''}</span>{p && g !== null && <small className="sens mut">jauge {g} %</small>}</div>
+        <a className="st" href="#/7"><Ring p={Math.min(100, Math.round(((S.steps[today()] ?? 0) / 10000) * 100))} c="var(--r3)"><b>{S.steps[today()] ?? '—'}</b></Ring><span className="mut">Pas du jour</span></a><a className="st" href="#/8"><Ring p={Math.min(100, Math.round(((S.water[today()] ?? 0) / 2000) * 100))} c="var(--r4)"><b className="sens">{kc}<small>kcal</small></b></Ring><span className="mut">Kcal et eau</span><small>{S.water[today()] ?? 0} ml</small></a><a className="st" href="#/9"><Ring p={S.tasks.some(x => !x.done && quad(x) === 1) ? 100 : 0} c="var(--r5)"><b>{S.tasks.filter(x => !x.done && quad(x) === 1).length}</b></Ring><span className="mut">Priorité P1</span></a>
       </div>
+      <TodayHabits S={S} upd={upd} />
+      <StepsCard S={S} upd={upd} />
       <section className="verse" aria-label="Verset du jour">
+        <span className="verse-tag">Verset du jour</span>
         <p className="q">« {v[1]} »</p>
         <p className="mut">{v[0]}, {trLabel(v)}</p>
         <div className="row">

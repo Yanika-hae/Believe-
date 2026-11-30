@@ -46,9 +46,9 @@ export async function askPermission(): Promise<Perm> {
  * Affiche une notification du système ; renvoie true seulement si le navigateur l'a acceptée. Par le service worker quand il existe (obligatoire sur Android), sinon directement.
  * Le clic sur la notification ouvre la rubrique 9 (voir public/sw-notify.js).
  */
-export async function notify(title: string, body: string, tag: string): Promise<boolean> {
+export async function notify(title: string, body: string, tag: string, url = '/#/9'): Promise<boolean> {
   if (permission() !== 'granted') return false
-  const opt: NotificationOptions = { body, tag, icon: '/icon-192.png', badge: '/icon-192.png', lang: 'fr', data: { url: '/#/9' } }
+  const opt: NotificationOptions = { body, tag, icon: '/icon-192.png', badge: '/icon-192.png', lang: 'fr', data: { url } }
   try {
     const reg = await navigator.serviceWorker?.getRegistration()
     if (reg && typeof reg.showNotification === 'function') { await reg.showNotification(title, opt); return true }

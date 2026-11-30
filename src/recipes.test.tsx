@@ -43,7 +43,7 @@ describe('Rubrique 8 : image du plat des recettes (facultative, à la demande)',
     expect(screen.queryByText(/Pas d’image de plat générée dans cette version/)).toBeNull(); expect(screen.getByText(/Chaque recette peut recevoir, sur demande, une image du plat créée par l’IA/)).toBeTruthy()
   })
 
-  it('une image à la demande : seuls le titre et les ingrédients partent, elle s’affiche avec sa mention « Généré par IA » et son texte alternatif, puis « Retirer l’image » l’enlève', async () => {
+  it('une image à la demande : seuls le titre et les ingrédients partent, elle s’affiche avec sa mention « Conseil du Compagnon » et son texte alternatif, puis « Retirer l’image » l’enlève', async () => {
     const sv = server(); await open()
     const c = card('Salade de pois chiches'); fireEvent.click(within(c).getByRole('button', { name: 'Générer l’image du plat' }))
     expect(sv.calls).toEqual(['/api/ai', '/api/img']); expect(sv.imgs[0].body).toEqual({ title: 'Salade de pois chiches', ingredients: ['pois chiches', 'concombre'] }); expect(sv.imgs[0].init.method).toBe('POST')
@@ -51,7 +51,7 @@ describe('Rubrique 8 : image du plat des recettes (facultative, à la demande)',
     expect(within(card('Omelette aux courgettes')).getByRole('button', { name: 'Générer l’image du plat' })).toBeTruthy() // les autres recettes ne sont pas touchées
     await act(async () => { sv.imgs[0].ok(PNG) })
     const img = within(c).getByRole('img', { name: 'Illustration du plat générée par IA : Salade de pois chiches' }) as HTMLImageElement; expect(img.getAttribute('src')).toBe('data:image/png;base64,QUJD')
-    expect(within(c).getByText(/Généré par IA : illustration \(Google Gemini, filigrane invisible SynthID\)\. La recette réelle peut différer\./)).toBeTruthy(); expect(c.querySelector('[role="status"]')!.textContent).toBe('Image du plat créée.')
+    expect(within(c).getByText(/Conseil du Compagnon : illustration \(Google Gemini, filigrane invisible SynthID\)\. La recette réelle peut différer\./)).toBeTruthy(); expect(c.querySelector('[role="status"]')!.textContent).toBe('Image du plat créée.')
     expect(c.querySelector('figure')!.nextElementSibling!.tagName).toBe('H2'); expect(document.querySelectorAll('.dish')).toHaveLength(1)
     expect(stored().meals).toEqual([]); expect(JSON.stringify(stored())).not.toContain('QUJD') // l’image n’est jamais enregistrée
     fireEvent.click(within(c).getByRole('button', { name: 'Retirer l’image' })); expect(c.querySelector('.dish')).toBeNull(); expect(within(c).getByRole('button', { name: 'Générer l’image du plat' })).toBeTruthy(); expect(c.querySelector('[role="status"]')!.textContent).toBe('')

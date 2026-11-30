@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Believe</string>
+    <string name="title_activity_main">Believe</string>
+    <string name="package_name">app.believe.mobile</string>
+    <string name="custom_url_scheme">app.believe.mobile</string>
+</resources>

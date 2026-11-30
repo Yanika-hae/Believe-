@@ -13,7 +13,7 @@ const dayFr = (d: string) => { const x = new Date(d + 'T00:00:00'); return isNaN
 export const adviceRequest = (sub: Subject) =>
   'Je m’entraîne à improviser à voix haute. ' + sub.text + '\n\nDonne-moi un conseil bref et concret (cinq phrases au plus) : comment ouvrir, comment organiser mon propos en trois temps, comment conclure. N’écris pas le discours à ma place.'
 
-/** Conseil Believe AI sur demande : le texte exact est montré, et rien n'est envoyé sans accord ni clic. Le conseil n'est pas enregistré. */
+/** Conseil du Compagnon Believe sur demande : le texte exact est montré, et rien n'est envoyé sans accord ni clic. Le conseil n'est pas enregistré. */
 function Advice({ sub, S, upd }: Pick<P, 'S' | 'upd'> & { sub: Subject }) {
   const [open, setOpen] = useState(false), [wait, setWait] = useState(false), [out, setOut] = useState(''), [err, setErr] = useState('')
   const ctl = useRef<AbortController | null>(null)
@@ -28,12 +28,12 @@ function Advice({ sub, S, upd }: Pick<P, 'S' | 'upd'> & { sub: Subject }) {
   }
   return (
     <>
-      <button className="btn alt" aria-expanded={open} onClick={() => setOpen(!open)}>Conseil Believe AI</button>
+      <button className="btn alt" aria-expanded={open} onClick={() => setOpen(!open)}>Conseil du Compagnon Believe</button>
       {open && (
         <div className="ai" style={{ flexBasis: '100%' }}>
           {out
             ? <>
-              <span className="tag">Généré par IA</span>
+              <span className="tag">Conseil du Compagnon</span>
               <p>{out}</p>
               <p className="mut"><small>Conseil écrit par une IA, à adapter à votre façon de parler. Il n’est pas enregistré et disparaît quand vous changez de sujet.</small></p></>
             : <>
@@ -42,10 +42,10 @@ function Advice({ sub, S, upd }: Pick<P, 'S' | 'upd'> & { sub: Subject }) {
               <p className="mut"><small>Seul ce texte part : ni votre profil, ni vos enregistrements. Rien n’est envoyé tant que vous n’appuyez pas sur le bouton.</small></p>
               {err && <p className="ko" role="alert">{err}</p>}
               {wait
-                ? <div className="row"><span role="status">Believe AI écrit…</span><button className="btn alt" onClick={() => ctl.current?.abort()}>Arrêter d’attendre la réponse</button></div>
+                ? <div className="row"><span role="status">Le Compagnon Believe écrit…</span><button className="btn alt" onClick={() => ctl.current?.abort()}>Arrêter d’attendre la réponse</button></div>
                 : S.consents.ai
-                  ? <button className="btn" onClick={send}>Envoyer ce sujet à l’IA</button>
-                  : <button className="btn" onClick={() => upd(s => { s.consents.ai = true }, 'Accord enregistré : Believe AI.')}>Donner mon accord pour l’IA</button>}</>}
+                  ? <button className="btn" onClick={send}>Envoyer ce sujet au Compagnon</button>
+                  : <button className="btn" onClick={() => upd(s => { s.consents.ai = true }, 'Accord enregistré : Compagnon Believe.')}>Donner mon accord pour l’IA</button>}</>}
         </div>
       )}
     </>
@@ -92,7 +92,7 @@ export default function ImproTab({ S, upd, setM }: P) {
     <>
       <div className="card">
         <h2>Improvisation infinie</h2>
-        <p style={{ marginTop: 0 }}>À chaque fois, un sujet que vous n’avez pas encore reçu : {IMPRO_TOTAL.toLocaleString('fr-FR')} sujets différents sont possibles. Choisissez une durée, parlez à voix haute, puis écoutez-vous. Chaque sujet porte sa note de difficulté, et vous pouvez demander un conseil à Believe AI.</p>
+        <p style={{ marginTop: 0 }}>À chaque fois, un sujet que vous n’avez pas encore reçu : {IMPRO_TOTAL.toLocaleString('fr-FR')} sujets différents sont possibles. Choisissez une durée, parlez à voix haute, puis écoutez-vous. Chaque sujet porte sa note de difficulté, et vous pouvez demander un conseil au Compagnon Believe.</p>
         <button className="btn" onClick={() => { upd(s => { drawSubject(s) }) }}>{sub ? 'Nouveau sujet' : 'Obtenir un sujet'}</button>
         <p className="mut" style={{ marginBottom: 0 }}><small>Les 1 000 derniers sujets tirés sont mémorisés sur cet appareil et ne reviennent pas ; un thème n’est jamais repris dans les trois tirages suivants. Un sujet passé sans être terminé ne revient pas non plus.</small></p>
       </div>

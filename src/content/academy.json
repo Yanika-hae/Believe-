@@ -1,0 +1,1201 @@
+{
+  "elegance": [
+    {
+      "id": "fa2dfa34-304d-564d-bbd5-6cfd5e7d936c",
+      "category": "bienseance",
+      "title": "Saluer avec élégance",
+      "content": "Un salut réussi tient en trois gestes : regarder la personne, sourire, dire son prénom.\n• Levez-vous pour saluer quelqu’un qui arrive, si vous êtes assise.\n• Une poignée de main brève et franche, ni molle ni écrasante.\n• Répétez le prénom entendu : « Ravie de vous rencontrer, Claire. » Vous le retiendrez mieux.\nÀ retenir : la politesse est une attention, pas une performance.",
+      "daily_order": 1,
+      "is_premium": false,
+      "shop_tags": []
+    },
+    {
+      "id": "4e062e40-8708-59be-b1cc-9135281ad6c2",
+      "category": "soin_corps",
+      "title": "Une routine du soir en cinq minutes",
+      "content": "Le soir, la peau se répare : une routine courte et régulière suffit.\n• Démaquiller et nettoyer doucement, sans frotter.\n• Hydrater avec un soin adapté à votre peau.\n• Poser le téléphone un peu avant de dormir : le sommeil est le premier soin.\nÀ retenir : la régularité compte plus que le nombre de produits.",
+      "daily_order": 2,
+      "is_premium": false,
+      "shop_tags": [
+        "hydratation",
+        "cheveux"
+      ]
+    },
+    {
+      "id": "ac6632ff-ddb2-5e5e-8bae-fc366f75acf9",
+      "category": "maquillage",
+      "title": "Un teint frais en cinq minutes",
+      "content": "Le plus beau maquillage est celui qui laisse voir votre peau.\n• Peau propre et hydratée d’abord : un maquillage tient mal sur une peau qui tire.\n• Une protection solaire chaque matin, même en hiver.\n• Un correcteur seulement là où c’est utile (cernes, petites rougeurs), estompé du bout du doigt.\n• Une touche de blush sur le haut des pommettes, en souriant, pour la bonne mine.\nÀ retenir : moins de produit, mieux estompé.",
+      "daily_order": 3,
+      "is_premium": false,
+      "shop_tags": [
+        "teint",
+        "spf",
+        "hydratation"
+      ]
+    },
+    {
+      "id": "9b371a8f-927c-5b79-b29d-f0c7cd41649a",
+      "category": "art_table",
+      "title": "Dresser une table simple et soignée",
+      "content": "Une belle table n’exige pas de vaisselle précieuse, seulement de l’ordre.\n• Les fourchettes à gauche, les couteaux à droite, lame tournée vers l’assiette.\n• Les verres en haut à droite, du plus grand au plus petit.\n• La serviette pliée à gauche ou posée sur l’assiette.\nÀ retenir : on utilise les couverts de l’extérieur vers l’intérieur, au fil des plats.",
+      "daily_order": 4,
+      "is_premium": false,
+      "shop_tags": []
+    },
+    {
+      "id": "c6307c4c-fa15-573d-ac9d-82af5a9f50b8",
+      "category": "vestimentaire",
+      "title": "La règle des trois couleurs",
+      "content": "Une tenue harmonieuse se limite souvent à trois couleurs.\n• Une couleur de base neutre (marine, beige, gris, noir).\n• Une couleur secondaire qui l’accompagne.\n• Une touche d’accent, en petite surface : un foulard, un sac, un bijou.\nÀ retenir : les matières et les coupes comptent autant que les couleurs.",
+      "daily_order": 5,
+      "is_premium": false,
+      "shop_tags": []
+    },
+    {
+      "id": "90c3da9a-5e03-5a8f-80ab-543667e1765e",
+      "category": "bienseance",
+      "title": "L’art de la conversation : écouter d’abord",
+      "content": "Une conversation élégante commence par l’écoute.\n• Posez des questions ouvertes : « Qu’est-ce qui vous a amenée ici ? »\n• Laissez l’autre finir ses phrases, même si vous avez hâte de répondre.\n• Évitez de parler de vous plus que de l’autre.\nÀ retenir : on se souvient de qui nous a écoutés.",
+      "daily_order": 6,
+      "is_premium": false,
+      "shop_tags": []
+    },
+    {
+      "id": "af605a13-40c5-5a77-aa7f-1182162d2eae",
+      "category": "soin_corps",
+      "title": "Prendre soin de ses cheveux selon leur texture",
+      "content": "Chaque texture a ses besoins.\n• Cheveux bouclés et crépus : hydratation et nutrition, peu de shampoing, démêlage sur cheveux humides.\n• Cheveux fins : soins légers, rinçage soigné, pas d’excès d’huile.\n• Pour tous : limiter la chaleur et protéger les longueurs la nuit (taie en satin, foulard).\nÀ retenir : observez vos cheveux, ils vous disent ce dont ils ont besoin.",
+      "daily_order": 7,
+      "is_premium": false,
+      "shop_tags": [
+        "hydratation",
+        "cheveux"
+      ]
+    },
+    {
+      "id": "eb688c9b-a099-578f-abd0-5c124b7503b0",
+      "category": "maquillage",
+      "title": "Le regard : mascara et sourcils",
+      "content": "Des sourcils soignés encadrent tout le visage.\n• Brossez les sourcils vers le haut, puis comblez seulement les trous par petits traits.\n• Le mascara : de la racine vers la pointe, en zigzag, une ou deux couches.\n• Un trait fin au ras des cils supérieurs suffit pour la journée.\nÀ retenir : un regard net plutôt que chargé.",
+      "daily_order": 8,
+      "is_premium": false,
+      "shop_tags": [
+        "yeux"
+      ]
+    },
+    {
+      "id": "8a98e539-c7ab-55b6-ac83-9bd19666e363",
+      "category": "art_table",
+      "title": "Tenir ses couverts et poser sa serviette",
+      "content": "Les gestes à table se remarquent sans qu’on y pense.\n• Pendant une pause, posez les couverts croisés sur l’assiette ; à la fin, parallèles.\n• Portez la fourchette à la bouche, et non la bouche vers l’assiette.\n• En quittant la table, laissez la serviette dépliée à gauche de l’assiette.\nÀ retenir : la discrétion est la meilleure des manières.",
+      "daily_order": 9,
+      "is_premium": false,
+      "shop_tags": []
+    },
+    {
+      "id": "e7675125-4906-58c7-8190-4429cfb187fd",
+      "category": "vestimentaire",
+      "title": "Nouer une écharpe : le nœud parisien",
+      "content": "Un nœud simple, chic et chaud.\n• Pliez l’écharpe en deux dans la longueur.\n• Posez-la autour du cou, la boucle d’un côté, les deux pans de l’autre.\n• Glissez les deux pans dans la boucle, puis ajustez sans serrer.\nÀ retenir : une matière naturelle (laine, cachemire, soie) tombe mieux et dure plus longtemps.",
+      "daily_order": 10,
+      "is_premium": false,
+      "shop_tags": []
+    },
+    {
+      "id": "11146a64-2b66-5b89-b8d8-df7618ef3bdc",
+      "category": "bienseance",
+      "title": "Remercier par écrit",
+      "content": "Un mot de remerciement écrit laisse une trace durable.\n• Envoyez-le dans les deux jours qui suivent l’attention reçue.\n• Soyez précise : nommez le cadeau ou le moment partagé.\n• Trois phrases suffisent : merci, ce que cela vous a apporté, un vœu pour la personne.\nÀ retenir : la gratitude exprimée nourrit les relations.",
+      "daily_order": 11,
+      "is_premium": false,
+      "shop_tags": []
+    },
+    {
+      "id": "c7bb8b14-c2f4-5a00-84d1-6aef4e1c450e",
+      "category": "soin_corps",
+      "title": "L’hydratation commence dans le verre d’eau",
+      "content": "La peau, l’énergie et la concentration dépendent de l’eau.\n• Gardez une bouteille ou un verre à portée de main.\n• Buvez un verre au réveil et un à chaque repas.\n• Les tisanes et les fruits riches en eau comptent aussi.\nÀ retenir : prendre soin de soi passe par des gestes simples et répétés.",
+      "daily_order": 12,
+      "is_premium": false,
+      "shop_tags": [
+        "hydratation",
+        "cheveux"
+      ]
+    },
+    {
+      "id": "86631cdf-66ba-5d76-b8e8-9103c127ea65",
+      "category": "maquillage",
+      "title": "Les lèvres : nude, rose ou rouge",
+      "content": "Choisissez la couleur selon le moment, pas selon la mode.\n• Le jour, un nude ou un rose proche de vos lèvres.\n• Un rouge le soir ou pour une occasion : il se suffit à lui-même, gardez des yeux légers.\n• Exfoliez doucement et hydratez avant : le rouge souligne chaque petite peau.\nÀ retenir : un seul point fort par visage.",
+      "daily_order": 13,
+      "is_premium": false,
+      "shop_tags": [
+        "levres"
+      ]
+    },
+    {
+      "id": "36bb8973-be03-5da1-a888-54fce1d18aec",
+      "category": "art_table",
+      "title": "Recevoir chez soi sans stress",
+      "content": "Recevoir, c’est d’abord accueillir.\n• Préparez à l’avance un plat simple, que vous maîtrisez.\n• Mettez la table la veille si possible.\n• Accueillez vos invités vous-même, avec quelque chose à boire dès leur arrivée.\nÀ retenir : vos invités se souviendront de votre présence, pas de la perfection du repas.",
+      "daily_order": 14,
+      "is_premium": false,
+      "shop_tags": []
+    },
+    {
+      "id": "9fe061d1-2555-5742-947f-2b387df17d3d",
+      "category": "vestimentaire",
+      "title": "Bâtir une garde-robe capsule",
+      "content": "Moins de pièces, mieux choisies, toutes assorties.\n• Choisissez deux ou trois couleurs de base qui vont ensemble.\n• Privilégiez des coupes intemporelles et des matières de qualité.\n• Avant chaque achat, demandez-vous avec combien de pièces il s’accorde.\nÀ retenir : une garde-robe pensée simplifie les matins et respecte le budget.",
+      "daily_order": 15,
+      "is_premium": false,
+      "shop_tags": []
+    },
+    {
+      "id": "3062a10d-2687-5678-b1e3-9d4278dcf965",
+      "category": "soin_corps",
+      "title": "Le rituel de la douche",
+      "content": "Prendre soin de son corps, c’est aussi le respecter.\n• Une eau tiède plutôt que brûlante, qui dessèche la peau.\n• Un gommage doux une fois par semaine, en mouvements circulaires.\n• Hydratez sur une peau encore légèrement humide : la crème pénètre mieux.\nÀ retenir : cinq minutes de soin, et la peau vous remercie toute la journée.",
+      "daily_order": 16,
+      "is_premium": false,
+      "shop_tags": [
+        "corps",
+        "hydratation"
+      ]
+    },
+    {
+      "id": "1cab2f72-754b-5a78-b333-421b52ba9c60",
+      "category": "maquillage",
+      "title": "Démaquiller avec douceur",
+      "content": "Le démaquillage fait partie du maquillage.\n• Chaque soir, sans exception, même fatiguée.\n• Une huile ou un baume démaquillant fond le maquillage, puis un nettoyant doux.\n• Tamponnez les yeux sans frotter, avec un coton imbibé posé quelques secondes.\nÀ retenir : une peau qui respire la nuit est plus belle le matin.",
+      "daily_order": 17,
+      "is_premium": false,
+      "shop_tags": [
+        "demaquillage"
+      ]
+    },
+    {
+      "id": "44b9eea6-1ddd-54d8-ab1a-a3035fb3a177",
+      "category": "soin_corps",
+      "title": "Des mains et des ongles soignés",
+      "content": "On regarde vos mains quand vous parlez, servez ou signez.\n• Une crème pour les mains après chaque lavage, surtout en hiver.\n• Des ongles courts, nets et limés valent mieux qu’un vernis écaillé.\n• Repoussez les cuticules après la douche, sans les couper.\nÀ retenir : des mains soignées disent votre attention aux détails.",
+      "daily_order": 18,
+      "is_premium": false,
+      "shop_tags": [
+        "mains",
+        "ongles"
+      ]
+    },
+    {
+      "id": "231dd686-02eb-5472-8b85-ead08780650a",
+      "category": "maquillage",
+      "title": "Pinceaux et hygiène",
+      "content": "Des outils propres, une peau plus nette.\n• Lavez vos pinceaux chaque semaine à l’eau tiède et au savon doux, séchage à plat.\n• Remplacez le mascara tous les trois mois.\n• Ne prêtez ni mascara ni crayon pour les yeux.\nÀ retenir : l’hygiène est la première élégance.",
+      "daily_order": 19,
+      "is_premium": true,
+      "shop_tags": [
+        "pinceaux"
+      ]
+    },
+    {
+      "id": "5aa1a7cb-456e-5cdd-8651-35b97d34bd18",
+      "category": "soin_corps",
+      "title": "Le parfum, une signature discrète",
+      "content": "Un parfum se découvre, il ne s’impose pas.\n• Deux vaporisations suffisent : le cou ou les poignets, sans frotter.\n• Au travail et à table, préférez un parfum léger.\n• Un parfum se garde à l’abri de la lumière et de la chaleur.\nÀ retenir : on doit sentir votre parfum en vous saluant, pas en entrant dans la pièce.",
+      "daily_order": 20,
+      "is_premium": true,
+      "shop_tags": [
+        "parfum"
+      ]
+    },
+    {
+      "id": "87748446-c33b-55b0-bbc8-b4417a313668",
+      "category": "maquillage",
+      "title": "Maquillage pour un entretien ou une réunion",
+      "content": "L’objectif : avoir l’air reposée et sûre de vous.\n• Teint unifié, sourcils dessinés, mascara, lèvres d’une couleur douce.\n• Évitez les paillettes et les couleurs vives sur les yeux.\n• Un poudrage léger sur la zone T évite les brillances sous les lumières.\nÀ retenir : on doit retenir vos idées, pas votre maquillage.",
+      "daily_order": 21,
+      "is_premium": true,
+      "shop_tags": [
+        "teint",
+        "yeux",
+        "levres"
+      ]
+    },
+    {
+      "id": "21ff4862-d0bf-50dc-b4d3-f8065ad824d0",
+      "category": "soin_corps",
+      "title": "Bouger chaque jour pour son corps",
+      "content": "Le corps est un don dont on prend soin.\n• Marchez : 30 minutes par jour entretiennent le cœur, le moral et le sommeil.\n• Étirez-vous le matin, deux minutes suffisent.\n• Buvez de l’eau régulièrement : une grande bouteille sur le bureau aide.\nÀ retenir : la régularité compte plus que l’intensité.",
+      "daily_order": 22,
+      "is_premium": false,
+      "shop_tags": [
+        "corps"
+      ]
+    }
+  ],
+  "languages": [
+    {
+      "id": "a2ae4f0d-0fc5-55b5-93ce-9c906173c61d",
+      "language_code": "en",
+      "cefr_level": "A1",
+      "title": "Se présenter",
+      "is_premium": false,
+      "audio_url": null,
+      "content_json": {
+        "intro": "Les premières phrases pour dire bonjour et faire connaissance en anglais."
+      },
+      "words": [
+        {
+          "id": "79a2faf4-af3c-5e09-a4db-17517539089a",
+          "term": "Hello",
+          "translation": "Bonjour",
+          "phonetic": "/həˈləʊ/",
+          "context_sentence": "Hello, I am Marie."
+        },
+        {
+          "id": "207e33cf-a76d-534a-8028-c72d5ada6435",
+          "term": "Thank you",
+          "translation": "Merci",
+          "phonetic": "/ˈθæŋk juː/",
+          "context_sentence": "Thank you for your help."
+        },
+        {
+          "id": "f04d0c51-0d6e-5858-ab1a-2ea43bab585a",
+          "term": "Please",
+          "translation": "S’il vous plaît",
+          "phonetic": "/pliːz/",
+          "context_sentence": "A glass of water, please."
+        },
+        {
+          "id": "06be69a8-99e3-5682-871d-536bc6be73cc",
+          "term": "Goodbye",
+          "translation": "Au revoir",
+          "phonetic": "/ɡʊdˈbaɪ/",
+          "context_sentence": "Goodbye, see you tomorrow."
+        },
+        {
+          "id": "eed1ca66-22a5-5dfc-82d1-91eab23b6b4e",
+          "term": "My name is",
+          "translation": "Je m’appelle",
+          "phonetic": null,
+          "context_sentence": "My name is Grace."
+        },
+        {
+          "id": "4229bc4c-9a51-5212-bcf8-a8f21e0af1f7",
+          "term": "Nice to meet you",
+          "translation": "Ravie de vous rencontrer",
+          "phonetic": null,
+          "context_sentence": "Nice to meet you, John."
+        },
+        {
+          "id": "c5135a92-3b81-5dbb-9a00-9c5e288b9305",
+          "term": "How are you?",
+          "translation": "Comment allez-vous ?",
+          "phonetic": null,
+          "context_sentence": "Hello Anna, how are you?"
+        },
+        {
+          "id": "a061c62e-55ef-5a40-95e0-968c7acfd479",
+          "term": "I'm fine",
+          "translation": "Je vais bien",
+          "phonetic": null,
+          "context_sentence": "I'm fine, thank you."
+        }
+      ]
+    },
+    {
+      "id": "fc5ff45a-4659-5ca0-823e-284e2532a0be",
+      "language_code": "en",
+      "cefr_level": "A1",
+      "title": "Au café",
+      "is_premium": false,
+      "audio_url": null,
+      "content_json": {
+        "intro": "Commander une boisson et demander l’addition avec assurance."
+      },
+      "words": [
+        {
+          "id": "a02640ff-09fd-5072-9136-f3641f408259",
+          "term": "Coffee",
+          "translation": "Café",
+          "phonetic": "/ˈkɒfi/",
+          "context_sentence": "A coffee, please."
+        },
+        {
+          "id": "6c5328e0-97c3-5ca4-9ae3-37390d65d239",
+          "term": "Tea",
+          "translation": "Thé",
+          "phonetic": "/tiː/",
+          "context_sentence": "I would like a tea."
+        },
+        {
+          "id": "75e9da6e-6666-5cf6-aa5b-67fb4e4fda63",
+          "term": "Water",
+          "translation": "Eau",
+          "phonetic": "/ˈwɔːtə/",
+          "context_sentence": "Can I have some water?"
+        },
+        {
+          "id": "260ff6a9-a0d1-5c14-9373-c576af526d68",
+          "term": "The bill",
+          "translation": "L’addition",
+          "phonetic": null,
+          "context_sentence": "Can I have the bill, please?"
+        },
+        {
+          "id": "613c1473-df1f-53ca-b0ea-b5063ab64822",
+          "term": "How much is it?",
+          "translation": "Combien ça coûte ?",
+          "phonetic": null,
+          "context_sentence": "How much is it?"
+        },
+        {
+          "id": "548a06d8-9875-5e1b-a491-6067c2054eed",
+          "term": "I would like",
+          "translation": "Je voudrais",
+          "phonetic": null,
+          "context_sentence": "I would like a croissant."
+        }
+      ]
+    },
+    {
+      "id": "057b7759-ab3b-55a0-88fa-b6fdf0907ba7",
+      "language_code": "en",
+      "cefr_level": "A2",
+      "title": "Raconter sa journée",
+      "is_premium": true,
+      "audio_url": null,
+      "content_json": {
+        "intro": "Parler de ses activités avec le passé simple anglais (prétérit)."
+      },
+      "words": [
+        {
+          "id": "8fb71e4f-ac45-5b12-9210-e77140f15e49",
+          "term": "Yesterday",
+          "translation": "Hier",
+          "phonetic": "/ˈjestədeɪ/",
+          "context_sentence": "Yesterday I went to the gym."
+        },
+        {
+          "id": "1e9bdc71-cea0-56c3-a848-6bfcc792f277",
+          "term": "Morning",
+          "translation": "Matin",
+          "phonetic": "/ˈmɔːnɪŋ/",
+          "context_sentence": "This morning I prayed."
+        },
+        {
+          "id": "e24ba255-b417-534d-a0d4-e9d7903690ca",
+          "term": "I worked",
+          "translation": "J’ai travaillé",
+          "phonetic": null,
+          "context_sentence": "I worked from home."
+        },
+        {
+          "id": "36eef244-b3e8-5b55-b0f3-ee5dfc9502e1",
+          "term": "I went",
+          "translation": "Je suis allée",
+          "phonetic": null,
+          "context_sentence": "I went to church on Sunday."
+        },
+        {
+          "id": "d470e74c-4f47-5139-aca2-76021a147021",
+          "term": "Then",
+          "translation": "Ensuite",
+          "phonetic": "/ðen/",
+          "context_sentence": "Then I read a book."
+        },
+        {
+          "id": "5d50bcd2-b5b7-556f-8898-a523ccb42857",
+          "term": "Tired",
+          "translation": "Fatiguée",
+          "phonetic": "/ˈtaɪəd/",
+          "context_sentence": "I was tired but happy."
+        }
+      ]
+    },
+    {
+      "id": "fce0da80-86fb-5502-ae5f-d09324af4d36",
+      "language_code": "fr",
+      "cefr_level": "A1",
+      "title": "Introducing yourself",
+      "is_premium": false,
+      "audio_url": null,
+      "content_json": {
+        "intro": "Your first French phrases to greet people and get acquainted."
+      },
+      "words": [
+        {
+          "id": "5c06da31-60ad-5eac-9312-e28bee9f3bad",
+          "term": "Bonjour",
+          "translation": "Hello",
+          "phonetic": "/bɔ̃.ʒuʁ/",
+          "context_sentence": "Bonjour, je suis Marie."
+        },
+        {
+          "id": "ab65a748-69eb-547e-a8c0-dd62fd2b0537",
+          "term": "Merci",
+          "translation": "Thank you",
+          "phonetic": "/mɛʁ.si/",
+          "context_sentence": "Merci pour votre aide."
+        },
+        {
+          "id": "0d190a4c-dc1f-5231-88d8-84009204a751",
+          "term": "S’il vous plaît",
+          "translation": "Please",
+          "phonetic": "/sil vu plɛ/",
+          "context_sentence": "Un verre d’eau, s’il vous plaît."
+        },
+        {
+          "id": "46ad36ea-2346-5aca-bd8e-6b86f14d4a20",
+          "term": "Au revoir",
+          "translation": "Goodbye",
+          "phonetic": "/o ʁə.vwaʁ/",
+          "context_sentence": "Au revoir, à demain."
+        },
+        {
+          "id": "406ad29b-58f9-570c-a441-36eae7f51dcd",
+          "term": "Je m’appelle",
+          "translation": "My name is",
+          "phonetic": "/ʒə ma.pɛl/",
+          "context_sentence": "Je m’appelle Grace."
+        },
+        {
+          "id": "31617e06-0873-556b-b206-dbafe125c67c",
+          "term": "Enchantée",
+          "translation": "Nice to meet you",
+          "phonetic": "/ɑ̃.ʃɑ̃.te/",
+          "context_sentence": "Enchantée, Jean."
+        },
+        {
+          "id": "efce7916-e779-5e6b-bd03-76c83aee8be1",
+          "term": "Comment allez-vous ?",
+          "translation": "How are you?",
+          "phonetic": null,
+          "context_sentence": "Bonjour Anna, comment allez-vous ?"
+        },
+        {
+          "id": "d31b493f-07fa-5310-90e0-09b90bc05e50",
+          "term": "Je vais bien",
+          "translation": "I'm fine",
+          "phonetic": null,
+          "context_sentence": "Je vais bien, merci."
+        }
+      ]
+    },
+    {
+      "id": "f99e1e44-12e8-5488-aeed-958943ce0ec8",
+      "language_code": "fr",
+      "cefr_level": "A1",
+      "title": "At the café",
+      "is_premium": false,
+      "audio_url": null,
+      "content_json": {
+        "intro": "Order a drink and ask for the bill with confidence."
+      },
+      "words": [
+        {
+          "id": "0322b822-e972-5bda-8d80-47e68e6dbebd",
+          "term": "Un café",
+          "translation": "A coffee",
+          "phonetic": "/œ̃ ka.fe/",
+          "context_sentence": "Un café, s’il vous plaît."
+        },
+        {
+          "id": "01bbfb86-b366-594b-bc2e-578d0658b4e6",
+          "term": "Un thé",
+          "translation": "A tea",
+          "phonetic": "/œ̃ te/",
+          "context_sentence": "Je voudrais un thé."
+        },
+        {
+          "id": "614365ef-600b-56c0-88f0-c2af00a12f75",
+          "term": "De l’eau",
+          "translation": "Some water",
+          "phonetic": "/də lo/",
+          "context_sentence": "Je peux avoir de l’eau ?"
+        },
+        {
+          "id": "ec022114-8f36-595b-a58e-a4d50d4db60f",
+          "term": "L’addition",
+          "translation": "The bill",
+          "phonetic": "/la.di.sjɔ̃/",
+          "context_sentence": "L’addition, s’il vous plaît."
+        },
+        {
+          "id": "896ff0b5-23a4-5dd5-baeb-2c1a022763e5",
+          "term": "Combien ?",
+          "translation": "How much?",
+          "phonetic": "/kɔ̃.bjɛ̃/",
+          "context_sentence": "Combien ça coûte ?"
+        },
+        {
+          "id": "8d571ae7-3476-5902-bc4e-bcc7c4081e1e",
+          "term": "Je voudrais",
+          "translation": "I would like",
+          "phonetic": "/ʒə vu.dʁɛ/",
+          "context_sentence": "Je voudrais un croissant."
+        }
+      ]
+    },
+    {
+      "id": "09753ae2-d36c-55fb-b5c8-14133f928f25",
+      "language_code": "fr",
+      "cefr_level": "A2",
+      "title": "Telling your day",
+      "is_premium": true,
+      "audio_url": null,
+      "content_json": {
+        "intro": "Talk about your activities with the French past tense (passé composé)."
+      },
+      "words": [
+        {
+          "id": "79caa699-5d4f-5b41-8287-e6050e11fb20",
+          "term": "Hier",
+          "translation": "Yesterday",
+          "phonetic": "/jɛʁ/",
+          "context_sentence": "Hier, je suis allée à la salle de sport."
+        },
+        {
+          "id": "d323beb6-2422-5a82-aaa9-3bc41ac6c1bf",
+          "term": "Le matin",
+          "translation": "In the morning",
+          "phonetic": "/lə ma.tɛ̃/",
+          "context_sentence": "Le matin, je prie."
+        },
+        {
+          "id": "ec81ee14-ca0d-5e43-b0a7-9335b7fa725d",
+          "term": "J’ai travaillé",
+          "translation": "I worked",
+          "phonetic": "/ʒe tʁa.va.je/",
+          "context_sentence": "J’ai travaillé à la maison."
+        },
+        {
+          "id": "d48818a6-7eaa-542b-94d2-4a3eedad65b8",
+          "term": "Je suis allée",
+          "translation": "I went",
+          "phonetic": null,
+          "context_sentence": "Je suis allée à l’église dimanche."
+        },
+        {
+          "id": "0e4e77df-f2a5-5561-8738-bb1565a4dc02",
+          "term": "Ensuite",
+          "translation": "Then",
+          "phonetic": "/ɑ̃.sɥit/",
+          "context_sentence": "Ensuite, j’ai lu un livre."
+        },
+        {
+          "id": "7363c50c-070d-5377-bfd7-af04b7668066",
+          "term": "Fatiguée",
+          "translation": "Tired",
+          "phonetic": "/fa.ti.ɡe/",
+          "context_sentence": "J’étais fatiguée mais heureuse."
+        }
+      ]
+    }
+  ],
+  "books": [
+    {
+      "id": "8dfeadcd-7eeb-529c-ab4a-ab515892edcc",
+      "title": "L’Imitation de Jésus-Christ",
+      "author": "Thomas a Kempis (attribuée), XVe siècle",
+      "is_premium": true,
+      "summary": "Un classique de la spiritualité chrétienne, en quatre livres, qui invite à une vie intérieure simple, humble et tournée vers le Christ.",
+      "key_points": [
+        "La vraie grandeur se trouve dans l’humilité, et non dans le savoir ou l’apparence.",
+        "La vie intérieure se nourrit du silence, de la prière et du détachement des choses passagères.",
+        "Les épreuves peuvent devenir un chemin de croissance lorsqu’on les vit avec confiance."
+      ],
+      "takeaways": [
+        "Prendre chaque jour un moment de silence intérieur.",
+        "Préférer servir plutôt qu’être remarquée."
+      ],
+      "debate_topics": [
+        "Le détachement prôné par le livre est-il compatible avec l’ambition professionnelle d’aujourd’hui ?"
+      ],
+      "current_events_link": "À l’heure des notifications permanentes, le livre résonne comme un plaidoyer pour l’attention et le silence.",
+      "quotes": [
+        {
+          "text": "Vanité des vanités, et tout est vanité, hors aimer Dieu et le servir lui seul.",
+          "source": "Livre I, chapitre 1 (trad. Lamennais)"
+        },
+        {
+          "text": "Aimez à vivre inconnu et à n’être compté pour rien.",
+          "source": "Livre I, chapitre 2 (trad. Lamennais)"
+        }
+      ],
+      "domain": "Spiritualité"
+    },
+    {
+      "id": "32c61962-a124-5b97-a232-d45f4952d325",
+      "title": "Lettres à un jeune poète",
+      "author": "Rainer Maria Rilke, 1929 (posthume)",
+      "is_premium": true,
+      "summary": "Dix lettres adressées à un jeune homme qui doutait de sa vocation : un appel à la patience, à la solitude féconde et à l’écoute de soi.",
+      "key_points": [
+        "Chercher en soi-même la nécessité de ce que l’on veut accomplir.",
+        "Accepter la solitude comme un espace où l’on grandit.",
+        "Être patient avec ce qui n’est pas encore résolu, et apprendre à aimer les questions elles-mêmes."
+      ],
+      "takeaways": [
+        "Avant de se lancer, se demander : est-ce que je le ferais même sans être vue ?",
+        "Laisser du temps au temps dans ses projets."
+      ],
+      "debate_topics": [
+        "Faut-il toujours suivre sa vocation, même au prix de la sécurité ?"
+      ],
+      "current_events_link": "Une lecture précieuse face à la pression de réussir vite et de tout montrer en ligne.",
+      "quotes": [
+        {
+          "text": "Entrez en vous-même.",
+          "source": "Lettre du 17 février 1903"
+        },
+        {
+          "text": "Soyez patient envers tout ce qui n’est pas résolu dans votre cœur, et essayez d’aimer les questions elles-mêmes.",
+          "source": "Lettre du 16 juillet 1903 (traduction Believe)"
+        }
+      ],
+      "domain": "Arts et création"
+    },
+    {
+      "title": "Pensées pour moi-même",
+      "author": "Marc Aurèle, IIe siècle",
+      "summary": "Le carnet personnel d’un empereur romain qui s’exhorte chaque jour à la maîtrise de soi, à la justice et au service des autres. Un classique de la sagesse stoïcienne, très lu aujourd’hui par les dirigeants.",
+      "key_points": [
+        "Distinguer ce qui dépend de nous (nos jugements, nos actes) de ce qui n’en dépend pas.",
+        "Le pouvoir est un service : travailler pour le bien commun.",
+        "Chaque matin, se préparer à rencontrer des personnes difficiles, et rester bienveillant."
+      ],
+      "takeaways": [
+        "Agir avec calme plutôt que réagir sous le coup de l’émotion.",
+        "Se relire chaque soir : qu’ai-je bien fait, que puis-je améliorer ?"
+      ],
+      "debate_topics": [
+        "Peut-on rester serein face à l’injustice sans devenir indifférent ?",
+        "La maîtrise de soi est-elle compatible avec la spontanéité ?"
+      ],
+      "current_events_link": "La « résilience » et la gestion du stress au travail reprennent souvent, sans le dire, des idées stoïciennes.",
+      "is_premium": true,
+      "quotes": [
+        {
+          "text": "Ce qui n’est pas utile à l’essaim n’est pas utile non plus à l’abeille.",
+          "source": "Pensées, VI, 54"
+        },
+        {
+          "text": "La meilleure façon de se venger est de ne pas ressembler à celui qui nous a fait du tort.",
+          "source": "Pensées, VI, 6"
+        },
+        {
+          "text": "Le monde n’est que changement ; la vie, qu’opinion.",
+          "source": "Pensées, IV, 3"
+        }
+      ],
+      "id": "1f7c6532-5e4e-5891-b81c-0c624a49b9a0",
+      "domain": "Philosophie"
+    },
+    {
+      "title": "L’Art de la guerre",
+      "author": "Sun Tzu, Ve siècle av. J.-C.",
+      "summary": "Un traité chinois de stratégie, lu aujourd’hui en école de commerce : préparer, connaître son terrain, éviter les conflits inutiles et gagner par l’intelligence plutôt que par la force.",
+      "key_points": [
+        "La victoire se prépare avant la bataille : information, organisation, moral.",
+        "Le meilleur succès est celui obtenu sans affrontement.",
+        "S’adapter au terrain comme l’eau épouse la forme du sol."
+      ],
+      "takeaways": [
+        "Avant un projet ou une négociation : connaître le marché, ses forces et ses limites.",
+        "Choisir ses combats : tous ne méritent pas votre énergie."
+      ],
+      "debate_topics": [
+        "Les règles de la guerre peuvent-elles s’appliquer à l’entreprise sans perdre l’éthique ?",
+        "Éviter le conflit, est-ce de la sagesse ou de la fuite ?"
+      ],
+      "current_events_link": "Négociation commerciale, lancement d’un produit face à la concurrence : la préparation reste le premier avantage.",
+      "is_premium": true,
+      "quotes": [
+        {
+          "text": "Connais l’adversaire et surtout connais-toi toi-même, et tu seras invincible.",
+          "source": "Chapitre III (traduction libre)"
+        },
+        {
+          "text": "L’art suprême de la guerre consiste à soumettre l’ennemi sans combat.",
+          "source": "Chapitre III (traduction libre)"
+        }
+      ],
+      "id": "d77aeaa8-3ab1-5105-98a2-6aa77eae4c56",
+      "domain": "Stratégie et management"
+    },
+    {
+      "title": "Le livre des Proverbes",
+      "author": "Bible, tradition de Salomon",
+      "summary": "Des maximes courtes sur la sagesse, le travail, la parole, l’argent et les relations, qui se terminent par le portrait de la femme vertueuse : forte, entreprenante, généreuse et respectée.",
+      "key_points": [
+        "La sagesse commence par la crainte de Dieu et se vit dans les choix concrets.",
+        "La parole a le pouvoir de construire ou de détruire.",
+        "Le portrait de la femme vertueuse (chapitre 31) : elle gère, achète, vend, prend soin des siens et des pauvres."
+      ],
+      "takeaways": [
+        "Lire un chapitre par jour : il y en a 31, un par jour du mois.",
+        "Travail, intégrité et générosité vont ensemble."
+      ],
+      "debate_topics": [
+        "Que veut dire « vertueuse » aujourd’hui pour une femme qui entreprend ?",
+        "La prudence avec l’argent est-elle un manque de foi ou une sagesse ?"
+      ],
+      "current_events_link": "Entrepreneuriat féminin, éthique des affaires et générosité : le chapitre 31 décrit une femme d’affaires accomplie il y a près de 3 000 ans.",
+      "is_premium": true,
+      "quotes": [
+        {
+          "text": "Elle est revêtue de force et de gloire, et elle se rit de l’avenir.",
+          "source": "Proverbes 31, 25 (Segond 1910)"
+        },
+        {
+          "text": "Elle ouvre la bouche avec sagesse, et des instructions aimables sont sur sa langue.",
+          "source": "Proverbes 31, 26 (Segond 1910)"
+        },
+        {
+          "text": "Recommande à l’Éternel tes œuvres, et tes projets réussiront.",
+          "source": "Proverbes 16, 3 (Segond 1910)"
+        }
+      ],
+      "id": "8e6ed56d-174a-5fb9-a906-e3dad19cf734",
+      "domain": "Spiritualité"
+    },
+    {
+      "title": "Orgueil et Préjugés",
+      "author": "Jane Austen, 1813",
+      "summary": "Elizabeth Bennet et Mr Darcy apprennent, à travers malentendus et premières impressions, à dépasser leur orgueil et leurs préjugés. Une comédie fine sur le caractère, le mariage et la liberté de jugement.",
+      "key_points": [
+        "Les premières impressions trompent : il faut du temps pour connaître quelqu’un.",
+        "Elizabeth refuse un mariage d’intérêt : elle choisit selon ses valeurs.",
+        "Reconnaître ses torts fait grandir les deux héros."
+      ],
+      "takeaways": [
+        "Avant de juger, écouter l’autre version de l’histoire.",
+        "L’humilité rend possible la réconciliation."
+      ],
+      "debate_topics": [
+        "Le mariage d’amour contre le mariage de raison : le débat est-il dépassé ?",
+        "Les réseaux sociaux renforcent-ils nos « premières impressions » ?"
+      ],
+      "current_events_link": "À l’heure des profils en ligne, juger sur une image est plus facile que jamais : le roman reste d’actualité.",
+      "is_premium": true,
+      "quotes": [
+        {
+          "text": "C’est une vérité universellement reconnue qu’un homme célibataire pourvu d’une belle fortune doit être en quête d’une épouse.",
+          "source": "Chapitre 1 (traduction Believe)"
+        },
+        {
+          "text": "Je lui pardonnerais volontiers son orgueil, s’il n’avait pas blessé le mien.",
+          "source": "Elizabeth Bennet, chapitre 5 (traduction Believe)"
+        }
+      ],
+      "id": "f6b3f582-d6da-5503-a5e5-e38207d525bd",
+      "domain": "Littérature"
+    },
+    {
+      "title": "Autobiographie",
+      "author": "Benjamin Franklin, XVIIIe siècle",
+      "summary": "Parti de rien, imprimeur, inventeur, entrepreneur puis homme d’État, Franklin raconte comment il s’est formé seul et comment il a travaillé ses habitudes avec une méthode : treize vertus suivies semaine après semaine.",
+      "key_points": [
+        "Se former toute sa vie : lire, écrire, débattre avec des amis.",
+        "La méthode des 13 vertus : une vertu travaillée par semaine, notée dans un carnet.",
+        "La réputation se bâtit par l’exactitude et la parole tenue."
+      ],
+      "takeaways": [
+        "Suivre ses habitudes sur papier fonctionne (c’est l’idée de Believe).",
+        "Le temps et l’argent se gèrent avec la même discipline."
+      ],
+      "debate_topics": [
+        "Peut-on vraiment « se faire soi-même » ?",
+        "Une méthode de vertus chiffrée est-elle compatible avec la grâce ?"
+      ],
+      "current_events_link": "Suivi d’habitudes, développement personnel, auto-entrepreneuriat : Franklin en est un précurseur.",
+      "is_premium": true,
+      "quotes": [
+        {
+          "text": "Le temps perdu ne se retrouve jamais.",
+          "source": "Almanach du Pauvre Richard, 1748"
+        },
+        {
+          "text": "Se coucher tôt et se lever tôt rend un homme sain, riche et sage.",
+          "source": "Almanach du Pauvre Richard, 1735"
+        }
+      ],
+      "id": "1a3823f4-1533-5530-8a3a-8530d67c1a4f",
+      "domain": "Entrepreneuriat"
+    },
+    {
+      "id": "3bff75e2-7e84-53c4-9864-33b2e851dce9",
+      "title": "Introduction à l’étude de la médecine expérimentale",
+      "author": "Claude Bernard, 1865",
+      "domain": "Médecine et recherche",
+      "summary": "Le père de la médecine expérimentale explique comment passer de l’observation à l’hypothèse, puis à l’expérience qui la vérifie. Un texte fondateur pour les soignants, chercheurs et ingénieurs.",
+      "key_points": [
+        "Observer, supposer, vérifier : la démarche expérimentale.",
+        "Le doute est un outil : on garde l’esprit libre devant les faits.",
+        "Le « milieu intérieur » : le corps maintient son équilibre."
+      ],
+      "takeaways": [
+        "Une idée ne vaut que si elle est vérifiée par les faits.",
+        "Noter précisément ce qu’on observe, même ce qui dérange."
+      ],
+      "debate_topics": [
+        "Jusqu’où peut-on expérimenter sur le vivant ?",
+        "L’intuition a-t-elle sa place dans la science ?"
+      ],
+      "current_events_link": "Essais cliniques, vaccins, médecine fondée sur les preuves : sa méthode est toujours celle des laboratoires.",
+      "is_premium": true,
+      "quotes": [
+        {
+          "text": "Celui qui ne sait pas ce qu’il cherche ne comprend pas ce qu’il trouve.",
+          "source": "Introduction à l’étude de la médecine expérimentale"
+        }
+      ]
+    },
+    {
+      "id": "bea59461-8db0-5970-bc4e-bc7a84a7bfa3",
+      "title": "Notes sur les hôpitaux et les soins",
+      "author": "Florence Nightingale, 1859–1863",
+      "domain": "Santé et soins infirmiers",
+      "summary": "La fondatrice des soins infirmiers modernes montre que l’air, la propreté, la lumière, le calme et l’observation attentive sauvent des vies. Elle utilise aussi des statistiques pour convaincre les décideurs.",
+      "key_points": [
+        "Le soin, c’est d’abord l’environnement du malade.",
+        "Observer et noter chaque changement chez la personne soignée.",
+        "Les chiffres, bien présentés, changent les politiques de santé."
+      ],
+      "takeaways": [
+        "Prendre soin, c’est un métier exigeant et une vocation.",
+        "Une femme peut transformer tout un système par la compétence."
+      ],
+      "debate_topics": [
+        "Comment reconnaître à sa juste valeur le métier de soignant ?",
+        "Les données suffisent-elles à convaincre ?"
+      ],
+      "current_events_link": "Hygiène des mains, prévention des infections, place des infirmières : son héritage est au cœur de l’hôpital d’aujourd’hui.",
+      "is_premium": true,
+      "quotes": [
+        {
+          "text": "La toute première exigence d’un hôpital est qu’il ne fasse pas de mal aux malades.",
+          "source": "Notes on Hospitals, 1863 (traduction Believe)"
+        }
+      ]
+    },
+    {
+      "id": "e41bf83a-960f-5914-a6d2-b593028538bf",
+      "title": "De l’esprit des lois",
+      "author": "Montesquieu, 1748",
+      "domain": "Droit et justice",
+      "summary": "Montesquieu compare les régimes politiques et montre que la liberté demande que les pouvoirs se limitent les uns les autres : c’est la séparation des pouvoirs, base des démocraties modernes.",
+      "key_points": [
+        "Séparer le législatif, l’exécutif et le judiciaire.",
+        "Les lois doivent être adaptées au pays, à ses mœurs et à son climat.",
+        "La liberté n’est pas faire ce qu’on veut, mais ce que les lois permettent."
+      ],
+      "takeaways": [
+        "Un pouvoir sans contre-pouvoir finit par abuser.",
+        "Comprendre la loi, c’est comprendre la société."
+      ],
+      "debate_topics": [
+        "L’indépendance de la justice est-elle bien garantie aujourd’hui ?",
+        "Faut-il plus de lois ou de meilleures lois ?"
+      ],
+      "current_events_link": "Débats sur l’indépendance des juges, le rôle du Parlement ou le contrôle des réseaux sociaux : l’équilibre des pouvoirs reste au centre.",
+      "is_premium": true,
+      "quotes": [
+        {
+          "text": "Pour qu’on ne puisse abuser du pouvoir, il faut que, par la disposition des choses, le pouvoir arrête le pouvoir.",
+          "source": "Livre XI, chapitre 4"
+        }
+      ]
+    },
+    {
+      "id": "d709b05b-ae9a-5f49-b362-acdd55b02d7d",
+      "title": "Émile, ou De l’éducation",
+      "author": "Jean-Jacques Rousseau, 1762",
+      "domain": "Éducation et enseignement",
+      "summary": "Un traité sur l’éducation d’un enfant, qui défend l’apprentissage par l’expérience, le respect des étapes de l’enfance et le développement du jugement plutôt que la récitation.",
+      "key_points": [
+        "Apprendre en faisant et en observant.",
+        "Respecter le rythme de chaque âge.",
+        "Former le jugement et l’autonomie."
+      ],
+      "takeaways": [
+        "Un bon éducateur suscite la curiosité.",
+        "L’exemple compte plus que les discours."
+      ],
+      "debate_topics": [
+        "L’école doit-elle d’abord transmettre des savoirs ou former des personnes ?",
+        "Écrans et enfance : quelle place pour l’expérience réelle ?"
+      ],
+      "current_events_link": "Pédagogies actives, écoles alternatives, apprentissage par projet : ses idées inspirent encore les enseignants.",
+      "is_premium": true,
+      "quotes": [
+        {
+          "text": "On façonne les plantes par la culture, et les hommes par l’éducation.",
+          "source": "Livre I"
+        }
+      ]
+    },
+    {
+      "id": "5be0e25e-9c1d-5280-82c3-066d6e4af500",
+      "title": "Recherches sur la nature et les causes de la richesse des nations",
+      "author": "Adam Smith, 1776",
+      "domain": "Économie et finance",
+      "summary": "Le livre fondateur de l’économie : la division du travail, l’échange, les marchés et le rôle de l’État. Smith était aussi un moraliste attentif à la justice.",
+      "key_points": [
+        "La division du travail augmente la productivité.",
+        "L’intérêt de chacun peut servir l’intérêt de tous, dans un cadre juste.",
+        "L’État garde des missions : justice, défense, travaux publics, éducation."
+      ],
+      "takeaways": [
+        "Comprendre l’offre, la demande et la valeur de son travail.",
+        "L’économie n’est pas séparée de la morale."
+      ],
+      "debate_topics": [
+        "Le marché peut-il tout régler ?",
+        "Comment concilier profit et justice sociale ?"
+      ],
+      "current_events_link": "Inflation, salaires, mondialisation : les débats économiques d’aujourd’hui partent souvent de ses idées.",
+      "is_premium": true,
+      "quotes": [
+        {
+          "text": "Ce n’est pas de la bienveillance du boucher, du marchand de bière ou du boulanger que nous attendons notre dîner, mais bien du soin qu’ils apportent à leurs intérêts.",
+          "source": "Livre I, chapitre 2"
+        }
+      ]
+    },
+    {
+      "id": "11769cac-b904-5b96-9320-40d7f8e1b6a4",
+      "title": "Administration industrielle et générale",
+      "author": "Henri Fayol, 1916",
+      "domain": "Stratégie et management",
+      "summary": "Ingénieur des mines devenu dirigeant, Fayol décrit les fonctions du management et quatorze principes d’organisation, encore enseignés en école d’ingénieurs et de commerce.",
+      "key_points": [
+        "Les cinq fonctions : prévoir, organiser, commander, coordonner, contrôler.",
+        "Unité de commandement : chacun sait à qui il répond.",
+        "L’équité et la stabilité du personnel font la force d’une équipe."
+      ],
+      "takeaways": [
+        "Diriger s’apprend.",
+        "Une organisation claire libère les talents."
+      ],
+      "debate_topics": [
+        "La hiérarchie est-elle dépassée par le travail en réseau ?",
+        "Peut-on manager sans contrôler ?"
+      ],
+      "current_events_link": "Télétravail, équipes agiles, management bienveillant : chaque modèle répond aux mêmes cinq fonctions.",
+      "is_premium": true,
+      "quotes": [
+        {
+          "text": "Administrer, c’est prévoir, organiser, commander, coordonner et contrôler.",
+          "source": "Première partie"
+        }
+      ]
+    },
+    {
+      "id": "8c37a4f6-3b5a-5b01-8add-29a31da7348a",
+      "title": "Les Géorgiques",
+      "author": "Virgile, Ier siècle av. J.-C.",
+      "domain": "Agriculture et environnement",
+      "summary": "Un long poème sur le travail de la terre : les saisons, la vigne, les arbres, les animaux, les abeilles. Un éloge du travail patient et du respect de la nature.",
+      "key_points": [
+        "Connaître les saisons et le sol avant de semer.",
+        "Le travail persévérant transforme la terre.",
+        "Les abeilles, modèle de société organisée."
+      ],
+      "takeaways": [
+        "La terre récompense la patience.",
+        "Prendre soin de la création est un travail noble."
+      ],
+      "debate_topics": [
+        "Agriculture intensive ou agriculture paysanne ?",
+        "Comment rendre aux métiers de la terre leur reconnaissance ?"
+      ],
+      "current_events_link": "Agroécologie, retour au local, crise du monde agricole : le poème parle encore aux agriculteurs.",
+      "is_premium": true,
+      "quotes": [
+        {
+          "text": "Un travail opiniâtre vient à bout de tout.",
+          "source": "Livre I, vers 145-146 (traduction libre)"
+        }
+      ]
+    },
+    {
+      "id": "aabaeff8-7735-5a5f-b7f8-c2f16e773493",
+      "title": "Lettres à son frère Théo",
+      "author": "Vincent van Gogh, 1872–1890",
+      "domain": "Arts et création",
+      "summary": "La correspondance du peintre avec son frère : la vocation, le travail quotidien, la pauvreté, la foi, la couleur. Un témoignage unique sur le métier d’artiste.",
+      "key_points": [
+        "L’art est un travail : dessiner chaque jour, recommencer.",
+        "La couleur exprime l’émotion.",
+        "Le soutien d’un proche peut porter une vocation."
+      ],
+      "takeaways": [
+        "Persévérer même sans reconnaissance.",
+        "Les grandes œuvres naissent de petits gestes répétés."
+      ],
+      "debate_topics": [
+        "Un artiste doit-il pouvoir vivre de son art ?",
+        "Le génie est-il fait de travail ou de don ?"
+      ],
+      "current_events_link": "Statut des artistes, santé mentale des créateurs : ses lettres éclairent ces débats.",
+      "is_premium": true,
+      "quotes": [
+        {
+          "text": "Les grandes choses ne se font pas par impulsion, mais par une série de petites choses assemblées.",
+          "source": "Lettre à Théo, octobre 1882 (traduction Believe)"
+        }
+      ]
+    },
+    {
+      "id": "cd1fcbaa-7152-5586-a67e-6c158d8acd5f",
+      "title": "L’Art poétique",
+      "author": "Nicolas Boileau, 1674",
+      "domain": "Communication et écriture",
+      "summary": "En vers, Boileau donne les règles du bien-écrire : clarté, travail, exigence. Des conseils toujours utiles aux journalistes, communicants, juristes et à tous ceux qui écrivent.",
+      "key_points": [
+        "Penser clairement pour écrire clairement.",
+        "Retravailler son texte sans relâche.",
+        "Adapter le ton au genre et au public."
+      ],
+      "takeaways": [
+        "Relire, couper, simplifier.",
+        "Une idée claire se dit en peu de mots."
+      ],
+      "debate_topics": [
+        "Écrire vite pour les réseaux, est-ce encore bien écrire ?",
+        "La règle étouffe-t-elle la créativité ?"
+      ],
+      "current_events_link": "Rédaction web, discours, prise de parole : sa règle de clarté vaut pour tous les métiers.",
+      "is_premium": true,
+      "quotes": [
+        {
+          "text": "Ce que l’on conçoit bien s’énonce clairement, et les mots pour le dire arrivent aisément.",
+          "source": "Chant I"
+        },
+        {
+          "text": "Vingt fois sur le métier remettez votre ouvrage.",
+          "source": "Chant I"
+        }
+      ]
+    },
+    {
+      "id": "1d51ced8-f940-5549-b822-a027124825cc",
+      "title": "De la démocratie en Amérique",
+      "author": "Alexis de Tocqueville, 1835–1840",
+      "domain": "Histoire, politique et société",
+      "summary": "Tocqueville observe la jeune démocratie américaine : l’égalité, les associations, la presse, mais aussi le risque d’une tyrannie de la majorité et d’un individualisme qui isole.",
+      "key_points": [
+        "L’égalité des conditions transforme toute la société.",
+        "Les associations font vivre la démocratie.",
+        "Danger : la tyrannie de la majorité."
+      ],
+      "takeaways": [
+        "S’engager localement fortifie la démocratie.",
+        "La liberté se cultive, elle ne va pas de soi."
+      ],
+      "debate_topics": [
+        "Les réseaux sociaux renforcent-ils la tyrannie de la majorité ?",
+        "Comment redonner envie de s’engager ?"
+      ],
+      "current_events_link": "Abstention, polarisation, engagement associatif : l’analyse de Tocqueville reste très actuelle.",
+      "is_premium": true,
+      "quotes": [
+        {
+          "text": "Le passé n’éclairant plus l’avenir, l’esprit marche dans les ténèbres.",
+          "source": "Tome II, quatrième partie, chapitre 8"
+        }
+      ]
+    },
+    {
+      "id": "fb0f77f8-bbb0-5df0-9f15-2e750e363754",
+      "title": "Physiologie du goût",
+      "author": "Jean Anthelme Brillat-Savarin, 1825",
+      "domain": "Gastronomie et métiers de bouche",
+      "summary": "Magistrat et gourmet, Brillat-Savarin fait de la table un art et une science : le goût, l’appétit, l’art de recevoir. Une lecture classique pour les cuisiniers, pâtissiers et hôtes.",
+      "key_points": [
+        "Bien manger est un art qui s’apprend.",
+        "Recevoir, c’est prendre soin du bonheur de ses invités.",
+        "La gourmandise éclairée s’oppose à l’excès."
+      ],
+      "takeaways": [
+        "Inviter, c’est se charger du bonheur de quelqu’un.",
+        "La qualité plutôt que la quantité."
+      ],
+      "debate_topics": [
+        "Bien manger est-il devenu un luxe ?",
+        "La cuisine est-elle un art ?"
+      ],
+      "current_events_link": "Gastronomie française au patrimoine de l’Unesco, retour au fait maison : ses aphorismes sont toujours cités.",
+      "is_premium": true,
+      "quotes": [
+        {
+          "text": "Dis-moi ce que tu manges, je te dirai ce que tu es.",
+          "source": "Aphorisme IV"
+        },
+        {
+          "text": "La découverte d’un mets nouveau fait plus pour le bonheur du genre humain que la découverte d’une étoile.",
+          "source": "Aphorisme IX"
+        }
+      ]
+    },
+    {
+      "id": "d079f13f-7bbe-5c1c-8b8c-fe63f0612eec",
+      "title": "Notes sur la machine analytique",
+      "author": "Ada Lovelace, 1843",
+      "domain": "Informatique et sciences",
+      "summary": "En traduisant un article sur la machine de Babbage, Ada Lovelace ajoute des notes visionnaires : la machine pourrait manipuler des symboles, composer de la musique, et elle écrit ce qui est considéré comme le premier programme.",
+      "key_points": [
+        "Une machine peut traiter des symboles, pas seulement des nombres.",
+        "Le premier algorithme destiné à une machine.",
+        "L’imagination est nécessaire à la science."
+      ],
+      "takeaways": [
+        "Les femmes ont été pionnières de l’informatique.",
+        "Science et créativité vont ensemble."
+      ],
+      "debate_topics": [
+        "Une machine peut-elle être créative ?",
+        "Comment attirer plus de femmes dans le numérique ?"
+      ],
+      "current_events_link": "Intelligence artificielle, codage, place des femmes dans la tech : Ada Lovelace est au cœur de ces débats.",
+      "is_premium": true,
+      "quotes": [
+        {
+          "text": "La machine analytique tisse des motifs algébriques comme le métier Jacquard tisse des fleurs et des feuilles.",
+          "source": "Note A (traduction Believe)"
+        }
+      ]
+    },
+    {
+      "id": "39c01860-84d7-5fb8-bd4c-a93ae0f79924",
+      "title": "Le Château intérieur",
+      "author": "Thérèse d’Avila, 1577",
+      "domain": "Spiritualité",
+      "summary": "Une docteure de l’Église, réformatrice et fondatrice de monastères, décrit l’âme comme un château aux nombreuses demeures, où l’on avance par la prière vers Dieu qui habite au centre.",
+      "key_points": [
+        "La prière est une amitié avec Dieu.",
+        "Avancer pas à pas, avec humilité.",
+        "Une femme d’action et de contemplation."
+      ],
+      "takeaways": [
+        "La vie intérieure soutient l’action.",
+        "Chaque étape de la vie spirituelle a sa valeur."
+      ],
+      "debate_topics": [
+        "Peut-on être très active et profondément priante ?",
+        "La spiritualité est-elle un refuge ou une force ?"
+      ],
+      "current_events_link": "Méditation, quête de sens, épuisement professionnel : Thérèse propose une vie intérieure solide au cœur d’une vie très active.",
+      "is_premium": true,
+      "quotes": [
+        {
+          "text": "Que rien ne te trouble, que rien ne t’effraie ; tout passe, Dieu ne change pas.",
+          "source": "Signet de Thérèse d’Avila (traduction libre)"
+        }
+      ]
+    }
+  ]
+}

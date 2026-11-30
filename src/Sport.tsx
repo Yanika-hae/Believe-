@@ -1,3 +1,5 @@
+import { StepsHistory } from './features/steps/StepsCards'
+import CoachCard from './features/coach/CoachCard'
 import { useEffect, useRef, useState } from 'react'
 import { markHabit, today } from './lib'
 import { clock, kcal, pace } from './geo'
@@ -142,8 +144,8 @@ export default function SportPage(p: P) {
       <Flash m={p.m} />
       <Tabs items={['Séance GPS', 'Programmes', 'Podomètre']} v={tab} set={setTab} label="Section" S={p.S}>
         <div hidden={tab !== 0}><Gps {...p} /></div>
-        <div hidden={tab !== 1}><Progs {...p} /></div>
-        <div hidden={tab !== 2}><Ped {...p} /></div>
+        <div hidden={tab !== 1}><CoachCard account={p.account} paywall={p.paywall} /><Progs {...p} /></div>
+        <div hidden={tab !== 2}><Ped {...p} /><StepsHistory S={p.S} account={p.account} ent={p.ent} paywall={p.paywall} /></div>
       </Tabs>
       <h2>Dernières séances</h2>
       {hist.length ? hist.map((w, i) => <div className="li" key={i} style={{ display: 'block' }}><b>{w.act}</b>, {w.d} : {w.km.toFixed(2)} km en {clock(w.sec)}{w.kcal ? ', environ ' + w.kcal + ' kcal (estimation)' : ''}{w.gain !== null ? ', +' + w.gain + ' m' : ''}</div>) : <p className="mut">Aucune séance enregistrée pour l’instant.</p>}

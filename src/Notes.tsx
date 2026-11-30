@@ -70,14 +70,14 @@ function Soothe({ n, S, upd, setM, onClose }: { n: Note; S: P['S']; upd: Upd; se
     }
   }
   const keep = () => {
-    const add = '\n\n— Apaisement et prière générés par IA —\n' + out
+    const add = '\n\n— Apaisement et prière proposés par le Compagnon —\n' + out
     if (n.b.length + add.length > MAX_BODY) return setM({ e: 1, t: 'La note serait trop longue : l’ajout est refusé.' })
-    if (upd(s => { const x = s.notes.find(y => y.id === n.id); if (x) { x.b += add; x.u = new Date().toISOString() } }, 'Texte ajouté à la note, signalé comme généré par IA.')) onClose()
+    if (upd(s => { const x = s.notes.find(y => y.id === n.id); if (x) { x.b += add; x.u = new Date().toISOString() } }, 'Texte ajouté à la note, signalé comme proposé par le Compagnon.')) onClose()
   }
   return (
     <div className="ai" style={{ marginTop: 10 }}>
       {st === 'done' ? <>
-        <span className="tag">Généré par IA</span>
+        <span className="tag">Conseil du Compagnon</span>
         <p>{out}</p>
         <p className="mut"><small>Texte produit par une IA : il ne remplace ni un avis médical, ni un accompagnement spirituel ou psychologique. S’il n’est pas ajouté à la note, il disparaît à la fermeture.</small></p>
         <div className="row"><button className="btn" onClick={keep}>Ajouter à ma note</button><button className="btn alt" onClick={onClose}>Fermer</button></div></>
@@ -86,11 +86,11 @@ function Soothe({ n, S, upd, setM, onClose }: { n: Note; S: P['S']; upd: Upd; se
           <pre className="send" tabIndex={0} aria-label="Texte exact qui sera envoyé">{sent}</pre>
           <p className="mut"><small>Seul ce texte part : ni votre profil, ni vos autres notes. {n.b.length > SEND_MAX ? 'Votre note dépasse ' + SEND_MAX.toLocaleString('fr-FR') + ' caractères : seuls les ' + SEND_MAX.toLocaleString('fr-FR') + ' premiers sont envoyés. ' : ''}Rien n’est envoyé tant que vous n’appuyez pas sur le bouton.</small></p>
           {err && <p className="ko" role="alert">{err}</p>}
-          {st === 'wait' ? <div className="row"><span role="status">Believe AI écrit…</span><button className="btn alt" onClick={() => ctl.current?.abort()}>Arrêter d’attendre la réponse</button></div>
+          {st === 'wait' ? <div className="row"><span role="status">Le Compagnon Believe écrit…</span><button className="btn alt" onClick={() => ctl.current?.abort()}>Arrêter d’attendre la réponse</button></div>
             : <div className="row">
               {S.consents.ai
-                ? <button className="btn" onClick={send}>Envoyer cette note à l’IA</button>
-                : <button className="btn" onClick={() => upd(s => { s.consents.ai = true }, 'Accord enregistré : Believe AI.')}>Donner mon accord pour l’IA</button>}
+                ? <button className="btn" onClick={send}>Envoyer cette note au Compagnon</button>
+                : <button className="btn" onClick={() => upd(s => { s.consents.ai = true }, 'Accord enregistré : Compagnon Believe.')}>Donner mon accord pour l’IA</button>}
               <button className="btn alt" onClick={onClose}>Annuler</button></div>}
         </>}
     </div>

@@ -65,7 +65,7 @@ function Run({ S, upd, idx, setIdx, begin, onHome }: Pick<P, 'S' | 'upd'> & { id
               const a = cur.ans[x.id], ok = a === x.a
               return (
                 <li key={x.id}>
-                  <b>{x.q}</b>{x.ia && <> <span className="tag">Généré par IA</span></>}
+                  <b>{x.q}</b>{x.ia && <> <span className="tag">Conseil du Compagnon</span></>}
                   <div>{ok ? <span className="ok">✓ Juste : {a !== undefined && shown(x, a)}</span> : <><span className="ko">✗ Votre réponse : {a !== undefined ? shown(x, a) : 'aucune'}</span><br /><span className="ok">Bonne réponse : {shown(x, x.a)}</span></>}</div>
                   <div className="mut"><small>{x.e}</small></div>
                 </li>
@@ -87,7 +87,7 @@ function Run({ S, upd, idx, setIdx, begin, onHome }: Pick<P, 'S' | 'upd'> & { id
   return (
     <>
       <div className="card" role="region" aria-label={'Question ' + (idx + 1) + ' sur ' + n}>
-        <div className="row"><span className="tag">{q.c}</span>{cur.rev && <span className="tag">Révision</span>}{q.ia && <span className="tag">Généré par IA</span>}</div>
+        <div className="row"><span className="tag">{q.c}</span>{cur.rev && <span className="tag">Révision</span>}{q.ia && <span className="tag">Conseil du Compagnon</span>}</div>
         <progress value={p.answered} max={n} aria-label="Questions répondues" />
         <h2 ref={head} tabIndex={-1} style={{ marginTop: 12 }}>Question {idx + 1} sur {n}</h2>
         <p className="qq">{q.q}</p>
@@ -96,7 +96,7 @@ function Run({ S, upd, idx, setIdx, begin, onHome }: Pick<P, 'S' | 'upd'> & { id
           {chosen !== undefined && <>
             <p><b className={ok ? 'ok' : 'ko'}>{ok ? 'Bonne réponse.' : 'Ce n’est pas la bonne réponse.'}</b>{!ok && <> La bonne réponse est : {shown(q, q.a)}.</>}</p>
             <p>{q.e}</p>
-            {q.ia && <p className="mut"><small>Question générée par IA : vérifiez les réponses importantes.</small></p>}
+            {q.ia && <p className="mut"><small>Question proposée par le Compagnon : vérifiez les réponses importantes.</small></p>}
           </>}
         </div>
         {chosen !== undefined && <button ref={next} className="btn" onClick={() => setIdx(idx + 1)}>{last ? 'Voir mon score' : 'Question suivante'}</button>}
@@ -126,7 +126,7 @@ function Gen({ S, upd }: Pick<P, 'S' | 'upd'>) {
       const res = { n: 0, invalid: 0, dup: 0 }
       if (!upd(s => { const g = parseGen(r.data, cat, s); res.invalid = g.invalid; res.dup = g.dup; res.n = addGen(s, g.add) })) return
       const extra = (res.invalid ? ' ' + plural(res.invalid, 'question refusée', 'questions refusées') + ' (forme invalide).' : '') + (res.dup ? ' ' + plural(res.dup, 'doublon écarté', 'doublons écartés') + '.' : '')
-      setNote(res.n ? { t: plural(res.n, 'nouvelle question ajoutée', 'nouvelles questions ajoutées') + ' (thème « ' + cat + ' »), signalées « Généré par IA ». Vérifiez les réponses importantes.' + extra } : { e: 1, t: 'Aucune question utilisable dans la réponse de l’IA.' + extra + ' Réessayez.' })
+      setNote(res.n ? { t: plural(res.n, 'nouvelle question ajoutée', 'nouvelles questions ajoutées') + ' (thème « ' + cat + ' »), signalées « Conseil du Compagnon ». Vérifiez les réponses importantes.' + extra } : { e: 1, t: 'Aucune question utilisable dans la réponse de l’IA.' + extra + ' Réessayez.' })
     } catch (e) {
       const m = (e as Error).message
       if (m !== 'cancelled') setNote({ e: 1, t: errText(m) })
@@ -135,7 +135,7 @@ function Gen({ S, upd }: Pick<P, 'S' | 'upd'>) {
   return (
     <div className="card">
       <h2>Questions supplémentaires (IA)</h2>
-      <p style={{ marginTop: 0 }}>Quand vous avez vu toutes les questions intégrées, Believe AI peut en écrire de nouvelles. Elles sont contrôlées (quatre réponses distinctes, pas de doublon) avant d’être gardées sur cet appareil, et signalées comme générées par IA, car une IA peut se tromper.</p>
+      <p style={{ marginTop: 0 }}>Quand vous avez vu toutes les questions intégrées, le Compagnon Believe peut en écrire de nouvelles. Elles sont contrôlées (quatre réponses distinctes, pas de doublon) avant d’être gardées sur cet appareil, et signalées comme générées par IA, car une IA peut se tromper.</p>
       <label htmlFor="gencat">Thème des questions</label>
       <select id="gencat" value={cat} disabled={wait} onChange={e => setCat(e.target.value as QCat)}>{QCATS.map(c => <option key={c}>{c}</option>)}</select>
       <b style={{ display: 'block', marginTop: 10 }}>Ce qui sera envoyé à l’IA (Google Gemini, via le serveur Believe)</b>
@@ -144,10 +144,10 @@ function Gen({ S, upd }: Pick<P, 'S' | 'upd'>) {
       {note && <p className={note.e ? 'ko' : 'ok'} role="status">{note.t}</p>}
       {full && <p className="ko">Limite de {GEN_MAX} questions générées atteinte sur cet appareil.</p>}
       {wait
-        ? <div className="row"><span role="status">Believe AI écrit…</span><button className="btn alt" onClick={() => ctl.current?.abort()}>Arrêter d’attendre la réponse</button></div>
+        ? <div className="row"><span role="status">Le Compagnon Believe écrit…</span><button className="btn alt" onClick={() => ctl.current?.abort()}>Arrêter d’attendre la réponse</button></div>
         : S.consents.ai
           ? <button className="btn" disabled={full} onClick={send}>Générer 6 questions</button>
-          : <button className="btn" onClick={() => upd(s => { s.consents.ai = true }, 'Accord enregistré : Believe AI.')}>Donner mon accord pour l’IA</button>}
+          : <button className="btn" onClick={() => upd(s => { s.consents.ai = true }, 'Accord enregistré : Compagnon Believe.')}>Donner mon accord pour l’IA</button>}
     </div>
   )
 }
@@ -167,7 +167,7 @@ function Home({ S, begin, open }: Pick<P, 'S'> & { begin: Begin; open: () => voi
             <p style={{ marginTop: 0 }}>{PER_QUIZ} questions inédites, une par thème : vocabulaire, définitions, rhétorique, culture générale, biblique. Chaque réponse est expliquée, puis vous voyez votre score.</p>
             {doneToday && <p className="ok">Quiz du jour terminé : {doneToday.ok} / {doneToday.n}. Vous pouvez en faire un autre, les questions restent inédites.</p>}
             {rm.total === 0
-              ? <div className="ai" role="status"><b>Vous avez vu toutes les questions disponibles.</b><p>Faites une révision des questions déjà vues (carte « Révision »), ou demandez de nouvelles questions à Believe AI (carte « Questions supplémentaires »).</p></div>
+              ? <div className="ai" role="status"><b>Vous avez vu toutes les questions disponibles.</b><p>Faites une révision des questions déjà vues (carte « Révision »), ou demandez de nouvelles questions au Compagnon Believe (carte « Questions supplémentaires »).</p></div>
               : <button className="btn" onClick={() => begin()}>{doneToday ? 'Faire un autre quiz inédit' : 'Commencer le quiz du jour'}</button>}
             {rm.total > 0 && rm.total < PER_QUIZ && <p className="mut">Il ne reste que {plural(rm.total, 'question inédite', 'questions inédites')} : le quiz sera plus court.</p>}
             {cur && pr.done && <p><button className="btn alt" onClick={open}>Revoir les réponses du dernier quiz</button></p>}</>}
