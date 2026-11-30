@@ -78,3 +78,15 @@ import_map = "./functions/import_map.json"
 [functions.library-fiche]
 verify_jwt = true
 import_map = "./functions/import_map.json"
+
+[functions.maintenance]
+verify_jwt = false
+import_map = "./functions/import_map.json"
+
+[functions.admin-moderate]
+verify_jwt = true
+import_map = "./functions/import_map.json"
+
+[functions.ai-coach]
+verify_jwt = true
+import_map = "./functions/import_map.json"

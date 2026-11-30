@@ -28,13 +28,16 @@ export const EXPORT_TABLES: readonly { table: string; columns: readonly string[]
   { table: 'challenges', columns: ['created_by'] },
   { table: 'challenge_participants', columns: ['user_id'] },
   { table: 'moderation_reports', columns: ['reporter_id'] },
+  { table: 'user_notices', columns: ['user_id'] },
   { table: 'referrals', columns: ['referrer_id', 'referred_id'] },
   { table: 'affiliate_clicks', columns: ['user_id'] },
   { table: 'ai_usage_logs', columns: ['user_id'] },
 ]
 
 /** Clés étrangères vers profiles qui ne désignent PAS la personne concernée (rôle d'administrateur) : hors export utilisateur. */
-export const NOT_SUBJECT_COLUMNS: readonly string[] = ['audit_logs.admin_id', 'moderation_reports.reviewed_by']
+/** moderation_reports.target_user_id : la personne signalée reçoit la décision motivée dans user_notices (exportée) ; le signalement lui-même
+ * n'est pas exporté vers elle, pour ne pas révéler l'identité de qui a signalé. */
+export const NOT_SUBJECT_COLUMNS: readonly string[] = ['audit_logs.admin_id', 'moderation_reports.reviewed_by', 'moderation_reports.target_user_id']
 
 /** Dossiers de fichiers personnels dans Supabase Storage (« <user_id>/… ») : listés à l'export, supprimés à l'effacement. */
 export const USER_BUCKETS = ['avatars', 'stories-media'] as const
