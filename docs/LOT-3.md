@@ -19,20 +19,12 @@ Branche : `lot-3-ux`, créée à partir de `lot-2-backend`. Captures d'écran mo
 - **Pages des piliers :** elles regroupent les 13 rubriques existantes, dont aucune n'est perdue. Les fonctions des lots 4 et 5 apparaissent avec la mention « Bientôt », sans lien mort.
 - **Bouton Lion flottant :** il ouvre le Compagnon. Les actions rapides passent dans l'en-tête.
 
-**Mascotte Lion manga, présente comme un compagnon d'apprentissage** (`src/components/ui/Lion.tsx`)
-- **Le personnage :** chibi original au corps entier (crinière en pics, grands yeux brillants, joues roses, écharpe verte, queue qui remue), animé en CSS. Le mouvement réduit est respecté.
-- **Les 5 états :**
-  - accueil : il salue de la patte ;
-  - célébration : il saute, au milieu de confettis ;
-  - encouragement : la patte sur le cœur ;
-  - concentration : avec lunettes et livre ;
-  - repos : il dort.
-- **Présence permanente :**
-  - au centre de la barre du bas (bouton du Compagnon) ;
-  - en tête de l'accueil, avec une bulle de dialogue ;
-  - dans les écrans vides ;
-  - en plein écran pour célébrer une **journée complète**, une fois par jour.
-- Le composant pourra être remplacé par un fichier Rive de l'illustrateur sans modifier les écrans.
+**Mascotte : la lionne, la reine** (`src/components/ui/Lion.tsx`, `src/features/lioness/`)
+- **Le personnage :** lionne kawaii originale (grosse tête, grands yeux verts brillants, nez rose, joues roses, queue à pompon), assise, animée en CSS. Le mouvement réduit est respecté. Les images de référence (Craiyon, Magnific) n'ont **pas** été copiées : elles appartiennent à leurs auteurs.
+- **Elle grandit comme une mascotte TikTok :** lionceau, puis jeune lionne (pendentif cœur), lionne (diadème) et reine (couronne qui brille). Ses points d'élan viennent des données réelles : habitudes cochées, journées à 10 000 pas, prières et exaucements, quiz, livres terminés, semaines réussies. Une barre de croissance, avec son bouton (i), s'affiche sur l'accueil, et un moment plein écran « Je grandis grâce à toi ! » marque chaque nouveau palier. Un utilisateur existant démarre directement à son palier, sans fausse célébration.
+- **Elle parle comme Duolingo :** elle tutoie, avec un ton chaleureux et un brin espiègle, jamais culpabilisant (ce point est vérifié par un test). L'accueil choisit sa réplique selon la situation : premier jour, retour après 3 jours d'absence, Journée calme, tout fait, nuit, « ta série de N jours t'attend » le soir, puis le matin, l'après-midi ou le soir. Elle intervient aussi par des **bulles éphémères** quand une habitude est cochée ou les 10 000 pas atteints, et **célèbre en plein écran** une journée complète. Toutes les répliques existent en français et en anglais.
+- **Présence permanente :** au centre de la barre du bas (bouton du Compagnon, à son palier actuel), en tête de l'accueil et dans les écrans vides.
+- **5 humeurs :** elle salue, célèbre (avec confettis), encourage la patte sur le cœur, étudie avec des lunettes et un livre, et dort.
 
 **Internationalisation**
 - react-i18next, avec la langue de l'appareil au premier lancement et un choix FR, EN ou « appareil » dans Réglages.
@@ -106,7 +98,7 @@ UPDATE public.profiles SET role = 'admin' WHERE email = 'votre-adresse@exemple.f
 
 - **TanStack Router :** il n'a pas été adopté à ce stade. Le routage par fragment (`#/…`) est conservé pour ne casser aucune adresse ni aucun des 70 parcours existants. La bascule est un chantier à part entière, qui demande votre accord.
 - **Traduction :** l'infrastructure i18n et la nouvelle interface (navigation, piliers, Lion, états, langue) sont bilingues. Les écrans hérités (environ 10 000 lignes de texte français) **ne sont pas encore traduits** en anglais : il faut les traduire écran par écran.
-- **Mascotte :** le lion est dessiné en code (SVG animé). Si vous avez les fichiers de votre lion actuel (PNG, SVG, Rive ou Lottie), je peux l'utiliser à la place, avec les mêmes 5 états.
+- **Mascotte :** la lionne est dessinée en code (SVG animé), donc légère et nette à toutes les tailles. Pour un rendu illustré en 3D comme vos références, il faut commander un fichier Rive à un illustrateur (5 humeurs et 4 paliers) ; il remplacera le dessin sans modifier les écrans.
 - **Fonctions natives renvoyées au lot 5** (avec la configuration Capacitor iOS et Android) : Face ID, Touch ID et empreinte pour le coffre (le PIN est utilisé sur le Web), lecture native des pas (Apple Santé, Health Connect), notifications locales programmées application fermée, caméra native.
 - **Anciens écrans IA :** les écrans existants du Compagnon (`#/3`) et de la photo de repas (`#/8`) utilisent encore les fonctions Vercel. Le nouveau Scanner utilise déjà l'Edge Function. La bascule complète se fera une fois la clé Gemini fournie.
 - **Purge automatique après 3 ans d'inactivité :** elle est annoncée dans la politique de confidentialité, mais la tâche planifiée qui la réalise sera écrite au lot 5 (avec `pg_cron`).

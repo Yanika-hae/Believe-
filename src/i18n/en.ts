@@ -41,10 +41,10 @@ export const en: Messages = {
   },
   info: { open: 'Learn more: {{topic}}', close: 'Close' },
   lion: {
-    label: 'Believe lion',
-    idle_welcome: 'The lion greets you.', success_habit: 'The lion celebrates your success.',
-    soft_encouragement: 'The lion gently encourages you.', focus_academy: 'The lion is focused with you.',
-    rest_evening: 'The lion is resting: have a lovely evening.',
+    label: 'Believe lioness',
+    idle_welcome: 'The lioness greets you.', success_habit: 'The lioness celebrates your success.',
+    soft_encouragement: 'The lioness gently encourages you.', focus_academy: 'The lioness is focused with you.',
+    rest_evening: 'The lioness is resting: have a lovely evening.',
     greet: { morning: 'Good morning', afternoon: 'Good afternoon', evening: 'Good evening' },
     line: {
       idle_welcome: 'One more day to move forward, step by step.',

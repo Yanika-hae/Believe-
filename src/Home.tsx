@@ -6,9 +6,11 @@ import { askAI, errText } from './ai'
 import { Dialog, Flash, canSay, say, stopSay } from './ui'
 import type { P, Upd } from './ui'
 import PrayerWall from './Prayers'
-import { useTranslation } from 'react-i18next'
 import { LionSays, lionStateFor } from './components/ui/Lion'
-import { addD, iso } from './lib'
+import { InfoButton } from './components/ui/kit'
+import { STAGES, nextStep, xpFrom } from './features/lioness/growth'
+import { homeMoment, line } from './features/lioness/voice'
+import { addD, iso, streak } from './lib'
 import { StepsCard, TodayHabits } from './features/steps/StepsCards'
 
 /** Anneau de progression (indicateurs du jour), dessiné en CSS. */
@@ -16,15 +18,36 @@ function Ring({ p, c, children }: { p: number; c: string; children: React.ReactN
   return <span className="ring" style={{ '--p': Math.max(0, Math.min(100, p)), '--c': c } as React.CSSProperties}><span>{children}</span></span>
 }
 
-/** Mascotte en tête de l'accueil : son état suit l'heure et l'avancement des habitudes du jour. */
+/** La lionne en tête de l'accueil : elle parle selon le moment (heure, série, retour, journée calme) et montre sa croissance. */
 function LionHero({ S }: { S: State }) {
-  const { t } = useTranslation()
   const now = new Date(), k = today(), y = iso(addD(now, -1))
   const ids = new Set(S.habits.map(h => h.id))
   const done = (S.checks[k] ?? []).filter(id => ids.has(id)).length
-  const hadHistory = Object.keys(S.checks).some(d => d < y)
-  const state = lionStateFor({ hour: now.getHours(), done, total: S.habits.length, missedYesterday: hadHistory && !(S.checks[y] ?? []).length, calm: (S.calm ?? []).includes(k) })
-  return <LionSays state={state} size={92}>{t(`lion.line.${state}`)}</LionSays>
+  const past = Object.keys(S.checks).filter(d => d < k && (S.checks[d] ?? []).length).sort()
+  const last = past[past.length - 1]
+  const daysAway = last ? Math.round((Date.parse(k + 'T12:00:00') - Date.parse(last + 'T12:00:00')) / 864e5) : 0
+  const best = Math.max(0, ...S.habits.map(h => streak(S, h.id)))
+  const calm = (S.calm ?? []).includes(k)
+  const state = lionStateFor({ hour: now.getHours(), done, total: S.habits.length, missedYesterday: past.length > 0 && !(S.checks[y] ?? []).length, calm })
+  const moment = homeMoment({ hour: now.getHours(), done, total: S.habits.length, streak: best, calm, daysAway, firstDay: past.length === 0 && done === 0 && S.archives.length === 0 })
+  const xp = xpFrom(S), g = nextStep(xp)
+  return (
+    <>
+      <LionSays state={moment === 'streak_risk' ? 'soft_encouragement' : state} size={100} stage={g.stage}>{line(moment, k, { n: best })}</LionSays>
+      <div className="grow" aria-label="Croissance de la lionne">
+        <div className="ti" style={{ justifyContent: 'space-between' }}>
+          <b>{STAGES[g.stage].name}</b>
+          <InfoButton topic="Votre lionne grandit">
+            <p>Chaque habitude cochée, chaque prière, chaque journée de 10 000 pas, chaque quiz et chaque livre terminé font grandir votre lionne.</p>
+            <ol>{STAGES.map((x, i) => <li key={x.name}><b>{x.name}</b> — dès {x.min} points{i === 3 ? ' : elle porte sa couronne.' : ''}</li>)}</ol>
+            <p>Vous avez {xp} points.</p>
+          </InfoButton>
+        </div>
+        <div className="meter" role="progressbar" aria-label={g.next === null ? 'Palier maximal atteint' : 'Progression vers ' + STAGES[g.next].name} aria-valuemin={0} aria-valuemax={100} aria-valuenow={g.pct}><i style={{ width: g.pct + '%' }} /></div>
+        <small className="mut">{g.next === null ? 'Votre lionne est reine. Longue vie à la reine !' : 'Encore ' + g.left + ' points avant : ' + STAGES[g.next].name}</small>
+      </div>
+    </>
+  )
 }
 
 /** Texte lu à voix haute : le verset, puis sa référence prononcée (« Psaume 46, verset 6 »). */

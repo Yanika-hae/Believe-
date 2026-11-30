@@ -12,7 +12,8 @@ import type { LucideIcon } from 'lucide-react'
 import { Gem, GraduationCap, Home as HomeIcon, Plus, Users } from 'lucide-react'
 import { Icon } from './components/ui/kit'
 import { Lion } from './components/ui/Lion'
-import { LionMoment } from './components/ui/LionMoment'
+import { LionMoment, celebrateLevel, setLionStage } from './components/ui/LionMoment'
+import { stageOf, xpFrom } from './features/lioness/growth'
 import { Hub } from './features/hubs/Hubs'
 import { applyStarters } from './features/habits/habits'
 import { useHabitNudges } from './features/habits/useHabitNudges'
@@ -146,6 +147,15 @@ function Shell() {
   useEffect(() => { if (pomo.finished) { pomo.finished = false; upd(s => { s.pomos[today()] = (s.pomos[today()] ?? 0) + 1 }, 'Pomodoro terminé : prenez une pause.') } })
   const rem = useReminders(S, upd, locked)
   const hn = useHabitNudges(S, upd, locked)
+  // Croissance de la lionne : un nouveau palier est célébré une fois ; le premier calcul (utilisateur existant) est enregistré sans célébration.
+  const stage = stageOf(xpFrom(S))
+  setLionStage(stage)
+  useEffect(() => {
+    if (!S.ui.onboard) return
+    const seen = S.ui.lionStage
+    if (seen === undefined) { upd(s => { s.ui.lionStage = stage }, undefined, true); return }
+    if (stage > seen) { upd(s => { s.ui.lionStage = stage }, undefined, true); if (!lockedRef.current) celebrateLevel(stage) }
+  }, [stage, S.ui.onboard])
   const account = useAccount(S, locked)
   const ent = useEntitlement(account)
   const [pw, setPw] = useState<PaywallContext | null>(null)
@@ -222,7 +232,7 @@ function Shell() {
       </div>
       <nav className="bot" aria-label={t('nav.main')}>
         {NB.slice(0, 2).map(([k, ic, lb]) => <a key={k} href={'#/' + k} aria-current={k === (PILLAR_OF[a] ?? a) ? 'page' : undefined}><Icon of={ic} size={22} /><span>{t(lb)}</span></a>)}
-        <a className="lion-nav" href="#/3" aria-label={t('nav.companionOpen')} aria-current={a === '3' ? 'page' : undefined}><span className="lion-btn"><Lion state="idle_welcome" size={50} decorative /></span></a>
+        <a className="lion-nav" href="#/3" aria-label={t('nav.companionOpen')} aria-current={a === '3' ? 'page' : undefined}><span className="lion-btn"><Lion state="idle_welcome" size={50} decorative stage={stage} /></span></a>
         {NB.slice(2).map(([k, ic, lb]) => <a key={k} href={'#/' + k} aria-current={k === (PILLAR_OF[a] ?? a) ? 'page' : undefined}><Icon of={ic} size={22} /><span>{t(lb)}</span></a>)}
       </nav>
       <Dialog open={sheet} onClose={() => setSheet(false)} label="Actions rapides" sheet>

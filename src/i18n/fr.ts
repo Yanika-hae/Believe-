@@ -40,10 +40,10 @@ export const fr = {
   },
   info: { open: 'En savoir plus : {{topic}}', close: 'Fermer' },
   lion: {
-    label: 'Lion Believe',
-    idle_welcome: 'Le lion vous salue.', success_habit: 'Le lion célèbre votre réussite.',
-    soft_encouragement: 'Le lion vous encourage avec douceur.', focus_academy: 'Le lion est concentré avec vous.',
-    rest_evening: 'Le lion se repose : belle soirée.',
+    label: 'Lionne Believe',
+    idle_welcome: 'La lionne vous salue.', success_habit: 'La lionne célèbre votre réussite.',
+    soft_encouragement: 'La lionne vous encourage avec douceur.', focus_academy: 'La lionne est concentrée avec vous.',
+    rest_evening: 'La lionne se repose : belle soirée.',
     greet: { morning: 'Bonjour', afternoon: 'Bon après-midi', evening: 'Bonsoir' },
     line: {
       idle_welcome: 'Une journée de plus pour avancer, pas à pas.',

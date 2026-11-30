@@ -2,7 +2,8 @@ import { useState } from 'react'
 import { CATS, addD, dayPct, iso, isoWk, monday, streak, today, uid } from './lib'
 import { needsProForHabit } from './features/billing/plans'
 import { CalmAndNudges, Suggestions } from './features/habits/HabitExtras'
-import { celebrateDay, completesDay } from './components/ui/LionMoment'
+import { celebrateDay, completesDay, lionSay } from './components/ui/LionMoment'
+import { line } from './features/lioness/voice'
 import type { Habit } from './lib'
 import { DN, Dialog, Flash } from './ui'
 import type { P } from './ui'
@@ -46,6 +47,7 @@ export default function Habits({ S, upd, m, setM, account, ent, paywall }: P) {
     const before = S.checks[k] ?? [], after = before.includes(id) ? before.filter(x => x !== id) : [...before, id]
     const ok = upd(s => { const a = s.checks[k] ?? (s.checks[k] = []), i = a.indexOf(id); if (i < 0) a.push(id); else a.splice(i, 1); if (!a.length) delete s.checks[k] })
     if (k === t && completesDay(S.habits.map(h => h.id), before, after)) celebrateDay(k)
+    else if (after.length > before.length) lionSay(line('habit_checked', id + after.length))
     return ok
   }
   const add = () => {

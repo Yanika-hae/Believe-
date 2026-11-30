@@ -8,7 +8,8 @@ import type { PaywallContext } from '../billing/plans'
 import type { Entitlement } from '../billing/useEntitlement'
 import type { Account } from '../auth/useAccount'
 import { Icon, InfoButton } from '../../components/ui/kit'
-import { celebrateDay, completesDay } from '../../components/ui/LionMoment'
+import { celebrateDay, completesDay, lionSay } from '../../components/ui/LionMoment'
+import { line } from '../lioness/voice'
 import { FREE_HISTORY_DAYS, STEP_GOAL, lastDays, monthly, setSteps } from './steps'
 
 const fmt = (n: number) => n.toLocaleString('fr-FR')
@@ -21,6 +22,7 @@ export function StepsCard({ S, upd }: { S: State; upd: Upd }) {
     if (!Number.isInteger(n) || n < 0 || n > 200_000) return setEr('Saisissez un nombre de pas entre 0 et 200 000.')
     setEr(''); setV('')
     upd(s => { setSteps(s, today(), n) }, n >= STEP_GOAL ? 'Objectif de 10 000 pas atteint : habitude validée.' : 'Pas du jour enregistrés.')
+    if (n >= STEP_GOAL && (cur ?? 0) < STEP_GOAL) lionSay(line('steps_goal', today()))
   }
   const pct = cur === null ? 0 : Math.min(100, Math.round((cur / STEP_GOAL) * 100))
   return (
@@ -47,6 +49,7 @@ export function TodayHabits({ S, upd }: { S: State; upd: Upd }) {
     const before = S.checks[k] ?? [], after = before.includes(id) ? before.filter(x => x !== id) : [...before, id]
     upd(s => { const a = s.checks[k] ?? (s.checks[k] = []), i = a.indexOf(id); if (i < 0) a.push(id); else a.splice(i, 1); if (!a.length) delete s.checks[k] })
     if (completesDay(S.habits.map(h => h.id), before, after)) celebrateDay(k)
+    else if (after.length > before.length) lionSay(line('habit_checked', id + after.length))
   }
   return (
     <section className="card" aria-label="Habitudes du jour">

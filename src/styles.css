@@ -330,3 +330,12 @@ nav.bot .lion-nav[aria-current=page]{background:transparent}
 .lion-moment{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:rgba(11,13,26,.55);animation:fade .2s ease-out}
 .lion-moment .card{text-align:center;display:flex;flex-direction:column;align-items:center;max-width:320px;animation:up .35s cubic-bezier(.22,1,.36,1)}
 .lion-moment .card p{font-weight:700;font-size:1.1rem}
+/* Lionne : bulle éphémère, barre de croissance, couronne de la reine. */
+.lion-toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:35;display:flex;align-items:flex-end;gap:6px;max-width:min(92vw,420px);animation:up .3s cubic-bezier(.22,1,.36,1)}
+.lion-toast .bubble{margin:0 0 18px;padding:10px 14px;border-radius:18px;background:var(--card);border:1.5px solid var(--line);font-weight:700;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.grow{margin:-4px 0 14px;padding:12px 14px;border-radius:18px;background:var(--card);border:1.5px solid var(--line)}
+.grow .meter i{background:linear-gradient(90deg,var(--deco),#E3761F)}
+.lion-crown{transform-box:fill-box;transform-origin:50% 100%;animation:lion-shine 3s ease-in-out infinite}
+@keyframes lion-shine{0%,100%{filter:none}50%{filter:brightness(1.18) drop-shadow(0 0 4px rgba(242,201,76,.8))}}
+.lion--success_habit .lion-heart,.stage-1 .lion-heart,.stage-2 .lion-heart,.stage-3 .lion-heart{transform-origin:50% 50%}
+@media (min-width:768px){.lion-toast{bottom:28px}}

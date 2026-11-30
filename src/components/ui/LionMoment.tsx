@@ -1,17 +1,36 @@
-// Moments du Lion (façon compagnon d'apprentissage) : une courte célébration plein écran quand toutes les habitudes du jour sont faites.
-// Déclenchée par un événement du navigateur : n'importe quel écran peut l'appeler, une seule fois par jour.
+// Interventions de la lionne dans toute l'application (façon compagnon d'apprentissage) :
+//  - bulle éphémère après une action (« Bien joué ! ») ;
+//  - célébration plein écran d'une journée complète (une fois par jour) ;
+//  - « je grandis ! » à chaque nouveau palier (lionceau → jeune lionne → lionne → reine).
+// N'importe quel écran déclenche ces moments par un événement du navigateur ; un seul composant les affiche.
 import { useEffect, useState } from 'react'
-import { Lion } from './Lion'
+import { Lion, type LionState, type Stage } from './Lion'
+import { STAGES } from '../../features/lioness/growth'
 
-const EVENT = 'believe:lion-moment'
+const EVENT = 'believe:lion'
+type Detail =
+  | { kind: 'say'; text: string; state: LionState }
+  | { kind: 'day'; day: string }
+  | { kind: 'level'; stage: Stage }
+
 let lastDay = ''
+let currentStage: Stage = 0
+/** Palier affiché par les bulles et moments (mis à jour par l'application). */
+export const setLionStage = (s: Stage) => { currentStage = s }
 
-/** Annonce une journée complète ; sans effet si elle a déjà été célébrée aujourd'hui (ou si le mouvement est réduit : message seul). */
+const send = (d: Detail) => dispatchEvent(new CustomEvent<Detail>(EVENT, { detail: d }))
+
+/** Petite bulle de la lionne, quelques secondes, au-dessus de la barre du bas. */
+export function lionSay(text: string, state: LionState = 'success_habit'): void { send({ kind: 'say', text, state }) }
+
+/** Journée complète : célébrée une seule fois par jour. */
 export function celebrateDay(day: string): void {
   if (lastDay === day) return
   lastDay = day
-  dispatchEvent(new CustomEvent(EVENT, { detail: { day } }))
+  send({ kind: 'day', day })
 }
+
+export function celebrateLevel(stage: Stage): void { send({ kind: 'level', stage }) }
 
 /** Vrai quand ce changement fait passer la journée à « toutes les habitudes faites ». */
 export const completesDay = (habitIds: readonly string[], before: readonly string[], after: readonly string[]): boolean => {
@@ -20,25 +39,37 @@ export const completesDay = (habitIds: readonly string[], before: readonly strin
 }
 
 export function LionMoment() {
-  const [open, setOpen] = useState(false)
+  const [big, setBig] = useState<Extract<Detail, { kind: 'day' | 'level' }> | null>(null)
+  const [say, setSay] = useState<Extract<Detail, { kind: 'say' }> | null>(null)
   useEffect(() => {
-    const on = () => setOpen(true)
+    const on = (e: Event) => {
+      const d = (e as CustomEvent<Detail>).detail
+      if (d.kind === 'say') setSay(d); else { setSay(null); setBig(d) }
+    }
     addEventListener(EVENT, on)
     return () => removeEventListener(EVENT, on)
   }, [])
-  useEffect(() => {
-    if (!open) return
-    const t = setTimeout(() => setOpen(false), 3200)
-    return () => clearTimeout(t)
-  }, [open])
-  if (!open) return null
+  useEffect(() => { if (!say) return; const t = setTimeout(() => setSay(null), 2600); return () => clearTimeout(t) }, [say])
+  useEffect(() => { if (!big) return; const t = setTimeout(() => setBig(null), big.kind === 'level' ? 5000 : 3200); return () => clearTimeout(t) }, [big])
   return (
-    <div className="lion-moment" role="status" aria-live="polite" onClick={() => setOpen(false)}>
-      <div className="card">
-        <Lion state="success_habit" size={150} />
-        <p>Journée complète ! Toutes vos habitudes sont faites.</p>
-        <button className="btn" onClick={() => setOpen(false)}>Continuer</button>
-      </div>
-    </div>
+    <>
+      {say && (
+        <div className="lion-toast" role="status" aria-live="polite">
+          <Lion state={say.state} size={54} stage={currentStage} decorative />
+          <p className="bubble">{say.text}</p>
+        </div>
+      )}
+      {big && (
+        <div className="lion-moment" role="status" aria-live="polite" onClick={() => setBig(null)}>
+          <div className="card">
+            <Lion state="success_habit" size={150} stage={big.kind === 'level' ? big.stage : currentStage} />
+            {big.kind === 'day'
+              ? <p>Journée complète ! Toutes vos habitudes sont faites.</p>
+              : <><p>Je grandis grâce à toi !</p><p className="mut" style={{ fontWeight: 600, fontSize: '1rem', marginTop: 0 }}>Nouveau palier : {STAGES[big.stage].name}{big.stage === 3 ? ', la reine couronnée.' : '.'}</p></>}
+            <button className="btn" onClick={() => setBig(null)}>Continuer</button>
+          </div>
+        </div>
+      )}
+    </>
   )
 }

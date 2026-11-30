@@ -64,7 +64,7 @@ export interface State {
   notes: Note[]; prompter: Prompter; prayers: Prayer[]; books: MyBook[]; pages: Record<string, number>; course: Course
   quiz: Quiz; exo: Exo; impro: Impro; cycle: Cycle
   /** ui.covers : afficher les couvertures de livres hébergées par des sites tiers (désactivé par défaut : ces sites verraient l'adresse IP). */
-  share: { vis: Record<string, boolean> }; settings: Settings; ui: { onboard: boolean; verseDay: string | null; covers: boolean; goal?: Goal }
+  share: { vis: Record<string, boolean> }; settings: Settings; ui: { onboard: boolean; verseDay: string | null; covers: boolean; goal?: Goal; /** Dernier palier de la lionne déjà célébré (0 à 3). */ lionStage?: number }
 }
 
 /** Clé de l'état courant (v2). L'ancienne clé v1 est lue une fois pour migrer, puis retirée : un retour à une ancienne version ne peut pas écraser les données v2. */
@@ -157,7 +157,7 @@ const schema = V.obj({
   cycle: V.obj({ mode: V.lit('off', 'cycle', 'recup'), starts: V.arr(V.day, 400), rec: V.rec(tri, 4000, DAYKEY), en: V.rec(V.int(1, 5), 4000, DAYKEY) }),
   share: V.obj({ vis: V.rec(V.bool, 20, shareKey) }),
   settings: V.obj({ theme: V.lit('auto', 'light', 'dark', 'oled'), motion: V.lit('auto', 'reduced'), haptics: V.bool, sounds: V.bool, remind: V.lit(0, 10, 30, 60, 120) }),
-  ui: V.obj({ onboard: V.bool, verseDay: V.nul(V.day), covers: V.bool, goal: V.opt(V.lit('elegance', 'discipline', 'sport', 'spiritualite')) }),
+  ui: V.obj({ onboard: V.bool, verseDay: V.nul(V.day), covers: V.bool, goal: V.opt(V.lit('elegance', 'discipline', 'sport', 'spiritualite')), lionStage: V.opt(V.int(0, 3)) }),
   calm: V.opt(V.arr(V.day, 400)),
   groceries: V.opt(V.arr(V.obj({ id: V.str(80, 1), t: V.str(120, 1), done: V.bool }), 300)),
   nudge: V.opt(V.obj({ on: V.bool, last: V.nul(V.pat(/^\d{4}-\d{2}-\d{2}@\d{1,2}$/, 20)) })),
