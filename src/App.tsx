@@ -7,6 +7,9 @@ import { focusPrayerField } from './Prayers'
 import Logo from './Logo'
 import Onboarding from './Onboarding'
 import { useAccount } from './features/auth/useAccount'
+import { useEntitlement } from './features/billing/useEntitlement'
+import { Paywall } from './features/billing/Paywall'
+import type { PaywallContext } from './features/billing/plans'
 import { Badge, Dialog, Skeleton, haptic, useSwipe } from './ui'
 import type { Msg, P, Upd } from './ui'
 import { abortRun, useRun } from './run'
@@ -122,6 +125,8 @@ export default function App() {
   useEffect(() => { if (pomo.finished) { pomo.finished = false; upd(s => { s.pomos[today()] = (s.pomos[today()] ?? 0) + 1 }, 'Pomodoro terminé : prenez une pause.') } })
   const rem = useReminders(S, upd, locked)
   const account = useAccount(S, locked)
+  const ent = useEntitlement(account)
+  const [pw, setPw] = useState<PaywallContext | null>(null)
   /** Verrouillage automatique : retour dans l'application après le délai choisi, ou inactivité (au moins 1 minute). */
   useEffect(() => {
     const cfg = readPin()
@@ -145,7 +150,7 @@ export default function App() {
   }, [])
 
   const [a, sub] = seg(h), n = /^\d+$/.test(a) ? +a : 0, r = n >= 1 && n <= 13 ? R[n - 1] : null
-  const p: P & { purge: () => Promise<boolean>; inst: (() => void) | null; pinChanged: () => void } = { S, upd, m, setM, sub, account, purge, inst: ip?.prompt ? () => { ip.prompt?.(); setIp(null) } : null, pinChanged: () => setPinV(v => v + 1) }
+  const p: P & { purge: () => Promise<boolean>; inst: (() => void) | null; pinChanged: () => void } = { S, upd, m, setM, sub, account, ent, paywall: setPw, purge, inst: ip?.prompt ? () => { ip.prompt?.(); setIp(null) } : null, pinChanged: () => setPinV(v => v + 1) }
   const sw = useSwipe(d => {
     const i = MAIN.indexOf(a), j = i + d
     if (i < 0 || j < 0 || j >= MAIN.length) return false
@@ -202,6 +207,7 @@ export default function App() {
         <button className="btn alt" style={{ marginTop: 10, width: '100%' }} onClick={() => setSheet(false)}>Fermer</button>
       </Dialog>
       <VerseModal S={S} upd={upd} open={vm} onClose={closeVerse} />
+      {pw && <Paywall context={pw} account={account} ent={ent} onClose={() => setPw(null)} />}
     </>
   )
 }

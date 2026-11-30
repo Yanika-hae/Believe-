@@ -25,6 +25,44 @@ enabled = true
 client_id = "env(SUPABASE_AUTH_APPLE_CLIENT_ID)"
 secret = "env(SUPABASE_AUTH_APPLE_SECRET)"
 
+# verify_jwt = false : authentification propre à la fonction (signature Stripe, secret RevenueCat) ou connexion facultative (redirection affiliée).
+
 [functions.sync-onboarding-migration]
 verify_jwt = true
+import_map = "./functions/import_map.json"
+
+[functions.ai-consult]
+verify_jwt = true
+import_map = "./functions/import_map.json"
+
+[functions.scanner-analyze]
+verify_jwt = true
+import_map = "./functions/import_map.json"
+
+[functions.stripe-checkout]
+verify_jwt = true
+import_map = "./functions/import_map.json"
+
+[functions.stripe-portal]
+verify_jwt = true
+import_map = "./functions/import_map.json"
+
+[functions.account-export]
+verify_jwt = true
+import_map = "./functions/import_map.json"
+
+[functions.account-delete]
+verify_jwt = true
+import_map = "./functions/import_map.json"
+
+[functions.webhooks-stripe]
+verify_jwt = false
+import_map = "./functions/import_map.json"
+
+[functions.webhooks-revenuecat]
+verify_jwt = false
+import_map = "./functions/import_map.json"
+
+[functions.affiliate-redirect]
+verify_jwt = false
 import_map = "./functions/import_map.json"

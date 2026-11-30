@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { CATS, addD, dayPct, iso, isoWk, monday, streak, today, uid } from './lib'
+import { needsProForHabit } from './features/billing/plans'
 import type { Habit } from './lib'
 import { DN, Dialog, Flash } from './ui'
 import type { P } from './ui'
@@ -30,7 +31,7 @@ function EditHabit({ h, S, upd, onClose }: { h: Habit; S: P['S']; upd: P['upd'];
   )
 }
 
-export default function Habits({ S, upd, m, setM }: P) {
+export default function Habits({ S, upd, m, setM, account, ent, paywall }: P) {
   const [flt, setFlt] = useState('Tous'), [pend, setPend] = useState<string | null>(null), [ren, setRen] = useState<Habit | null>(null), [nn, setNn] = useState(''), [nc, setNc] = useState<string>(CATS[0])
   const mon = monday(new Date()), days = [0, 1, 2, 3, 4, 5, 6].map(i => addD(mon, i)), t = today(), w = isoWk(mon)[1]
   const fm = (d: Date) => d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })
@@ -44,6 +45,10 @@ export default function Habits({ S, upd, m, setM }: P) {
     const n = nn.trim().slice(0, 60)
     if (!n) return setM({ e: 1, t: 'Saisissez un nom d’habitude.' })
     if (S.habits.some(h => h.n.toLowerCase() === n.toLowerCase())) return setM({ e: 1, t: 'Cette habitude existe déjà.' })
+    // Offre gratuite : 3 habitudes personnalisées (les suggestions ne comptent pas, les habitudes existantes ne sont jamais retirées).
+    // Appliqué seulement quand Believe Pro est disponible sur ce déploiement et que l'état de l'abonnement est connu (jamais de blocage hors ligne).
+    const custom = S.habits.filter(h => !h.k).length
+    if (account?.available && ent && paywall && (ent.status === 'ready' || ent.status === 'signed_out') && needsProForHabit(custom, ent.isPro)) return paywall('habits')
     setNn(''); upd(s => { s.habits.push({ id: uid('h'), n, c: nc }) }, 'Habitude ajoutée.')
   }
   return (

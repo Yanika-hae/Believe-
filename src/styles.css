@@ -199,3 +199,6 @@ fieldset{min-width:0}
 .rate label.rd:has(input:checked){background:var(--soft);border-color:var(--pri)}
 .bars.dense{gap:3px;height:84px}.bars.dense i{border-radius:3px 3px 0 0}
 .dish{margin:0 0 12px}.dish img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px;background:var(--soft)}.dish figcaption{margin-top:4px}
+/* Lot 1-2 : messages, cases de consentement, action destructive (thèmes via variables existantes). */
+.err{color:var(--err)}.chk{display:flex;gap:10px;align-items:flex-start;margin:.6em 0;line-height:1.4}.chk input{margin-top:.2em;flex:none;width:20px;height:20px}
+.btn.danger{background:var(--err);color:var(--onpri);border-color:var(--err)}

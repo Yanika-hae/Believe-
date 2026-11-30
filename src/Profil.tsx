@@ -4,8 +4,10 @@ import type { P } from './ui'
 import { BadgeList } from './BilanPage'
 import { ProfileForm } from './ProfileForm'
 import { AccountCard } from './features/auth/AccountCard'
+import { DataRightsCard } from './features/auth/DataRightsCard'
+import { ProCard } from './features/billing/ProCard'
 
-export default function ProfilePage({ S, upd, m, setM, account }: P) {
+export default function ProfilePage({ S, upd, m, setM, account, ent, paywall, purge }: P) {
   const p = S.profile
   const est = p && (() => {
     const b = bmr(p), imc = bmi(p.w, p.h).toFixed(1)
@@ -16,9 +18,11 @@ export default function ProfilePage({ S, upd, m, setM, account }: P) {
       <h1>Identité et profil</h1>
       <Flash m={m} />
       {account && <AccountCard account={account} />}
+      {account && ent && paywall && <ProCard account={account} ent={ent} openPaywall={paywall} />}
       <ProfileForm S={S} upd={upd} setM={setM} />
       {est}
       <BadgeList S={S} />
+      {account && <DataRightsCard account={account} purge={purge} />}
     </>
   )
 }
