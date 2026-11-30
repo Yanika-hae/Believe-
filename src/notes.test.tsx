@@ -64,17 +64,17 @@ describe('Rubrique 11 : notes', () => {
     fireEvent.click(btn('Apaisement et prière (IA) pour la note Poursuivi'))
     const shown = screen.getByLabelText('Texte exact qui sera envoyé').textContent!
     expect(shown).toBe(SOOTHE + NOTE.b); expect(shown).toContain('N’interprète pas le rêve')
-    expect(f).not.toHaveBeenCalled(); expect(screen.queryByRole('button', { name: 'Envoyer cette note à l’IA' })).toBeNull() // pas d’accord : pas de bouton d’envoi
+    expect(f).not.toHaveBeenCalled(); expect(screen.queryByRole('button', { name: 'Envoyer cette note au Compagnon' })).toBeNull() // pas d’accord : pas de bouton d’envoi
     fireEvent.click(btn('Donner mon accord pour l’IA')); expect(stored().consents.ai).toBe(true); expect(f).not.toHaveBeenCalled() // l’accord seul n’envoie rien
-    fireEvent.click(btn('Envoyer cette note à l’IA')); await tick(10)
+    fireEvent.click(btn('Envoyer cette note au Compagnon')); await tick(10)
     expect(f).toHaveBeenCalledTimes(1)
     const body = JSON.parse(f.mock.calls[0][1].body)
     expect(Object.keys(body).sort()).toEqual(['context', 'messages', 'mode']); expect(body).toEqual({ mode: 'spirit', messages: [{ role: 'user', content: shown }], context: '' })
     expect(JSON.stringify(body)).not.toContain('Ada') // ni profil ni autre donnée
-    expect(screen.getByText('Généré par IA')).toBeTruthy(); expect(screen.getByText('Respirez doucement. Que la paix vous garde.')).toBeTruthy()
+    expect(screen.getByText('Conseil du Compagnon')).toBeTruthy(); expect(screen.getByText('Respirez doucement. Que la paix vous garde.')).toBeTruthy()
     expect(stored().notes[0].b).toBe(NOTE.b) // rien n’est ajouté sans demande
     fireEvent.click(btn('Ajouter à ma note'))
-    expect(stored().notes[0].b).toContain('— Apaisement et prière générés par IA —'); expect(stored().notes[0].b).toContain('Que la paix vous garde.'); expect(screen.getByText(/signalé comme généré par IA/)).toBeTruthy()
+    expect(stored().notes[0].b).toContain('— Apaisement et prière proposés par le Compagnon —'); expect(stored().notes[0].b).toContain('Que la paix vous garde.'); expect(screen.getByText(/signalé comme proposé par le Compagnon/)).toBeTruthy()
   })
 
   it('cauchemar : annuler n’envoie rien ; erreur serveur expliquée ; note trop longue tronquée à ' + SEND_MAX + ' caractères avec avertissement', async () => {
@@ -85,8 +85,8 @@ describe('Rubrique 11 : notes', () => {
     expect(screen.queryByLabelText('Texte exact qui sera envoyé')).toBeNull()
     fireEvent.click(btn('Apaisement et prière (IA) pour la note Très long'))
     expect(screen.getByLabelText('Texte exact qui sera envoyé').textContent).toHaveLength(SOOTHE.length + SEND_MAX); expect(screen.getByText(/seuls les 3 000 premiers sont envoyés/)).toBeTruthy()
-    fireEvent.click(btn('Envoyer cette note à l’IA')); await tick(10)
-    expect(screen.getByText(/Configuration requise/)).toBeTruthy(); expect(screen.getByRole('button', { name: 'Envoyer cette note à l’IA' })).toBeTruthy() // on peut réessayer
+    fireEvent.click(btn('Envoyer cette note au Compagnon')); await tick(10)
+    expect(screen.getByText(/Configuration requise/)).toBeTruthy(); expect(screen.getByRole('button', { name: 'Envoyer cette note au Compagnon' })).toBeTruthy() // on peut réessayer
     expect(stored().notes[1].b).toHaveLength(SEND_MAX + 500)
   })
 })

@@ -6,15 +6,34 @@ import { askAI, errText } from './ai'
 import { Dialog, Flash, canSay, say, stopSay } from './ui'
 import type { P, Upd } from './ui'
 import PrayerWall from './Prayers'
+import { useTranslation } from 'react-i18next'
+import { Lion, lionStateFor } from './components/ui/Lion'
+import { addD, iso } from './lib'
+
+/** Mascotte en tête de l'accueil : son état suit l'heure et l'avancement des habitudes du jour. */
+function LionHero({ S }: { S: State }) {
+  const { t } = useTranslation()
+  const now = new Date(), k = today(), y = iso(addD(now, -1))
+  const ids = new Set(S.habits.map(h => h.id))
+  const done = (S.checks[k] ?? []).filter(id => ids.has(id)).length
+  const hadHistory = Object.keys(S.checks).some(d => d < y)
+  const state = lionStateFor({ hour: now.getHours(), done, total: S.habits.length, missedYesterday: hadHistory && !(S.checks[y] ?? []).length, calm: (S.calm ?? []).includes(k) })
+  return (
+    <div className="lion-hero">
+      <Lion state={state} size={84} />
+      <p className="mut">{t(`lion.line.${state}`)}</p>
+    </div>
+  )
+}
 
 /** Texte lu à voix haute : le verset, puis sa référence prononcée (« Psaume 46, verset 6 »). */
 const readVerse = (v: Verse) => v[1] + ' ' + refSpoken(v[0])
 const nextVerse = (s: State) => { const c = s.verse && s.verse.d === today() ? s.verse.i : dayIdx(); s.verse = { d: today(), i: (c + 1) % vlist(s).length } }
 
-/** Encouragement de Believe AI, clairement distingué du texte biblique ; envoie uniquement le verset affiché, sur clic. */
+/** Encouragement du Compagnon Believe, clairement distingué du texte biblique ; envoie uniquement le verset affiché, sur clic. */
 function Encourage({ S, v }: { S: State; v: Verse }) {
   const [txt, setTxt] = useState(''), [busy, setBusy] = useState(false), [er, setEr] = useState(''), ac = useRef<AbortController | null>(null)
-  if (!S.consents.ai) return <p className="mut">Pour recevoir un encouragement écrit par Believe AI, donnez votre accord à l’IA dans la rubrique 3.</p>
+  if (!S.consents.ai) return <p className="mut">Pour recevoir un encouragement écrit par le Compagnon Believe, donnez votre accord à l’IA dans la rubrique 3.</p>
   const go = async () => {
     setBusy(true); setEr(''); ac.current = new AbortController()
     try {
@@ -24,10 +43,10 @@ function Encourage({ S, v }: { S: State; v: Verse }) {
   }
   return (
     <div style={{ marginTop: 10 }}>
-      <button className="btn alt" disabled={busy} onClick={go}>Encouragement de Believe AI</button>
-      {busy && <> <span className="mut" role="status">Believe AI écrit…</span> <button className="chip" onClick={() => ac.current?.abort()}>Annuler</button></>}
+      <button className="btn alt" disabled={busy} onClick={go}>Encouragement du Compagnon Believe</button>
+      {busy && <> <span className="mut" role="status">Le Compagnon Believe écrit…</span> <button className="chip" onClick={() => ac.current?.abort()}>Annuler</button></>}
       {er && <p className="ko" role="alert">{errText(er)}</p>}
-      {txt && <div className="ai"><span className="tag">Généré par IA, distinct du texte biblique</span><p>{txt}</p></div>}
+      {txt && <div className="ai"><span className="tag">Conseil du Compagnon, distinct du texte biblique</span><p>{txt}</p></div>}
     </div>
   )
 }
@@ -55,6 +74,7 @@ export default function Home({ S, upd, m, sub }: P) {
   return (
     <>
       <h1>{p ? 'Bonjour ' + p.name : 'Bienvenue'}</h1>
+      <LionHero S={S} />
       <p className="mut">{p ? 'Prêt' + (p.g === 'F' ? 'e' : '') + ' pour aujourd’hui ?' : 'Renseignez votre profil pour recevoir des versets adaptés.'}</p>
       <Flash m={m} />
       <div className="story" aria-label="Indicateurs du jour">

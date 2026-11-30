@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 /**
- * Dictée vocale de la rubrique 3 (Believe AI). Elle passe par la reconnaissance vocale du navigateur (API Web Speech) : selon le navigateur (Chrome, Safari), le son est envoyé à Google ou
+ * Dictée vocale de la rubrique 3 (Compagnon Believe). Elle passe par la reconnaissance vocale du navigateur (API Web Speech) : selon le navigateur (Chrome, Safari), le son est envoyé à Google ou
  * à Apple pour être transcrit. Believe ne reçoit que le texte, ne garde aucun enregistrement et n'envoie rien tout seul : le texte dicté est ajouté au champ de la question, que la personne
  * relit avant d'appuyer sur « Envoyer ». Le micro n'est ouvert que le temps d'une phrase lancée par un clic, et relâché dès que la page est quittée ou masquée.
  */

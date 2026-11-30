@@ -223,7 +223,7 @@ describe('Rubrique 13 : quiz', () => {
     fireEvent.click(btn('Générer 6 questions')); await tick(10)
     expect(f).toHaveBeenCalledTimes(1)
     const body = JSON.parse(f.mock.calls[0][1].body); expect(body).toEqual({ mode: 'quiz', messages: [{ role: 'user', content: genRequest('Biblique') }] }); expect(JSON.stringify(body)).not.toContain('Ada')
-    expect(screen.getByText(/3 nouvelles questions ajoutées \(thème « Biblique »\), signalées « Généré par IA »\. Vérifiez les réponses importantes\. 2 questions refusées \(forme invalide\)\. 1 doublon écarté\./)).toBeTruthy()
+    expect(screen.getByText(/3 nouvelles questions ajoutées \(thème « Biblique »\), signalées « Conseil du Compagnon »\. Vérifiez les réponses importantes\. 2 questions refusées \(forme invalide\)\. 1 doublon écarté\./)).toBeTruthy()
     expect(stored().quiz.gen).toHaveLength(3); expect(stored().quiz.gen.every((g: { id: string; c: string }) => g.id.startsWith('g') && g.c === 'Biblique')).toBe(true)
     expect(screen.getByText(new RegExp('Questions inédites restantes : ' + (BANK.length + 3) + ' sur ' + (BANK.length + 3)))).toBeTruthy()
     // la même réponse rejouée n’ajoute plus rien (doublons)
@@ -239,13 +239,13 @@ describe('Rubrique 13 : quiz', () => {
     expect(screen.getByText(/Configuration requise/)).toBeTruthy(); expect(stored().quiz.gen).toEqual([]); expect(btn('Générer 6 questions')).toBeTruthy() // on peut réessayer
   })
 
-  it('questions générées par IA : servies comme les autres, signalées « Généré par IA » avec rappel de vérifier', async () => {
+  it('questions générées par IA : servies comme les autres, signalées « Conseil du Compagnon » avec rappel de vérifier', async () => {
     const gen = [1, 2, 3].map(n => { const g = GOOD(n); return { id: 'g' + qhash(g.q), c: 'Rhétorique' as const, ...g } })
     await mount('#/13/quiz', s => { s.quiz.seen = BANK.map(q => q.id); s.quiz.hashes = BANK.map(q => qhash(q.q)); s.quiz.gen = gen })
     expect(screen.getByText(/Il ne reste que 3 questions inédites : le quiz sera plus court/)).toBeTruthy()
     fireEvent.click(btn('Commencer le quiz du jour'))
-    expect(stored().quiz.cur.ids.sort()).toEqual(gen.map(g => g.id).sort()); expect(screen.getByText('Généré par IA')).toBeTruthy()
-    fireEvent.click(optBtns()[0]); expect(screen.getByText('Question générée par IA : vérifiez les réponses importantes.')).toBeTruthy()
+    expect(stored().quiz.cur.ids.sort()).toEqual(gen.map(g => g.id).sort()); expect(screen.getByText('Conseil du Compagnon')).toBeTruthy()
+    fireEvent.click(optBtns()[0]); expect(screen.getByText('Question proposée par le Compagnon : vérifiez les réponses importantes.')).toBeTruthy()
   })
 })
 
@@ -295,28 +295,28 @@ describe('Rubrique 13 : improvisation', () => {
     expect(stored().impro.hist[0].sec).toBe(0); expect(screen.getByText(/^Improvisation enregistrée dans l’historique : chrono non utilisé, difficulté \d sur 5\.$/)).toBeTruthy(); expect(screen.getByRole('list', { name: 'Dernières improvisations' }).textContent).toContain('chrono non utilisé')
   })
 
-  it('Conseil Believe AI : texte exact montré, accord puis clic requis, conseil signalé IA, non enregistré, effacé au changement de sujet', async () => {
+  it('Conseil du Compagnon Believe : texte exact montré, accord puis clic requis, conseil signalé IA, non enregistré, effacé au changement de sujet', async () => {
     const f = vi.fn().mockResolvedValue({ status: 200, ok: true, json: async () => ({ text: 'Ouvrez par une image, développez en trois temps, concluez court.', model: 'gemini-test' }) })
     vi.stubGlobal('fetch', f)
     await mount('#/13/impro', s => { s.profile = { g: 'F', name: 'Ada', age: 30, h: 170, w: 65, t: 60, ws: 71, lv: 'I', sx: 'F' } })
     fireEvent.click(btn('Obtenir un sujet')); const sub = decode(stored().impro.cur)!
-    fireEvent.click(btn('Conseil Believe AI'))
+    fireEvent.click(btn('Conseil du Compagnon Believe'))
     const shown = screen.getByLabelText('Texte exact qui sera envoyé').textContent!
     expect(shown).toBe(adviceRequest(sub)); expect(shown).toContain(sub.text); expect(f).not.toHaveBeenCalled()
-    expect(screen.queryByRole('button', { name: 'Envoyer ce sujet à l’IA' })).toBeNull() // pas d’accord : pas de bouton d’envoi
+    expect(screen.queryByRole('button', { name: 'Envoyer ce sujet au Compagnon' })).toBeNull() // pas d’accord : pas de bouton d’envoi
     fireEvent.click(btn('Donner mon accord pour l’IA')); expect(stored().consents.ai).toBe(true); expect(f).not.toHaveBeenCalled()
-    fireEvent.click(btn('Envoyer ce sujet à l’IA')); await tick(10)
+    fireEvent.click(btn('Envoyer ce sujet au Compagnon')); await tick(10)
     expect(f).toHaveBeenCalledTimes(1)
     const body = JSON.parse(f.mock.calls[0][1].body); expect(body).toEqual({ mode: 'eloquence', messages: [{ role: 'user', content: shown }], context: '' }); expect(JSON.stringify(body)).not.toContain('Ada')
-    expect(screen.getByText('Généré par IA')).toBeTruthy(); expect(screen.getByText('Ouvrez par une image, développez en trois temps, concluez court.')).toBeTruthy()
+    expect(screen.getByText('Conseil du Compagnon')).toBeTruthy(); expect(screen.getByText('Ouvrez par une image, développez en trois temps, concluez court.')).toBeTruthy()
     expect(localStorage.getItem(KEY)).not.toContain('Ouvrez par une image') // le conseil n’est pas gardé
     fireEvent.click(btn('Nouveau sujet')); expect(screen.queryByText('Ouvrez par une image, développez en trois temps, concluez court.')).toBeNull()
   })
 
-  it('Conseil Believe AI : service non configuré = message clair et nouvel essai possible', async () => {
+  it('Conseil du Compagnon Believe : service non configuré = message clair et nouvel essai possible', async () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ status: 503, ok: false, json: async () => ({ error: 'not_configured' }) }))
-    await mount('#/13/impro', s => { s.consents.ai = true }); fireEvent.click(btn('Obtenir un sujet')); fireEvent.click(btn('Conseil Believe AI')); fireEvent.click(btn('Envoyer ce sujet à l’IA')); await tick(10)
-    expect(screen.getByText(/Configuration requise/)).toBeTruthy(); expect(btn('Envoyer ce sujet à l’IA')).toBeTruthy()
+    await mount('#/13/impro', s => { s.consents.ai = true }); fireEvent.click(btn('Obtenir un sujet')); fireEvent.click(btn('Conseil du Compagnon Believe')); fireEvent.click(btn('Envoyer ce sujet au Compagnon')); await tick(10)
+    expect(screen.getByText(/Configuration requise/)).toBeTruthy(); expect(btn('Envoyer ce sujet au Compagnon')).toBeTruthy()
   })
 })
 
@@ -336,7 +336,7 @@ describe('Rubrique 13 : ensemble', () => {
     await mount('#/13/exo', (s: State) => { s.consents.ai = true; s.consents.mic = true }); await tick(20)
     fireEvent.click(within(cards()[0]).getByRole('button', { name: /^Ouvrir/ })); fireEvent.click(btn('Fermer'))
     fireEvent.click(btn('Quiz')); fireEvent.click(btn('Commencer le quiz du jour')); answer(true); fireEvent.click(btn('Question suivante'))
-    fireEvent.click(btn('Improvisation')); fireEvent.click(btn('Obtenir un sujet')); fireEvent.click(btn('Conseil Believe AI')); fireEvent.click(btn('J’ai terminé cette improvisation'))
+    fireEvent.click(btn('Improvisation')); fireEvent.click(btn('Obtenir un sujet')); fireEvent.click(btn('Conseil du Compagnon Believe')); fireEvent.click(btn('J’ai terminé cette improvisation'))
     expect(f).not.toHaveBeenCalled()
   })
 })

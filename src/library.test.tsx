@@ -213,7 +213,7 @@ describe('Rubrique 12 : Mes livres et marque-pages des habitudes', () => {
   })
 })
 
-describe('Rubrique 12 : fiche de synthèse par Believe AI', () => {
+describe('Rubrique 12 : fiche de synthèse par le Compagnon Believe', () => {
   const FICHE = { idee: 'Un roman sur les premières impressions.', points: ['Les apparences trompent.', 'Elizabeth révise son jugement.', 'Darcy corrige son orgueil.'], retenir: 'Vérifier avant de juger.', pour_qui: 'Les amateurs de romans classiques.', fiabilite: 'Livre très connu : fiche fiable dans l’ensemble.' }
   const LIVRE = { ...MY, id: 'gu:1342', t: 'Pride and Prejudice', a: 'Jane Austen', src: 'gu' as const, ref: '1342', url: 'https://www.gutenberg.org/ebooks/1342', desc: 'Un roman célèbre.', page: 0 }
 
@@ -223,12 +223,12 @@ describe('Rubrique 12 : fiche de synthèse par Believe AI', () => {
     fireEvent.click(btn('Créer une fiche de synthèse (IA) : Pride and Prejudice'))
     const shown = screen.getByLabelText('Texte exact qui sera envoyé').textContent!
     expect(shown).toBe(ficheAsk(LIVRE)); expect(shown).toBe('Livre : « Pride and Prejudice »\nAuteur : Jane Austen\nDescriptif du catalogue (Project Gutenberg) : Un roman célèbre.\nRédige la fiche de synthèse de ce livre.')
-    expect(f).not.toHaveBeenCalled(); expect(screen.queryByRole('button', { name: 'Envoyer à l’IA' })).toBeNull() // pas d’accord : pas de bouton d’envoi
+    expect(f).not.toHaveBeenCalled(); expect(screen.queryByRole('button', { name: 'Envoyer au Compagnon' })).toBeNull() // pas d’accord : pas de bouton d’envoi
     fireEvent.click(btn('Donner mon accord pour l’IA')); expect(stored().consents.ai).toBe(true); expect(f).not.toHaveBeenCalled()
-    fireEvent.click(btn('Envoyer à l’IA')); await tick(10)
+    fireEvent.click(btn('Envoyer au Compagnon')); await tick(10)
     expect(f).toHaveBeenCalledTimes(1); expect(f.mock.calls[0][0]).toBe('/api/ai'); const body = JSON.parse(f.mock.calls[0][1].body)
     expect(body).toEqual({ mode: 'book', messages: [{ role: 'user', content: shown }] }); expect(JSON.stringify(body)).not.toContain('Ada'); expect(body.image).toBeUndefined()
-    expect(screen.getByText('Généré par IA')).toBeTruthy(); expect(screen.getByText('Un roman sur les premières impressions.')).toBeTruthy(); expect(screen.getByText('Darcy corrige son orgueil.')).toBeTruthy(); expect(screen.getByText(/Modèle : gemini-test, le /)).toBeTruthy()
+    expect(screen.getByText('Conseil du Compagnon')).toBeTruthy(); expect(screen.getByText('Un roman sur les premières impressions.')).toBeTruthy(); expect(screen.getByText('Darcy corrige son orgueil.')).toBeTruthy(); expect(screen.getByText(/Modèle : gemini-test, le /)).toBeTruthy()
     expect(stored().books[0].f ?? null).toBeNull() // rien n’est gardé sans demande
     fireEvent.click(btn('Garder la fiche avec le livre')); expect(stored().books[0].f).toMatchObject({ idee: FICHE.idee, points: FICHE.points, retenir: FICHE.retenir, pour: FICHE.pour_qui, fia: FICHE.fiabilite, m: 'gemini-test', d: TODAY() })
     expect(screen.getByText('Fiche gardée avec le livre.')).toBeTruthy()
@@ -240,18 +240,18 @@ describe('Rubrique 12 : fiche de synthèse par Believe AI', () => {
     const f = vi.fn().mockResolvedValueOnce(fail(503, { error: 'not_configured' })).mockResolvedValueOnce(ok({ data: { idee: 'seule' }, model: 'm' })).mockResolvedValueOnce(ok({ data: FICHE, model: 'm2' })); vi.stubGlobal('fetch', f)
     await mount('#/12/mes-livres', s => { s.consents.ai = true; s.books = [LIVRE] })
     fireEvent.click(btn('Créer une fiche de synthèse (IA) : Pride and Prejudice')); fireEvent.click(btn('Annuler')); expect(f).not.toHaveBeenCalled(); expect(screen.queryByLabelText('Texte exact qui sera envoyé')).toBeNull()
-    fireEvent.click(btn('Créer une fiche de synthèse (IA) : Pride and Prejudice')); fireEvent.click(btn('Envoyer à l’IA')); await tick(10)
-    expect(screen.getByText(/Configuration requise/)).toBeTruthy(); fireEvent.click(btn('Envoyer à l’IA')); await tick(10)
-    expect(screen.getByText('Réponse illisible de l’IA : réessayez.')).toBeTruthy(); expect(stored().books[0].f ?? null).toBeNull()
-    fireEvent.click(btn('Envoyer à l’IA')); await tick(10); expect(screen.getByText('Généré par IA')).toBeTruthy(); expect(f).toHaveBeenCalledTimes(3)
-    fireEvent.click(btn('Fermer sans garder')); expect(stored().books[0].f ?? null).toBeNull(); expect(screen.queryByText('Généré par IA')).toBeNull()
+    fireEvent.click(btn('Créer une fiche de synthèse (IA) : Pride and Prejudice')); fireEvent.click(btn('Envoyer au Compagnon')); await tick(10)
+    expect(screen.getByText(/Configuration requise/)).toBeTruthy(); fireEvent.click(btn('Envoyer au Compagnon')); await tick(10)
+    expect(screen.getByText('Réponse illisible : réessayez.')).toBeTruthy(); expect(stored().books[0].f ?? null).toBeNull()
+    fireEvent.click(btn('Envoyer au Compagnon')); await tick(10); expect(screen.getByText('Conseil du Compagnon')).toBeTruthy(); expect(f).toHaveBeenCalledTimes(3)
+    fireEvent.click(btn('Fermer sans garder')); expect(stored().books[0].f ?? null).toBeNull(); expect(screen.queryByText('Conseil du Compagnon')).toBeNull()
   })
 
   it('livre saisi à la main : seul le titre part, sans descriptif ; les autres livres et pages ne sont jamais envoyés', async () => {
     const f = vi.fn().mockResolvedValue(ok({ data: FICHE, model: 'm' })); vi.stubGlobal('fetch', f)
     await mount('#/12/mes-livres', s => { s.consents.ai = true; s.books = [MY, LIVRE]; s.pages = { [TODAY()]: 33 } })
     fireEvent.click(btn('Créer une fiche de synthèse (IA) : Mon roman')); expect(screen.getByLabelText('Texte exact qui sera envoyé').textContent).toBe('Livre : « Mon roman »\nAuteur : Moi\nRédige la fiche de synthèse de ce livre.')
-    fireEvent.click(btn('Envoyer à l’IA')); await tick(10); const sent = JSON.stringify(f.mock.calls[0][1].body); expect(sent).not.toContain('Pride'); expect(sent).not.toContain('33')
+    fireEvent.click(btn('Envoyer au Compagnon')); await tick(10); const sent = JSON.stringify(f.mock.calls[0][1].body); expect(sent).not.toContain('Pride'); expect(sent).not.toContain('33')
   })
 })
 

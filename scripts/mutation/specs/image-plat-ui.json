@@ -72,9 +72,9 @@
   ]
  ],
  [
-  "R9 mention « Généré par IA » retirée",
+  "R9 mention « Conseil du Compagnon » retirée",
   "src/Sante.tsx",
-  "<figcaption className=\"mut\"><small>Généré par IA : illustration (Google Gemini, filigrane invisible SynthID). La recette réelle peut différer.</small></figcaption>",
+  "<figcaption className=\"mut\"><small>Conseil du Compagnon : illustration (Google Gemini, filigrane invisible SynthID). La recette réelle peut différer.</small></figcaption>",
   "",
   [
    "src/recipes.test.tsx"
@@ -83,8 +83,8 @@
  [
   "R10 image sous le titre",
   "src/Sante.tsx",
-  "{p?.st === 'ok' && <figure className=\"dish\"><img src={p.src} alt={'Illustration du plat générée par IA : ' + r.titre} /><figcaption className=\"mut\"><small>Généré par IA : illustration (Google Gemini, filigrane invisible SynthID). La recette réelle peut différer.</small></figcaption></figure>}\n          <h2>{r.titre}</h2>",
-  "<h2>{r.titre}</h2>{p?.st === 'ok' && <figure className=\"dish\"><img src={p.src} alt={'Illustration du plat générée par IA : ' + r.titre} /><figcaption className=\"mut\"><small>Généré par IA : illustration (Google Gemini, filigrane invisible SynthID). La recette réelle peut différer.</small></figcaption></figure>}",
+  "{p?.st === 'ok' && <figure className=\"dish\"><img src={p.src} alt={'Illustration du plat générée par IA : ' + r.titre} /><figcaption className=\"mut\"><small>Conseil du Compagnon : illustration (Google Gemini, filigrane invisible SynthID). La recette réelle peut différer.</small></figcaption></figure>}\n          <h2>{r.titre}</h2>",
+  "<h2>{r.titre}</h2>{p?.st === 'ok' && <figure className=\"dish\"><img src={p.src} alt={'Illustration du plat générée par IA : ' + r.titre} /><figcaption className=\"mut\"><small>Conseil du Compagnon : illustration (Google Gemini, filigrane invisible SynthID). La recette réelle peut différer.</small></figcaption></figure>}",
   [
    "src/recipes.test.tsx"
   ]

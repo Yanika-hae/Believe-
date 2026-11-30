@@ -16,7 +16,7 @@ const msgOf = errText
 /** Accord à l'IA (et aux photos) pour le scanner et les recettes. */
 const AiGate = ({ upd, photo }: { S: State; upd: Upd; photo: boolean }) => (
   <div className="card"><h2>Consentement</h2>
-    <p>Les données saisies{photo ? ' et la photo (compressée sur votre appareil)' : ''} sont envoyées à votre serveur Believe, puis à Google (API Gemini) pour l’analyse.{photo ? '' : ' Si vous demandez l’image d’une recette, son titre et ses ingrédients sont envoyés de la même façon.'} Selon le niveau d’usage de la clé (gratuit ou payant), Google peut ou non réutiliser ces données (voir README). Rien n’est envoyé sans votre action. Les résultats sont des estimations générées par IA, modifiables avant tout ajout au journal. Retrait possible dans la rubrique 5.</p>
+    <p>Les données saisies{photo ? ' et la photo (compressée sur votre appareil)' : ''} sont envoyées à votre serveur Believe, puis à Google (API Gemini) pour l’analyse.{photo ? '' : ' Si vous demandez l’image d’une recette, son titre et ses ingrédients sont envoyés de la même façon.'} Selon le niveau d’usage de la clé (gratuit ou payant), Google peut ou non réutiliser ces données (voir README). Rien n’est envoyé sans votre action. Les résultats sont des estimations proposées par le Compagnon, modifiables avant tout ajout au journal. Retrait possible dans la rubrique 5.</p>
     <button className="btn" onClick={() => upd(s => { s.consents.ai = true; if (photo) s.consents.photo = true }, 'Consentement enregistré.')}>J’accepte</button></div>
 )
 
@@ -99,7 +99,7 @@ function Scan({ S, upd, setM }: SP) {
       {er && <p className="ko" role="alert">{msgOf(er)}</p>}
       {sc && <div className="card"><h2>Résultat à valider</h2>
         <div className="grid2">{(['n', 'kcal', 'p', 'g', 'l'] as const).map((key, i) => <div key={key}><label htmlFor={'sc' + key}>{['Plat', 'kcal', 'Protéines (g)', 'Glucides (g)', 'Lipides (g)'][i]}</label><input id={'sc' + key} value={sc[key]} onChange={e => setSc({ ...sc, [key]: e.target.value })} /></div>)}</div>
-        <p><b>Conseil :</b> {sc.conseil}</p><p className="mut">Incertitudes : {sc.inc}</p><p className="mut">Généré par IA : estimation à vérifier.</p>
+        <p><b>Conseil :</b> {sc.conseil}</p><p className="mut">Incertitudes : {sc.inc}</p><p className="mut">Conseil du Compagnon : estimation à vérifier.</p>
         <button className="btn" onClick={addIt}>Ajouter au journal</button> <button className="btn alt" onClick={() => setSc(null)}>Ignorer</button></div>}
     </>
   )
@@ -152,8 +152,8 @@ function Recipes({ S, upd, setM }: SP) {
       {rs.length > 0 && <p id="dish-note" className="mut"><small>Image du plat, facultative : créée par l’IA à partir du titre et des ingrédients de la recette (service payant, limité chaque jour). Une recette à la fois.</small></p>}
       {rs.map((r, n) => { const p = pics[n]; return (
         <div className="card" key={r.titre}>
-          {p?.st === 'ok' && <figure className="dish"><img src={p.src} alt={'Illustration du plat générée par IA : ' + r.titre} /><figcaption className="mut"><small>Généré par IA : illustration (Google Gemini, filigrane invisible SynthID). La recette réelle peut différer.</small></figcaption></figure>}
-          <h2>{r.titre}</h2><p className="mut">{r.minutes} min, {r.kcal} kcal par portion (P {r.proteines} g, G {r.glucides} g, L {r.lipides} g). Généré par IA : estimation.</p>
+          {p?.st === 'ok' && <figure className="dish"><img src={p.src} alt={'Illustration du plat générée par IA : ' + r.titre} /><figcaption className="mut"><small>Conseil du Compagnon : illustration (Google Gemini, filigrane invisible SynthID). La recette réelle peut différer.</small></figcaption></figure>}
+          <h2>{r.titre}</h2><p className="mut">{r.minutes} min, {r.kcal} kcal par portion (P {r.proteines} g, G {r.glucides} g, L {r.lipides} g). Conseil du Compagnon : estimation.</p>
           <p><b>Ingrédients :</b> {r.ingredients.join(', ')}</p><ol>{r.etapes.map((x, i) => <li key={i}>{x}</li>)}</ol>
           <div className="row">
             <button className="btn" onClick={() => upd(s => pushMeal(s, { n: r.titre, kcal: r.kcal, p: r.proteines, g: r.glucides, l: r.lipides }, 'IA'), 'Recette ajoutée à l’alimentation après votre validation.')}>Ajouter à l’alimentation</button>

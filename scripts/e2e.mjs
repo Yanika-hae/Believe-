@@ -365,14 +365,14 @@ await T('Fiche de synthèse IA : texte exact montré, accord puis clic requis, u
   await patch(() => { const s = JSON.parse(localStorage.getItem('believe:v2')); s.profile = { g: 'F', name: 'Sentinelle', age: 41, h: 170, w: 61.7, t: 60, ws: 71, lv: 'I', sx: 'F' }; s.consents.ai = false; localStorage.setItem('believe:v2', JSON.stringify(s)) }); await pb.reload(); await pb.waitForSelector('article[aria-label="Mon livre : Pride and Prejudice"]')
   await pb.getByRole('button', { name: 'Créer une fiche de synthèse (IA) : Pride and Prejudice' }).click()
   const shown = await pb.getByLabel('Texte exact qui sera envoyé').textContent(); yes(shown.startsWith('Livre : « Pride and Prejudice »\nAuteur : Austen, Jane') || shown.startsWith('Livre : « Pride and Prejudice »\nAuteur : '), shown)
-  eq(await pb.getByRole('button', { name: 'Envoyer à l’IA' }).count(), 0, 'envoi possible sans accord'); eq(AI.seen.length, 0)
-  await pb.getByRole('button', { name: 'Donner mon accord pour l’IA' }).click(); await pb.getByRole('button', { name: 'Envoyer à l’IA' }).waitFor(); await wait(300); eq(AI.seen.length, 0, 'envoi dès l’accord')
-  await pb.getByRole('button', { name: 'Envoyer à l’IA' }).click(); await pb.waitForSelector('text=Généré par IA'); eq(AI.seen.length, 1)
+  eq(await pb.getByRole('button', { name: 'Envoyer au Compagnon' }).count(), 0, 'envoi possible sans accord'); eq(AI.seen.length, 0)
+  await pb.getByRole('button', { name: 'Donner mon accord pour l’IA' }).click(); await pb.getByRole('button', { name: 'Envoyer au Compagnon' }).waitFor(); await wait(300); eq(AI.seen.length, 0, 'envoi dès l’accord')
+  await pb.getByRole('button', { name: 'Envoyer au Compagnon' }).click(); await pb.waitForSelector('text=Conseil du Compagnon'); eq(AI.seen.length, 1)
   const sent = JSON.parse(AI.seen[0].body); eq(AI.seen[0].method, 'POST'); eq(sent, { mode: 'book', messages: [{ role: 'user', content: shown }] })
   for (const secret of ['Sentinelle', '61.7', '"age"', 'profile', 'consents']) yes(!AI.seen[0].body.includes(secret), 'donnée personnelle envoyée : ' + secret)
   yes((await pb.textContent('main')).includes('Darcy corrige son orgueil.') && (await pb.textContent('main')).includes('Modèle : gemini-simule'), 'fiche ou modèle non affichés')
-  eq((await stateOf()).books[0].f ?? null, null, 'fiche gardée sans demande'); await pb.reload(); await pb.waitForSelector('article[aria-label="Mon livre : Pride and Prejudice"]'); eq(await pb.getByText('Généré par IA').count(), 0, 'fiche non demandée conservée')
-  await pb.getByRole('button', { name: 'Créer une fiche de synthèse (IA) : Pride and Prejudice' }).click(); await pb.getByRole('button', { name: 'Envoyer à l’IA' }).click(); await pb.waitForSelector('text=Généré par IA')
+  eq((await stateOf()).books[0].f ?? null, null, 'fiche gardée sans demande'); await pb.reload(); await pb.waitForSelector('article[aria-label="Mon livre : Pride and Prejudice"]'); eq(await pb.getByText('Conseil du Compagnon').count(), 0, 'fiche non demandée conservée')
+  await pb.getByRole('button', { name: 'Créer une fiche de synthèse (IA) : Pride and Prejudice' }).click(); await pb.getByRole('button', { name: 'Envoyer au Compagnon' }).click(); await pb.waitForSelector('text=Conseil du Compagnon')
   await pb.getByRole('button', { name: 'Garder la fiche avec le livre' }).click(); await pb.waitForSelector('text=Fiche gardée avec le livre.')
   await pb.reload(); await pb.waitForSelector('text=Darcy corrige son orgueil.'); eq((await stateOf()).books[0].f.m, 'gemini-simule')
   await pb.getByRole('button', { name: 'Supprimer la fiche de Pride and Prejudice' }).click(); await pb.getByRole('button', { name: 'Confirmer la suppression de la fiche de Pride and Prejudice' }).click(); await pb.waitForSelector('text=Fiche supprimée.')
@@ -380,9 +380,9 @@ await T('Fiche de synthèse IA : texte exact montré, accord puis clic requis, u
 
 await T('Fiche de synthèse IA : serveur non déployé (page HTML à la place) → « Configuration requise » avec mode d’emploi, jamais « fiche créée »', async () => {
   await B.ctx.unroute(/\/api\/ai$/); await lib('#/12/mes-livres')
-  await pb.getByRole('button', { name: 'Créer une fiche de synthèse (IA) : Pride and Prejudice' }).click(); await pb.getByRole('button', { name: 'Envoyer à l’IA' }).click()
+  await pb.getByRole('button', { name: 'Créer une fiche de synthèse (IA) : Pride and Prejudice' }).click(); await pb.getByRole('button', { name: 'Envoyer au Compagnon' }).click()
   await pb.waitForSelector('[role=alert]:has-text("Configuration requise")'); yes((await pb.textContent('[role=alert]')).includes('GEMINI_API_KEY'), 'mode d’emploi absent')
-  eq(await pb.getByText('Généré par IA').count(), 0, 'fiche affichée sans réponse'); eq((await stateOf()).books[0].f ?? null, null)
+  eq(await pb.getByText('Conseil du Compagnon').count(), 0, 'fiche affichée sans réponse'); eq((await stateOf()).books[0].f ?? null, null)
 })
 
 await T('Balayage tactile réel entre les onglets de la bibliothèque (et du catalogue), rangée d’onglets visible en alternative', async () => {
@@ -620,11 +620,11 @@ await T('Académie, IA : questions supplémentaires et conseil d’improvisation
   const s = await stOf(pb); eq(s.quiz.gen.length, 2); eq(s.quiz.gen.every(g => g.id.startsWith('g') && g.c === 'Rhétorique'), true)
   // elles sont servies comme les autres, signalées IA ; le conseil d’improvisation suit la même règle
   await patchOf(pb, () => { const s = JSON.parse(localStorage.getItem('believe:v2')); s.quiz.cur = null; s.quiz.seen = s.quiz.seen.concat(['xx']); localStorage.setItem('believe:v2', JSON.stringify(s)) })
-  await aca(pb, '#/13/impro'); await pb.getByRole('button', { name: 'Obtenir un sujet' }).click(); await pb.getByRole('button', { name: 'Conseil Believe AI' }).click()
+  await aca(pb, '#/13/impro'); await pb.getByRole('button', { name: 'Obtenir un sujet' }).click(); await pb.getByRole('button', { name: 'Conseil du Compagnon Believe' }).click()
   const adv = await pb.getByLabel('Texte exact qui sera envoyé').textContent(); yes(adv.startsWith('Je m’entraîne à improviser à voix haute. Sujet : '), adv); eq(ACA.ai.length, 1, 'envoi à l’ouverture du panneau')
-  await pb.getByRole('button', { name: 'Envoyer ce sujet à l’IA' }).click(); await pb.waitForSelector('text=Généré par IA'); eq(ACA.ai.length, 2)
+  await pb.getByRole('button', { name: 'Envoyer ce sujet au Compagnon' }).click(); await pb.getByText('Ouvrez par une image forte').waitFor(); eq(ACA.ai.length, 2)
   eq(JSON.parse(ACA.ai[1].body), { mode: 'eloquence', messages: [{ role: 'user', content: adv }], context: '' }); yes(!ACA.ai[1].body.includes('Sentinelle'), 'prénom envoyé')
-  yes((await pb.textContent('main')).includes('Ouvrez par une image forte'), 'conseil non affiché'); await pb.reload(); eq(await pb.getByText('Généré par IA').count(), 0, 'conseil conservé')
+  yes((await pb.textContent('main')).includes('Ouvrez par une image forte'), 'conseil non affiché'); await pb.reload(); eq(await pb.getByText('Conseil du Compagnon', { exact: true }).count(), 0, 'conseil conservé')
   eq(JSON.stringify(await stOf(pb)).includes('Ouvrez par une image forte'), false, 'conseil enregistré')
 })
 
@@ -655,9 +655,9 @@ for (const theme of ['light', 'dark', 'oled']) {
     for (let q = 2; q < 5; q++) { await pb.getByRole('button', { name: 'Question suivante' }).click(); await answerBank(pb, q % 2 === 0) }
     await pb.getByRole('button', { name: 'Voir mon score' }).click(); await pb.waitForSelector('.score'); await axe(pb, 'quiz-score/' + theme)
     await aca(pb, '#/13/impro'); await pb.getByRole('button', { name: 'Obtenir un sujet' }).click(); await pb.getByRole('region', { name: 'Sujet d’improvisation' }).waitFor(); await axe(pb, 'improvisation/' + theme)
-    await pb.getByRole('button', { name: 'Conseil Believe AI' }).click(); await axe(pb, 'conseil-ia-avant-envoi/' + theme)
+    await pb.getByRole('button', { name: 'Conseil du Compagnon Believe' }).click(); await axe(pb, 'conseil-ia-avant-envoi/' + theme)
     await patchOf(pb, () => { const s = JSON.parse(localStorage.getItem('believe:v2')); s.consents.ai = true; localStorage.setItem('believe:v2', JSON.stringify(s)) }); await pb.reload(); await pb.getByRole('region', { name: 'Sujet d’improvisation' }).waitFor()
-    await pb.getByRole('button', { name: 'Conseil Believe AI' }).click(); await pb.getByRole('button', { name: 'Envoyer ce sujet à l’IA' }).click(); await pb.waitForSelector('text=Généré par IA'); await axe(pb, 'conseil-ia-recu/' + theme)
+    await pb.getByRole('button', { name: 'Conseil du Compagnon Believe' }).click(); await pb.getByRole('button', { name: 'Envoyer ce sujet au Compagnon' }).click(); await pb.waitForSelector('text=Conseil du Compagnon'); await axe(pb, 'conseil-ia-recu/' + theme)
     if (theme === 'light') await shot(pb, 'academie-improvisation-clair')
   })
 }
@@ -741,7 +741,7 @@ await T('Partage (Chromium réel) : l’image PNG est réellement dessinée et d
     const x = c.getContext('2d'); x.drawImage(i, 0, 0); const g = (a, b) => Array.from(x.getImageData(a, b, 1, 1).data).slice(0, 3)
     return { head: g(900, 20), gold: g(540, 303), body: g(1070, 600) }
   })
-  yes(px.head[2] > 100 && px.head[0] < 90, 'en-tête ' + px.head); yes(px.gold[0] > 190 && px.gold[2] < 140, 'bandeau ' + px.gold); yes(px.body.every(v => v > 235), 'fond ' + px.body)
+  yes(px.head[0] < 70 && px.head[2] > px.head[0] + 20, 'en-tête bleu nuit ' + px.head); yes(px.gold[0] > 190 && px.gold[2] < 140, 'bandeau ' + px.gold); yes(px.body.every(v => v > 235), 'fond ' + px.body)
   await pe.getByRole('button', { name: 'Partager la carte' }).click(); await pe.waitForSelector('text=Le menu de partage s’est fermé')
   const sh = await pe.evaluate(() => window.__shared)
   eq([sh.name, sh.type, sh.nfiles, sh.head, sh.w, sh.h, sh.title], ['believe-suivi.png', 'image/png', 1, [137, 80, 78, 71, 13, 10, 26, 10], 1080, dim[1], 'Suivi de Ada'])
@@ -1013,25 +1013,25 @@ await T('Accueil (Chromium réel) : le mur de prières vient après le verset du
   await pg.evaluate(() => document.documentElement.setAttribute('data-theme', 'dark')); await wait(250); await shot(pg, 'accueil-sombre'); await pg.evaluate(() => document.documentElement.removeAttribute('data-theme'))
 })
 
-await T('Balayage tactile des sections (Chromium réel) : Accueil → Habitudes → IA → Rubriques, une vibration par changement et aucune au bout, gestes ignorés (champ, bande des indicateurs, trop vertical), boutons du bas toujours présents, réglage haptique respecté', async () => {
+await T('Balayage tactile des 4 piliers (Chromium réel) : Accueil → Académie → Lifestyle → Communauté, une vibration par changement et aucune au bout, gestes ignorés (champ, bande des indicateurs, trop vertical), boutons du bas toujours présents, réglage haptique respecté', async () => {
   await pg.goto(URL0 + '#/4'); await pg.reload(); await pg.waitForSelector('h1:has-text("Bonjour Ada")'); await wait(500)
   const nv = () => pg.evaluate(() => window.__vib.length), at = () => pg.evaluate(() => location.hash)
   const left = async () => { const { y, w } = await swipeArea(pg, 'main h1'); await swipe(pg, w - 40, y, 40, y); await wait(500) }
   const right = async () => { const { y, w } = await swipeArea(pg, 'main h1'); await swipe(pg, 40, y, w - 40, y); await wait(500) }
-  eq(await at(), '#/4'); await left(); eq(await at(), '#/6'); await left(); eq(await at(), '#/3'); await left(); eq(await at(), '#/menu')
-  eq(await pg.evaluate(() => window.__vib), [10, 10, 10], 'vibrations demandées'); await left(); eq(await at(), '#/menu'); eq(await nv(), 3, 'vibration au bout de la dernière section')
-  await right(); eq(await at(), '#/3'); await right(); await right(); eq(await at(), '#/4'); await right(); eq(await at(), '#/4'); eq(await nv(), 6, 'vibrations au retour')
-  const nav = pg.getByRole('navigation', { name: 'Navigation principale' }); eq(await nav.getByRole('link').allTextContents().then(a => a.map(t => t.slice(1))), ['Accueil', 'Habitudes', 'IA', 'Rubriques'], 'boutons du bas'); yes(await pg.getByRole('button', { name: 'Actions rapides' }).isVisible())
+  eq(await at(), '#/4'); await left(); eq(await at(), '#/academie'); await left(); eq(await at(), '#/lifestyle'); await left(); eq(await at(), '#/communaute')
+  eq(await pg.evaluate(() => window.__vib), [10, 10, 10], 'vibrations demandées'); await left(); eq(await at(), '#/communaute'); eq(await nv(), 3, 'vibration au bout du dernier pilier')
+  await right(); eq(await at(), '#/lifestyle'); await right(); await right(); eq(await at(), '#/4'); await right(); eq(await at(), '#/4'); eq(await nv(), 6, 'vibrations au retour')
+  const nav = pg.getByRole('navigation', { name: 'Navigation principale' }); eq(await nav.getByRole('link').allTextContents(), ['Accueil', 'Académie', 'Lifestyle', 'Communauté'], 'boutons du bas'); yes(await pg.getByRole('button', { name: 'Actions rapides' }).isVisible())
   // gestes ignorés : départ sur un champ, sur la bande des indicateurs, geste trop vertical
   await wall(); const f = await pg.locator('#pnew').boundingBox(); await swipe(pg, f.x + f.width - 20, f.y + f.height / 2, f.x + 20, f.y + f.height / 2); await wait(500); eq(await at(), '#/4/prieres', 'balayage parti d’un champ')
   await pg.goto(URL0 + '#/4'); await pg.reload(); await pg.waitForSelector('.story'); await wait(400)
   const st = await pg.locator('.story').boundingBox(); await swipe(pg, 350, st.y + st.height / 2, 40, st.y + st.height / 2); await wait(500); eq(await at(), '#/4', 'balayage parti de la bande des indicateurs')
   const { y } = await swipeArea(pg, 'main h1'); await swipe(pg, 350, y, 40, y + 280); await wait(500); eq(await at(), '#/4', 'geste trop vertical'); eq(await nv(), 0, 'vibration pour un geste ignoré')
   // alternative visible : le bouton de la barre du bas
-  await nav.getByRole('link', { name: /Rubriques/ }).click(); await pg.waitForSelector('h1:has-text("Rubriques")'); eq(await at(), '#/menu')
+  await nav.getByRole('link', { name: /Communauté/ }).click(); await pg.waitForSelector('h1:has-text("Communauté")'); eq(await at(), '#/communaute')
   // réglage « retour haptique » coupé dans la rubrique 5 : le balayage fonctionne sans vibrer
   await pg.goto(URL0 + '#/5/reglages'); await pg.reload(); await pg.getByLabel(/Retour haptique/).uncheck(); eq((await store(pg)).settings.haptics, false)
-  await pg.goto(URL0 + '#/4'); await pg.reload(); await pg.waitForSelector('h1:has-text("Bonjour Ada")'); await wait(400); eq(await nv(), 0); await left(); eq(await at(), '#/6'); eq(await nv(), 0, 'vibration malgré le réglage coupé')
+  await pg.goto(URL0 + '#/4'); await pg.reload(); await pg.waitForSelector('h1:has-text("Bonjour Ada")'); await wait(400); eq(await nv(), 0); await left(); eq(await at(), '#/academie'); eq(await nv(), 0, 'vibration malgré le réglage coupé')
   await pg.goto(URL0 + '#/5/reglages'); await pg.reload(); await pg.getByLabel(/Retour haptique/).check(); eq((await store(pg)).settings.haptics, true)
 })
 
@@ -1051,7 +1051,7 @@ await T('Actions rapides (Chromium réel) : bouton + central, feuille du bas ave
   await pg.goto(URL0 + '#/6'); await pg.reload(); await pg.waitForSelector('h1:has-text("Habitudes")'); await wait(500)
   const plus = pg.getByRole('button', { name: 'Actions rapides' }); await plus.click()
   const sh = pg.getByRole('dialog', { name: 'Actions rapides' }); await sh.waitFor(); await wait(600)
-  eq(await sh.locator('.qa a, .qa button').evaluateAll(els => els.map(e => e.textContent.slice(1))), ['Cocher une habitude', 'Nouvelle note', 'Enregistrer un audio', 'Nouvelle tâche', 'Ajouter une prière', 'Démarrer une séance', 'Demander à Believe AI', 'Eau et sommeil'])
+  eq(await sh.locator('.qa a, .qa button').evaluateAll(els => els.map(e => e.textContent.slice(1))), ['Cocher une habitude', 'Nouvelle note', 'Enregistrer un audio', 'Nouvelle tâche', 'Ajouter une prière', 'Démarrer une séance', 'Demander au Compagnon Believe', 'Eau et sommeil'])
   yes(await sh.evaluate(el => el.getBoundingClientRect().bottom <= innerHeight + 1 && el.getBoundingClientRect().top > 0), 'feuille hors de l’écran'); await themed(pg, 'feuille-actions-rapides'); await shot(pg, 'actions-rapides')
   await pg.keyboard.press('Escape'); await sh.waitFor({ state: 'detached' }); eq(await pg.evaluate(() => document.activeElement?.getAttribute('aria-label')), 'Actions rapides', 'focus non rendu au bouton +')
   await plus.click(); await sh.waitFor(); await sh.getByRole('link', { name: /Ajouter une prière/ }).click(); await sh.waitFor({ state: 'detached' }); await pg.waitForSelector('h2:has-text("Mur de prières et gratitudes")'); await wait(900)
@@ -1148,7 +1148,7 @@ const RECIPES = [
   { titre: 'Salade de pois chiches', minutes: 10, kcal: 280, proteines: 14, glucides: 30, lipides: 11, ingredients: ['pois chiches', 'concombre', 'citron'], etapes: ['Égoutter les pois chiches.', 'Mélanger avec le concombre et le citron.'] },
   { titre: 'Soupe de potimarron', minutes: 30, kcal: 210, proteines: 6, glucides: 24, lipides: 9, ingredients: ['potimarron', 'oignon', 'bouillon'], etapes: ['Cuire le potimarron.', 'Mixer avec le bouillon.'] }
 ]
-await T('Recettes et image du plat (Chromium réel) : rien d’envoyé sans clic, vraie image décodée sous la CSP, mention « Généré par IA », blocage, retrait, nouvelle recherche, accessibilité sur trois thèmes, aucun débordement', async () => {
+await T('Recettes et image du plat (Chromium réel) : rien d’envoyé sans clic, vraie image décodée sous la CSP, mention « Conseil du Compagnon », blocage, retrait, nouvelle recherche, accessibilité sur trois thèmes, aucun débordement', async () => {
   const png = await pg.evaluate(() => { const c = document.createElement('canvas'); c.width = 640; c.height = 480; const x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 640, 480); g.addColorStop(0, '#d9a441'); g.addColorStop(1, '#7a3b1e'); x.fillStyle = g; x.fillRect(0, 0, 640, 480); return c.toDataURL('image/png').split(',')[1] })
   const asks = [], imgs = []
   const answer = (r, status, body) => r.fulfill({ status, contentType: 'application/json', body: JSON.stringify(body) }).catch(() => undefined) // requête déjà abandonnée par la page : rien à répondre
@@ -1167,7 +1167,7 @@ await T('Recettes et image du plat (Chromium réel) : rien d’envoyé sans clic
     const card = t => pg.locator('div.card:has(> h2)').filter({ hasText: t })
     // 1) image réussie : en cours, puis vraie image décodée (la CSP d'« img-src data: » est réellement appliquée)
     const c1 = card('Omelette aux courgettes'); await c1.getByRole('button', { name: 'Générer l’image du plat' }).click(); await c1.getByRole('button', { name: 'Annuler l’image' }).waitFor(); await c1.getByText(/jusqu’à une minute/).waitFor()
-    await c1.getByRole('img', { name: 'Illustration du plat générée par IA : Omelette aux courgettes' }).waitFor(); await c1.getByText(/Généré par IA : illustration \(Google Gemini, filigrane invisible SynthID\)/).waitFor()
+    await c1.getByRole('img', { name: 'Illustration du plat générée par IA : Omelette aux courgettes' }).waitFor(); await c1.getByText(/Conseil du Compagnon : illustration \(Google Gemini, filigrane invisible SynthID\)/).waitFor()
     const info = await c1.locator('img').evaluate(i => ({ w: i.naturalWidth, h: i.naturalHeight, done: i.complete, box: i.getBoundingClientRect().toJSON(), cw: document.documentElement.clientWidth, src: i.src.slice(0, 22) }))
     eq([info.w, info.h, info.done, info.src], [640, 480, true, 'data:image/png;base64,'], 'image non décodée'); yes(Math.abs(info.box.width / info.box.height - 4 / 3) < 0.02, 'rapport 4:3 : ' + JSON.stringify(info.box)); yes(info.box.width <= info.cw - 16, 'image plus large que l’écran')
     eq(await pg.evaluate(() => document.querySelector('.dish img').parentElement.nextElementSibling.tagName), 'H2', 'l’image doit précéder le titre')
@@ -1275,7 +1275,7 @@ await T('Rappels de tâches (Chromium réel, vrai service worker) : activation, 
   eq(J.errors.filter(e => !/favicon|Failed to load resource/.test(e)), [], 'erreurs de console')
 })
 
-// ---------------------------------------------------------------- rubrique 3 : dictée vocale du chat Believe AI (moteur de reconnaissance simulé pour piloter les événements, puis vrai moteur de Chromium)
+// ---------------------------------------------------------------- rubrique 3 : dictée vocale du chat Compagnon Believe (moteur de reconnaissance simulé pour piloter les événements, puis vrai moteur de Chromium)
 const K = await mk({ serviceWorkers: 'block' }), pk = K.page, reqK = []
 pk.on('request', r => { if (!/^data:|^blob:/.test(r.url())) reqK.push(r.url()) })
 await K.ctx.addInitScript(() => { // faux moteur : le test envoie les événements (début, résultat, erreur, fin) ; la page, le champ, la CSP et le clavier restent ceux d'un vrai navigateur
@@ -1289,12 +1289,12 @@ await K.ctx.addInitScript(() => { // faux moteur : le test envoie les événemen
   window.__ev = (i, name, arg) => { const h = window.__recs[i]['on' + name]; if (h) h(arg) }
 })
 const aiState = (p, speech) => viaStatic(p, s => { const st = JSON.parse(localStorage.getItem('believe:v2')); st.consents.ai = true; st.consents.speech = s; st.ui = { onboard: true, verseDay: (() => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0') })() }; localStorage.setItem('believe:v2', JSON.stringify(st)) }, speech)
-const aiOpen = async p => { await p.goto(URL0 + '#/3'); await p.waitForSelector('h1:has-text("Believe AI")'); await wait(300) }
+const aiOpen = async p => { await p.goto(URL0 + '#/3'); await p.waitForSelector('h1:has-text("Compagnon Believe")'); await wait(300) }
 const recCalls = (p, i) => p.evaluate(i => window.__recs[i]?.calls ?? null, i)
 const status = p => p.locator('[role=status]').allTextContents()
 /** Le texte dicté arrive par un événement hors de React : l'affichage suit au tour suivant, on attend donc la valeur au lieu de la lire une fois. */
 const fieldIs = async (f, want, m = 'champ de la question') => { let v; for (let i = 0; i < 60; i++) { v = await f.inputValue(); if (v === want) return; await wait(50) } eq(v, want, m) }
-await T('Dictée vocale du chat Believe AI (Chromium réel, moteur de reconnaissance simulé) : explication avant tout, accord, écoute, texte ajouté sans rien envoyer, envoi par le bouton seulement, micro relâché, accessibilité sur trois thèmes', async () => {
+await T('Dictée vocale du chat Compagnon Believe (Chromium réel, moteur de reconnaissance simulé) : explication avant tout, accord, écoute, texte ajouté sans rien envoyer, envoi par le bouton seulement, micro relâché, accessibilité sur trois thèmes', async () => {
   await pk.goto(URL0 + '#/3'); await pk.waitForSelector('h1'); await aiState(pk, false); await aiOpen(pk)
   const field = pk.getByLabel('Votre question', { exact: true }), dicter = pk.getByRole('button', { name: 'Dicter', exact: true })
   eq(await pk.evaluate(() => window.__recs.length), 0)

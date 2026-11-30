@@ -67,7 +67,7 @@ describe('Believe : parcours d’interface (jsdom)', () => {
     const f = vi.fn().mockResolvedValueOnce({ status: 200, ok: true, json: async () => ({ text: 'Bonjour à vous', model: 'gemini-test' }) }).mockResolvedValueOnce({ status: 503, ok: false, json: async () => ({ error: 'not_configured' }) })
     vi.stubGlobal('fetch', f)
     type('Votre question', 'Salut'); fireEvent.click(btn('Envoyer')); await tick(10)
-    expect(screen.getByText('Bonjour à vous')).toBeTruthy(); expect(screen.getByText(/Généré par IA \(gemini-test\)/)).toBeTruthy()
+    expect(screen.getByText('Bonjour à vous')).toBeTruthy(); expect(screen.getByText(/Conseil du Compagnon \(gemini-test\)/)).toBeTruthy()
     expect(JSON.parse(f.mock.calls[0][1].body)).toMatchObject({ mode: 'nutrition', messages: [{ role: 'user', content: 'Salut' }] })
     type('Votre question', 'Encore'); fireEvent.click(btn('Envoyer')); await tick(10)
     expect(screen.getByText(/Configuration requise/)).toBeTruthy()

@@ -15,7 +15,7 @@ export default function Legal() {
         <ol>
           <li><b>Objet.</b> Believe est un outil de suivi personnel : habitudes, sport, santé au quotidien, notes, vie spirituelle, bibliothèque et entraînement à l’éloquence.</li>
           <li><b>Ce que Believe n’est pas.</b> Believe ne fournit aucun avis médical, diététique, psychologique, juridique ni autorité spirituelle. Les calculs (IMC, métabolisme de base, calories, cycle, récupération) sont des estimations. En cas de douleur, de malaise, de trouble alimentaire ou de détresse, contactez un professionnel de santé ou les urgences (112 en Europe ; en France, 15 pour le SAMU et 3114 pour la prévention du suicide).</li>
-          <li><b>Contenus générés par IA.</b> Les réponses de Believe AI, les fiches de livres générées, les questions de quiz générées et les images de plats générées peuvent contenir des erreurs. Elles sont toujours signalées « Généré par IA ». Vérifiez avant de vous y fier.</li>
+          <li><b>Contenus générés par IA.</b> Les réponses du Compagnon Believe, les fiches de livres générées, les questions de quiz générées et les images de plats générées peuvent contenir des erreurs. Elles sont toujours signalées « Conseil du Compagnon ». Vérifiez avant de vous y fier.</li>
           <li><b>Votre responsabilité.</b> Vous utilisez l’application sous votre responsabilité, y compris pour le sport (écoutez votre corps, consultez un médecin avant un effort intense) et la sécurité de votre appareil (le PIN ne remplace pas le verrouillage de votre téléphone).</li>
           <li><b>Vos contenus.</b> Vos notes, enregistrements et données restent les vôtres. Believe n’en revendique aucun droit.</li>
           <li><b>Œuvres tierces.</b> Les livres et vidéos sont présentés via les sources officielles et légales (liens de lecture ou d’écoute, lecteur YouTube intégré). Believe ne télécharge ni ne reproduit d’œuvres protégées. Les résumés du catalogue sont rédigés pour Believe, ils ne remplacent pas la lecture.</li>
@@ -31,15 +31,15 @@ export default function Legal() {
           <thead><tr><th>Donnée</th><th>Où elle est conservée</th><th>Envoyée à un tiers ?</th></tr></thead>
           <tbody>
             <tr><td>Profil, habitudes, tâches, notes, prières, livres, scores, réglages</td><td>Sur l’appareil</td><td>Non</td></tr>
-            <tr><td>Poids, repas, eau, sommeil, cycle ou récupération (données de santé)</td><td>Sur l’appareil, après votre accord « Santé et poids »</td><td>Non (sauf si vous cochez « inclure mon contexte » dans Believe AI : âge, taille, poids, niveau)</td></tr>
+            <tr><td>Poids, repas, eau, sommeil, cycle ou récupération (données de santé)</td><td>Sur l’appareil, après votre accord « Santé et poids »</td><td>Non (sauf si vous cochez « inclure mon contexte » dans Compagnon Believe : âge, taille, poids, niveau)</td></tr>
             <tr><td>Enregistrements audio</td><td>Sur l’appareil (IndexedDB)</td><td>Non</td></tr>
             <tr><td>Position GPS</td><td>Lue pendant la séance, tracé gardé en mémoire ; seul le résumé est enregistré</td><td>Non</td></tr>
             <tr><td>Mouvement (podomètre)</td><td>Total de pas du jour</td><td>Non</td></tr>
             <tr><td>Rappels de tâches (si vous les activez)</td><td>Sur l’appareil : le calcul se fait dans l’application, sans serveur de notifications. Le titre de la tâche est affiché par le système de l’appareil, remplacé par un texte neutre en mode discret ou sous l’écran du PIN</td><td>Non</td></tr>
-            <tr><td>Questions à Believe AI, photos de plats ou de frigo (réduites sur l’appareil), notes soumises à l’IA après relecture, texte de recherche</td><td>Non conservés par Believe</td><td>Oui : serveur Believe, puis Google (API Gemini) ; recherche : YouTube, Open Library, Google Books, Gutenberg, LibriVox</td></tr>
+            <tr><td>Questions au Compagnon Believe, photos de plats ou de frigo (réduites sur l’appareil), notes soumises à l’IA après relecture, texte de recherche</td><td>Non conservés par Believe</td><td>Oui : serveur Believe, puis Google (API Gemini) ; recherche : YouTube, Open Library, Google Books, Gutenberg, LibriVox</td></tr>
             <tr><td>Titre et ingrédients d’une recette, si vous demandez l’image du plat</td><td>Non conservés par Believe ; l’image reçue reste en mémoire le temps de la liste de recettes, elle n’est jamais enregistrée</td><td>Oui : serveur Believe, puis Google (API Gemini, modèle d’image)</td></tr>
             <tr><td>Lecture vidéo et couvertures de livres</td><td>—</td><td>Oui : YouTube (domaine sans cookies) et sites des catalogues reçoivent votre adresse IP à l’affichage</td></tr>
-            <tr><td>Dictée vocale de vos questions à Believe AI (si vous l’activez ; une phrase à chaque appui sur « Dicter »)</td><td>Believe ne garde aucun son. Le texte reconnu est ajouté au champ de votre question, sur l’appareil, et ne part vers l’IA que si vous appuyez sur « Envoyer »</td><td>Oui, par le navigateur et non par Believe : selon le navigateur et l’appareil, le son est envoyé à Google (Chrome) ou à Apple (Safari) pour être transcrit. Believe ne reçoit que le texte</td></tr>
+            <tr><td>Dictée vocale de vos questions au Compagnon Believe (si vous l’activez ; une phrase à chaque appui sur « Dicter »)</td><td>Believe ne garde aucun son. Le texte reconnu est ajouté au champ de votre question, sur l’appareil, et ne part vers l’IA que si vous appuyez sur « Envoyer »</td><td>Oui, par le navigateur et non par Believe : selon le navigateur et l’appareil, le son est envoyé à Google (Chrome) ou à Apple (Safari) pour être transcrit. Believe ne reçoit que le texte</td></tr>
           </tbody>
         </table>
         <p><b>Bases légales.</b> Votre consentement (RGPD art. 6.1.a et, pour les données de santé, art. 9.2.a), que vous pouvez retirer à tout moment dans la rubrique 5 ; la sécurité du service (limitation des abus, contrôle d’accès).</p>
@@ -54,8 +54,8 @@ export default function Legal() {
       <details>
         <summary>Transparence sur l’intelligence artificielle</summary>
         <ul>
-          <li>Believe AI est un système d’intelligence artificielle fondé sur un modèle de Google (API Gemini). Vous échangez avec une machine, pas avec une personne.</li>
-          <li>Tout contenu généré (réponses, encouragements, fiches de livres, questions de quiz, conseils, images de plats) est étiqueté « Généré par IA » et distinct du texte biblique, du catalogue ou de vos propres notes.</li>
+          <li>Compagnon Believe est un système d’intelligence artificielle fondé sur un modèle de Google (API Gemini). Vous échangez avec une machine, pas avec une personne.</li>
+          <li>Tout contenu généré (réponses, encouragements, fiches de livres, questions de quiz, conseils, images de plats) est étiqueté « Conseil du Compagnon » et distinct du texte biblique, du catalogue ou de vos propres notes.</li>
           <li>Les images de plats sont des illustrations créées par un modèle d’image de Google, à la demande, d’après le titre et les ingrédients de la recette seulement ; elles portent un filigrane invisible (SynthID) et peuvent différer du plat réel.</li>
           <li>Les réponses peuvent être fausses, incomplètes ou inadaptées. Elles ne remplacent ni un médecin, ni un diététicien, ni un psychologue, ni un conseiller spirituel.</li>
           <li>Aucune décision automatique n’est prise à votre place : les estimations de repas se valident avant d’être ajoutées, les questions générées sont signalées comme non vérifiées.</li>

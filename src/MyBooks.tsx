@@ -15,7 +15,7 @@ import { Dialog } from './ui'
 function FicheView({ f }: { f: Fiche }) {
   return (
     <>
-      <span className="tag">Généré par IA</span> <small className="mut">Modèle : {f.m}, le {f.d}</small>
+      <span className="tag">Conseil du Compagnon</span> <small className="mut">Modèle : {f.m}, le {f.d}</small>
       <h4>Idée centrale</h4><p>{f.idee}</p>
       <h4>Points clés</h4><ul style={{ margin: '0 0 4px', paddingLeft: 20 }}>{f.points.map((x, i) => <li key={i}>{x}</li>)}</ul>
       {f.retenir && <><h4>À retenir</h4><p>{f.retenir}</p></>}
@@ -26,7 +26,7 @@ function FicheView({ f }: { f: Fiche }) {
   )
 }
 
-/** Fiche de synthèse par Believe AI : le texte exact envoyé est montré avant l'envoi, qui n'a lieu qu'après accord et clic ; la fiche n'est gardée qu'à la demande. */
+/** Fiche de synthèse par le Compagnon Believe : le texte exact envoyé est montré avant l'envoi, qui n'a lieu qu'après accord et clic ; la fiche n'est gardée qu'à la demande. */
 function FicheBox({ b, S, upd }: { b: MyBook; S: P['S']; upd: P['upd'] }) {
   const [st, setSt] = useState<'idle' | 'ask' | 'wait' | 'got'>('idle'), [draft, setDraft] = useState<Fiche | null>(null), [err, setErr] = useState(''), [del, setDel] = useState(false)
   const ctl = useRef<AbortController | null>(null), talk = useTalk()
@@ -71,11 +71,11 @@ function FicheBox({ b, S, upd }: { b: MyBook; S: P['S']; upd: P['upd'] }) {
           <p className="mut"><small>Seuls le titre, l’auteur et, s’il existe, le descriptif du catalogue partent : ni votre profil, ni vos notes, ni votre progression. Rien n’est envoyé tant que vous n’appuyez pas sur le bouton. La fiche est rédigée par l’IA dans ses propres mots, sans copier le livre.</small></p>
           {err && <p className="ko" role="alert">{err}</p>}
           {st === 'wait'
-            ? <div className="row"><span role="status">Believe AI rédige la fiche…</span><button className="btn alt" onClick={() => ctl.current?.abort()}>Arrêter d’attendre la réponse</button></div>
+            ? <div className="row"><span role="status">Compagnon Believe rédige la fiche…</span><button className="btn alt" onClick={() => ctl.current?.abort()}>Arrêter d’attendre la réponse</button></div>
             : <div className="row">
               {S.consents.ai
-                ? <button className="btn" onClick={send}>Envoyer à l’IA</button>
-                : <button className="btn" onClick={() => upd(s => { s.consents.ai = true }, 'Accord enregistré : Believe AI.')}>Donner mon accord pour l’IA</button>}
+                ? <button className="btn" onClick={send}>Envoyer au Compagnon</button>
+                : <button className="btn" onClick={() => upd(s => { s.consents.ai = true }, 'Accord enregistré : Compagnon Believe.')}>Donner mon accord pour l’IA</button>}
               <button className="btn alt" onClick={() => { setSt('idle'); setErr('') }}>Annuler</button>
             </div>}
         </>

@@ -4,7 +4,7 @@ import { btn, go, mount, reopen, stored, tick } from './testkit'
 import { MAX_Q, STOP_MS, addSpoken, dictErr } from './dictation'
 
 /**
- * Rubrique 3 : dictée vocale du chat Believe AI. Le vrai moteur de reconnaissance du navigateur n'existe pas ici : un faux moteur reproduit son interface (démarrer, arrêter, interrompre,
+ * Rubrique 3 : dictée vocale du chat Compagnon Believe. Le vrai moteur de reconnaissance du navigateur n'existe pas ici : un faux moteur reproduit son interface (démarrer, arrêter, interrompre,
  * événements de début, de résultat, d'erreur et de fin) pour vérifier ce que Believe en fait.
  */
 type Part = [text: string, final: boolean]
@@ -61,7 +61,7 @@ describe('Texte dicté ajouté à la question (calcul pur)', () => {
   })
 })
 
-describe('Rubrique 3 : dictée vocale du chat Believe AI', () => {
+describe('Rubrique 3 : dictée vocale du chat Compagnon Believe', () => {
   it('navigateur sans reconnaissance vocale : pas de bouton « Dicter », la raison est écrite, le chat reste utilisable', async () => {
     engine(false); await mount('#/3', withAI())
     expect(screen.queryByRole('button', { name: 'Dicter' })).toBeNull(); expect(screen.getByText(/La dictée vocale n’est pas disponible dans ce navigateur/)).toBeTruthy()
@@ -232,7 +232,7 @@ describe('Rubrique 3 : dictée vocale du chat Believe AI', () => {
 
   it('la politique de confidentialité nomme la dictée, dit où part le son et que rien n’est conservé ni envoyé à l’IA sans « Envoyer »', async () => {
     await mount('#/legal')
-    const row = screen.getByText(/^Dictée vocale de vos questions à Believe AI/).closest('tr')!
+    const row = screen.getByText(/^Dictée vocale de vos questions au Compagnon Believe/).closest('tr')!
     expect(row.cells[1].textContent).toContain('Believe ne garde aucun son'); expect(row.cells[1].textContent).toContain('ne part vers l’IA que si vous appuyez sur « Envoyer »')
     expect(row.cells[2].textContent).toMatch(/^Oui, par le navigateur et non par Believe/); expect(row.cells[2].textContent).toContain('à Google (Chrome) ou à Apple (Safari)'); expect(row.cells[2].textContent).toContain('Believe ne reçoit que le texte')
     const t = document.body.textContent ?? ''

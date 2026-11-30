@@ -27,7 +27,7 @@ export interface Settings { theme: 'auto' | 'light' | 'dark' | 'oled'; motion: '
 export interface Prompter { text: string; speed: number; size: number; bpm: number; beats: 2 | 3 | 4 | 6 }
 /** Un quiz terminé : date de début, nombre de questions, bonnes réponses, catégories abordées ; `rev` : quiz de révision (questions déjà vues). */
 export interface QuizRun { d: string; n: number; ok: number; cats: string[]; rev?: boolean }
-/** Question générée par IA et gardée sur l'appareil (`o` : les 4 réponses, `a` : indice de la bonne). */
+/** Question proposée par le Compagnon et gardée sur l'appareil (`o` : les 4 réponses, `a` : indice de la bonne). */
 export interface GenQ { id: string; c: QCat; q: string; o: string[]; a: number; e: string }
 /**
  * Quiz de l'Académie. `seen` : identifiants des questions déjà servies ; `hashes` : empreintes de leur texte (contrôle des doublons même si l'identifiant diffère) ;
@@ -50,6 +50,8 @@ export const GOALS: readonly Goal[] = ['elegance', 'discipline', 'sport', 'spiri
 export interface State {
   /** Facultatif (absent des données créées avant le lot 1). */
   art9?: Partial<Record<Art9, Art9Entry>>
+  /** Mode « Journée calme » (lot 3) : jours où la série d'habitudes est gelée (ni gagnée ni perdue). */
+  calm?: string[]
   v: 2; profile: Profile | null; habits: Habit[]; checks: Record<string, string[]>; weekStart: string | null
   archives: Archive[]; discret: boolean; verse: { d: string; i: number } | null; consents: Consents
   workouts: Workout[]; steps: Record<string, number>
@@ -152,6 +154,7 @@ const schema = V.obj({
   share: V.obj({ vis: V.rec(V.bool, 20, shareKey) }),
   settings: V.obj({ theme: V.lit('auto', 'light', 'dark', 'oled'), motion: V.lit('auto', 'reduced'), haptics: V.bool, sounds: V.bool, remind: V.lit(0, 10, 30, 60, 120) }),
   ui: V.obj({ onboard: V.bool, verseDay: V.nul(V.day), covers: V.bool, goal: V.opt(V.lit('elegance', 'discipline', 'sport', 'spiritualite')) }),
+  calm: V.opt(V.arr(V.day, 400)),
   art9: V.opt(V.strict({
     health_sport: V.opt(V.obj({ g: V.bool, at: V.stamp, v: V.str(20, 1) })),
     body_hair: V.opt(V.obj({ g: V.bool, at: V.stamp, v: V.str(20, 1) })),
@@ -183,7 +186,8 @@ export function convert(o: unknown): { s: State | null; err: string | null } {
   const out = DEF() as unknown as Record<string, unknown>
   const base = DEF() as unknown as Record<string, unknown>
   for (const k of Object.keys(base)) if (k !== 'v' && o[k] !== undefined) out[k] = o[k]
-  if (o.art9 !== undefined) out.art9 = o.art9 // champ facultatif (absent de DEF) : conservé tel quel, validé par le schéma
+  if (o.art9 !== undefined) out.art9 = o.art9
+  if (o.calm !== undefined) out.calm = o.calm // champ facultatif (absent de DEF) : conservé tel quel, validé par le schéma
   for (const k of NEST) if (V.isObj(o[k])) out[k] = { ...(base[k] as object), ...(o[k] as object) }
   if (o.v === 1 || V.isObj(out.profile)) out.ui = { ...(out.ui as object), onboard: true } // données existantes (ancienne version, import, profil déjà rempli) : pas d'accueil guidé
   if (Array.isArray(out.habits)) out.habits = JSON.parse(JSON.stringify(out.habits)) // copie : le document d'origine n'est jamais modifié

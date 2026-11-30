@@ -13,10 +13,10 @@ export const MODES: { k: Mode; t: string; q: string[] }[] = [
 export const ERR: Record<string, string> = {
   not_configured: 'Configuration requise : ajoutez la variable GEMINI_API_KEY sur le serveur (voir README), puis redéployez.',
   offline: 'Serveur injoignable ou hors ligne. Réessayez une fois connecté.', timeout: 'Le serveur a mis trop de temps à répondre.',
-  quota: 'Limite de requêtes atteinte. Réessayez plus tard.', daily: 'Limite quotidienne atteinte pour votre accès. Réessayez demain.', cancelled: 'Envoi annulé.', code: 'Code d’accès requis ou incorrect : saisissez-le dans la rubrique 3 (Believe AI).',
+  quota: 'Limite de requêtes atteinte. Réessayez plus tard.', daily: 'Limite quotidienne atteinte pour votre accès. Réessayez demain.', cancelled: 'Envoi annulé.', code: 'Code d’accès requis ou incorrect : saisissez-le dans la rubrique 3 (Compagnon Believe).',
   origin: 'Origine refusée par le serveur.', model: 'Modèle introuvable : vérifiez la variable AI_MODEL (voir README).',
   rejected: 'Requête refusée par le service IA : vérifiez GEMINI_API_KEY et AI_MODEL.', blocked: 'Réponse bloquée par les filtres de sécurité du service IA : reformulez.',
-  invalid: 'Réponse illisible de l’IA : réessayez.', bad_image: 'Image refusée par le serveur.', image: 'Image illisible : choisissez une autre photo.'
+  invalid: 'Réponse illisible : réessayez.', bad_image: 'Image refusée par le serveur.', image: 'Image illisible : choisissez une autre photo.'
 }
 export const errText = (c: string) => ERR[c] ?? 'Service indisponible ou réponse invalide : réessayez.'
 

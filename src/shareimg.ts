@@ -7,7 +7,7 @@ import { dateFr, rowsOf, titleOf, whyBad } from './share'
  */
 export const W = 1080
 const PAD = 64, MAXW = W - 2 * PAD - 24
-const C = { top: '#2d3087', bot: '#44479a', gold: '#d3b36a', jewel: '#a592e8', flame: '#e5a05a', glow: '#f3d79a', ivory: '#fcfcfe', lav: '#d6d7f5', bg: '#f4f3f9', ink: '#222248', pri: '#44479a', mut: '#66658a', line: '#e0deef' }
+const C = { top: '#1A2238', bot: '#2A3556', gold: '#D4AF37', jewel: '#F4EFEA', flame: '#D4AF37', glow: '#EBD58A', ivory: '#FDFBF7', lav: '#F4EFEA', bg: '#FDFBF7', ink: '#1A2238', pri: '#1A2238', mut: '#575C70', line: '#E8E1D7' }
 const F = { word: '600 54px Georgia, "Times New Roman", serif', title: '600 44px Georgia, "Times New Roman", serif', date: '400 30px system-ui, -apple-system, "Segoe UI", sans-serif', h: '700 34px system-ui, -apple-system, "Segoe UI", sans-serif', l: '400 32px system-ui, -apple-system, "Segoe UI", sans-serif', foot: '400 25px system-ui, -apple-system, "Segoe UI", sans-serif' }
 export interface Op { s: string; x: number; y: number; font: string; c: string }
 export interface Layout { ops: Op[]; H: number; headH: number; rules: { y: number }[]; footY: number }

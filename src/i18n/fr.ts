@@ -1,0 +1,60 @@
+// Textes français (langue de référence). Toute clé ajoutée ici doit exister dans en.ts (contrôlé par le typage et par un test).
+export const fr = {
+  lang: { label: 'Langue', fr: 'Français', en: 'English', system: 'Langue de l’appareil', saved: 'Langue enregistrée.' },
+  nav: {
+    main: 'Navigation principale', home: 'Accueil', academy: 'Académie', lifestyle: 'Lifestyle', community: 'Communauté',
+    companion: 'Compagnon Believe', companionOpen: 'Ouvrir le Compagnon Believe', settings: 'Paramètres', profile: 'Mon profil', all: 'Toutes les rubriques',
+  },
+  hubs: {
+    academy: {
+      title: 'Académie', lead: 'Apprendre, chaque jour, avec élégance.',
+      library: { t: 'Bibliothèque', d: 'Fiches de lecture, points clés et axes de débat' },
+      eloquence: { t: 'Éloquence et quiz', d: 'Exercices du jour, quiz et improvisation' },
+      media: { t: 'Élan, Louange & Podcasts', d: 'Louange, danse et podcasts inspirants' },
+      elegance: { t: 'Élégance & Soins', d: 'La leçon du jour : bienséance, art de la table, style' },
+      languages: { t: 'Langues & Vocabulaire', d: 'Du niveau A1 au C2, à votre rythme' },
+    },
+    lifestyle: {
+      title: 'Lifestyle', lead: 'Le quotidien, soigné dans les moindres détails.',
+      recipes: { t: 'Recettes & Espace Courses', d: 'Idées de repas et liste de courses' },
+      shopping: { t: 'Shopping Élégance', d: 'Tenues de saison, par gamme de prix' },
+      scanner: { t: 'Scanner', d: 'Analyse d’un repas, d’une tenue ou d’un code-barres' },
+      health: { t: 'Santé', d: 'Poids, hydratation, sommeil, suivi' },
+      sport: { t: 'Sport & Podomètre', d: 'Séances, programmes et pas du jour' },
+      work: { t: 'Espace Pro & Calendrier', d: 'Priorités, planning et concentration' },
+      notes: { t: 'Notes & Dictaphone', d: 'Carnet, enregistrements et prompteur' },
+    },
+    community: {
+      title: 'Communauté', lead: 'Avancer ensemble, avec bienveillance.',
+      share: { t: 'Partage d’évolution', d: 'Votre bilan et vos badges, à partager si vous le souhaitez' },
+      friends: { t: 'Amis & Stories', d: 'Bientôt : vos proches et leurs stories du jour' },
+      messages: { t: 'Messagerie', d: 'Bientôt : conversations privées et groupes' },
+      challenges: { t: 'Jeux & Défis', d: 'Bientôt : défis de 7 jours et quiz à deux' },
+      soon: 'Bientôt',
+    },
+  },
+  states: {
+    loading: 'Chargement', offline: 'Hors ligne : vous voyez les données enregistrées sur cet appareil.',
+    error: 'Ce contenu n’a pas pu être chargé. Vérifiez votre connexion puis réessayez.', retry: 'Réessayer',
+    empty: 'Rien ici pour le moment.',
+  },
+  info: { open: 'En savoir plus : {{topic}}', close: 'Fermer' },
+  lion: {
+    label: 'Lion Believe',
+    idle_welcome: 'Le lion vous salue.', success_habit: 'Le lion célèbre votre réussite.',
+    soft_encouragement: 'Le lion vous encourage avec douceur.', focus_academy: 'Le lion est concentré avec vous.',
+    rest_evening: 'Le lion se repose : belle soirée.',
+    greet: { morning: 'Bonjour', afternoon: 'Bon après-midi', evening: 'Bonsoir' },
+    line: {
+      idle_welcome: 'Une journée de plus pour avancer, pas à pas.',
+      success_habit: 'Bravo, votre régularité porte ses fruits.',
+      soft_encouragement: 'Hier n’est plus là : aujourd’hui suffit. Une seule habitude, et c’est déjà gagné.',
+      focus_academy: 'Un moment d’étude, et l’esprit grandit.',
+      rest_evening: 'Prenez le temps de souffler. Demain, nous reprendrons ensemble.',
+    },
+  },
+}
+
+/** Même forme que fr, chaque texte étant une chaîne. */
+export type Dict<T> = { [K in keyof T]: T[K] extends string ? string : Dict<T[K]> }
+export type Messages = Dict<typeof fr>

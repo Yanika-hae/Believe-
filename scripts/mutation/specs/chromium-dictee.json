@@ -6,7 +6,7 @@
   "r.lang = 'en-US'; r.continuous = false;",
   [
    "@e2e",
-   "^Dictée vocale du chat Believe AI"
+   "^Dictée vocale du chat Compagnon Believe"
   ]
  ],
  [
@@ -16,7 +16,7 @@
   "r.continuous = true; r.interimResults = true",
   [
    "@e2e",
-   "^Dictée vocale du chat Believe AI"
+   "^Dictée vocale du chat Compagnon Believe"
   ]
  ],
  [
@@ -26,7 +26,7 @@
   "dict.setErr(null); setNote(''); setFull(false) // la question part : les messages de la dictée ne la concernent plus",
   [
    "@e2e",
-   "^Dictée vocale du chat Believe AI"
+   "^Dictée vocale du chat Compagnon Believe"
   ]
  ],
  [
@@ -36,7 +36,7 @@
   "const h = () => { /* écoute gardée */ }",
   [
    "@e2e",
-   "^Dictée vocale du chat Believe AI"
+   "^Dictée vocale du chat Compagnon Believe"
   ]
  ],
  [
@@ -46,7 +46,7 @@
   "else if (true) { setNote(''); setFull(false); dict.start() }",
   [
    "@e2e",
-   "^Dictée vocale du chat Believe AI"
+   "^Dictée vocale du chat Compagnon Believe"
   ]
  ],
  [
@@ -56,7 +56,7 @@
   "if (askSpeech) void spHead.current",
   [
    "@e2e",
-   "^Dictée vocale du chat Believe AI"
+   "^Dictée vocale du chat Compagnon Believe"
   ]
  ],
  [
@@ -66,7 +66,7 @@
   "onClick={() => { setAskSpeech(false) }}>Plus tard",
   [
    "@e2e",
-   "^Dictée vocale du chat Believe AI"
+   "^Dictée vocale du chat Compagnon Believe"
   ]
  ],
  [
@@ -76,7 +76,7 @@
   "setInp(n); setFull(false); void send(n); setNote(",
   [
    "@e2e",
-   "^Dictée vocale du chat Believe AI"
+   "^Dictée vocale du chat Compagnon Believe"
   ]
  ],
  [
@@ -86,7 +86,7 @@
   "r.onend = () => {}",
   [
    "@e2e",
-   "^Dictée vocale du chat Believe AI"
+   "^Dictée vocale du chat Compagnon Believe"
   ]
  ],
  [
@@ -96,7 +96,7 @@
   "r.onerror = () => {}",
   [
    "@e2e",
-   "^Dictée vocale du chat Believe AI"
+   "^Dictée vocale du chat Compagnon Believe"
   ]
  ],
  [
@@ -106,7 +106,7 @@
   "{ back.current = true; setAskSpeech(false); setNote('') }",
   [
    "@e2e",
-   "^Dictée vocale du chat Believe AI"
+   "^Dictée vocale du chat Compagnon Believe"
   ]
  ],
  [
@@ -116,7 +116,7 @@
   "return () => { document.removeEventListener('visibilitychange', h) }",
   [
    "@e2e",
-   "^Dictée vocale du chat Believe AI"
+   "^Dictée vocale du chat Compagnon Believe"
   ]
  ]
 ]
