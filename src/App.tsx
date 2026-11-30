@@ -47,7 +47,8 @@ const PG: Record<string, ReturnType<typeof L>> = {
   8: L(() => import('./Sante')), 9: L(() => import('./Pro')), 10: L(() => import('./MediaPage')), 11: L(() => import('./Notes')), 12: L(() => import('./Library')), 13: L(() => import('./Academy')), legal: L(() => import('./LegalPage')),
   recettes: L(() => import('./features/shopping/RecipesPage')), shopping: L(() => import('./features/shopping/ShoppingPage')), scanner: L(() => import('./features/scanner/ScannerPage')), admin: L(() => import('./features/admin/AdminPage')),
   elegance: L(() => import('./features/academy/ElegancePage')), langues: L(() => import('./features/academy/LanguagesPage')),
-  evolution: L(() => import('./features/share/EvolutionPage'))
+  evolution: L(() => import('./features/share/EvolutionPage')),
+  amis: L(() => import('./features/social/FriendsPage')), messages: L(() => import('./features/social/MessagesPage')), defis: L(() => import('./features/social/ChallengesPage'))
 }
 
 /** Page affichée. `will-change` n'est posé que le temps de l'animation d'entrée : posé en permanence, il garderait un calque par page et ancrerait à la page les éléments en position fixe. */
@@ -99,7 +100,7 @@ const MAIN = ['4', 'academie', 'lifestyle', 'communaute']
 /** Les 4 piliers fixes de la barre du bas (cahier des charges 6.2). */
 const NB: [string, LucideIcon, 'nav.home' | 'nav.academy' | 'nav.lifestyle' | 'nav.community'][] = [['4', HomeIcon, 'nav.home'], ['academie', GraduationCap, 'nav.academy'], ['lifestyle', Gem, 'nav.lifestyle'], ['communaute', Users, 'nav.community']]
 /** Rubriques rattachées à chaque pilier : le pilier reste signalé comme actif quand on ouvre l'une d'elles. */
-const PILLAR_OF: Record<string, string> = { 4: '4', 6: '4', elegance: 'academie', langues: 'academie', 12: 'academie', 13: 'academie', 10: 'academie', 7: 'lifestyle', 8: 'lifestyle', 9: 'lifestyle', 11: 'lifestyle', recettes: 'lifestyle', shopping: 'lifestyle', scanner: 'lifestyle', 5: 'communaute', evolution: 'communaute' }
+const PILLAR_OF: Record<string, string> = { 4: '4', 6: '4', elegance: 'academie', langues: 'academie', 12: 'academie', 13: 'academie', 10: 'academie', 7: 'lifestyle', 8: 'lifestyle', 9: 'lifestyle', 11: 'lifestyle', recettes: 'lifestyle', shopping: 'lifestyle', scanner: 'lifestyle', 5: 'communaute', evolution: 'communaute', amis: 'communaute', messages: 'communaute', defis: 'communaute' }
 
 /** L'application entière partage un client de requêtes avec cache hors ligne (IndexedDB). */
 export default function App() {

@@ -21,6 +21,13 @@ export async function unlockVault(pin: string): Promise<UnlockResult> {
   return { ok: false, reason: r.wait > 0 ? 'blocked' : 'wrong', wait: r.wait, left: r.left }
 }
 
+/** Mobile : Face ID, Touch ID ou empreinte (le PIN reste toujours possible). */
+export async function unlockVaultWithBiometry(): Promise<boolean> {
+  const { unlockWithBiometry } = await import('../../native')
+  if (await unlockWithBiometry()) { unlocked = true; emit(); return true }
+  return false
+}
+
 /** Sans PIN : affichage simple sur demande (le masquage protège alors seulement des regards). */
 export function revealWithoutPin() { if (!hasPin()) { unlocked = true; emit() } }
 

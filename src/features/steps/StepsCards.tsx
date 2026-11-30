@@ -11,6 +11,7 @@ import { Icon, InfoButton } from '../../components/ui/kit'
 import { celebrateDay, completesDay, lionSay } from '../../components/ui/LionMoment'
 import { line } from '../lioness/voice'
 import { FREE_HISTORY_DAYS, STEP_GOAL, lastDays, monthly, setSteps } from './steps'
+import { isNative, platform, stepsToday } from '../../native'
 
 const fmt = (n: number) => n.toLocaleString('fr-FR')
 
@@ -22,6 +23,13 @@ export function StepsCard({ S, upd }: { S: State; upd: Upd }) {
     if (!Number.isInteger(n) || n < 0 || n > 200_000) return setEr('Saisissez un nombre de pas entre 0 et 200 000.')
     setEr(''); setV('')
     upd(s => { setSteps(s, today(), n) }, n >= STEP_GOAL ? 'Objectif de 10 000 pas atteint : habitude validée.' : 'Pas du jour enregistrés.')
+    if (n >= STEP_GOAL && (cur ?? 0) < STEP_GOAL) lionSay(line('steps_goal', today()))
+  }
+  const native = isNative()
+  const importHealth = async () => {
+    const n = await stepsToday()
+    if (n === null) return setEr('Lecture impossible : autorise Believe à lire tes pas dans ' + (platform() === 'ios' ? 'Apple Santé' : 'Health Connect') + '.')
+    setEr(''); upd(s => { setSteps(s, today(), n) }, 'Pas du jour importés : ' + fmt(n) + '.')
     if (n >= STEP_GOAL && (cur ?? 0) < STEP_GOAL) lionSay(line('steps_goal', today()))
   }
   const pct = cur === null ? 0 : Math.min(100, Math.round((cur / STEP_GOAL) * 100))
@@ -36,6 +44,7 @@ export function StepsCard({ S, upd }: { S: State; upd: Upd }) {
         <input inputMode="numeric" aria-label="Nombre de pas aujourd’hui" placeholder="Ex. 8 500" style={{ width: '9em' }} value={v} onChange={e => setV(e.target.value)} />
         <button className="btn alt">Enregistrer mes pas</button>
       </form>
+      {native && S.consents.health && <button className="btn alt" onClick={() => void importHealth()}>Importer mes pas depuis {platform() === 'ios' ? 'Apple Santé' : 'Health Connect'}</button>}
       {er && <p className="ko" role="alert">{er}</p>}
     </section>
   )

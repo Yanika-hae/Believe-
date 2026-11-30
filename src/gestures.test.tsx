@@ -117,10 +117,10 @@ describe('Rubrique 2 : fluidité des transitions', () => {
     await go('#/statut'); for (const l of nav.getAllByRole('link')) expect(l.getAttribute('aria-current')).toBeNull() // page hors piliers : aucun faux repère
   })
 
-  it('chaque pilier liste ses rubriques ; les fonctions des lots suivants sont annoncées « Bientôt », sans lien mort', async () => {
+  it('chaque pilier liste ses rubriques ; toutes les fonctions sont ouvertes, sans lien mort', async () => {
     await mount('#/lifestyle')
     for (const [name, href] of [[/Recettes & Espace Courses/, '#/recettes'], [/Shopping Élégance/, '#/shopping'], [/Scanner/, '#/scanner'], [/Sport & Podomètre/, '#/7'], [/Santé/, '#/8'], [/Espace Pro/, '#/9'], [/Notes/, '#/11']] as const) expect(within(main()).getByRole('link', { name }).getAttribute('href')).toBe(href)
-    await go('#/communaute'); expect(within(main()).getByRole('link', { name: /Partage avec des amis/ }).getAttribute('href')).toBe('#/5/partage'); expect(within(main()).getByRole('link', { name: /Mon évolution & Invitations/ }).getAttribute('href')).toBe('#/evolution'); expect(screen.queryByRole('link', { name: /Messagerie/ })).toBeNull(); expect(screen.getAllByText('Bientôt').length).toBe(3)
+    await go('#/communaute'); expect(within(main()).getByRole('link', { name: /Partage avec des amis/ }).getAttribute('href')).toBe('#/5/partage'); expect(within(main()).getByRole('link', { name: /Mon évolution & Invitations/ }).getAttribute('href')).toBe('#/evolution'); for (const [n, h] of [[/Amis & Stories/, '#/amis'], [/Messagerie/, '#/messages'], [/Jeux & Défis/, '#/defis']] as const) expect(within(main()).getByRole('link', { name: n }).getAttribute('href')).toBe(h); expect(screen.queryAllByText('Bientôt')).toHaveLength(0)
     await go('#/academie'); expect(within(main()).getByRole('link', { name: /Bibliothèque/ }).getAttribute('href')).toBe('#/12')
   })
 })

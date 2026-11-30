@@ -5,7 +5,7 @@ import { today } from '../../lib'
 import type { State } from '../../lib'
 import type { Upd } from '../../ui'
 import { notify } from '../../remind'
-import { dueNudge, isCalm, type Nudge } from './habits'
+import { NUDGE_HOURS, dueNudge, isCalm, type Nudge } from './habits'
 
 // Une vérification par minute suffit pour des créneaux horaires (et reste distincte du contrôle des rappels de tâches, toutes les 30 s).
 const CHECK_MS = 60_000
@@ -32,5 +32,22 @@ export function useHabitNudges(S: State, upd: Upd, locked: boolean): { nudge: Nu
     document.addEventListener('visibilitychange', run)
     return () => { clearInterval(id); document.removeEventListener('visibilitychange', run) }
   }, [S.consents.notif, S.nudge?.on, S.discret, locked])
+  // Application mobile : les rappels de la journée sont aussi programmés en notifications locales (même si l'application est fermée),
+  // avec un texte neutre ; ils sont annulés dès que le réglage est coupé.
+  useEffect(() => {
+    let off = false
+    void import('../../native').then(async n => {
+      if (!n.isNative() || off) return
+      const ids = NUDGE_HOURS.map((_, i) => 9100 + i)
+      await n.cancelReminders(ids)
+      if (!S.consents.notif || !S.nudge?.on) return
+      const now = new Date()
+      for (const [i, h] of NUDGE_HOURS.entries()) {
+        const at = new Date(now); at.setHours(h, 0, 0, 0); if (at <= now) at.setDate(at.getDate() + 1)
+        await n.scheduleReminder({ id: ids[i], title: 'Believe', body: 'Un petit moment pour tes habitudes ?', at })
+      }
+    })
+    return () => { off = true }
+  }, [S.consents.notif, S.nudge?.on])
   return { nudge: S.consents.notif && S.nudge?.on ? shown : null, dismiss: () => setShown(null) }
 }

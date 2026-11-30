@@ -38,6 +38,15 @@ export function useAccount(S: Readonly<State>, locked: boolean): Account {
     return () => { alive = false; data.subscription.unsubscribe() }
   }, [sb])
 
+  // Dernière activité (purge des comptes inactifs depuis 3 ans) : signalée une fois par session, sans aucun contenu.
+  const uidSeen = useRef<string | null>(null)
+  useEffect(() => {
+    const id = session?.user.id
+    if (!sb || !id || uidSeen.current === id) return
+    uidSeen.current = id
+    void sb.rpc('touch_activity').then(() => undefined, () => undefined)
+  }, [sb, session?.user.id])
+
   const migrate = useCallback(async () => {
     if (!sb || !session || locked || running.current) return
     running.current = true

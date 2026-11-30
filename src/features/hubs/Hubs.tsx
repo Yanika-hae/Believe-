@@ -29,9 +29,9 @@ export const HUBS: Record<Pillar, Entry[]> = {
   community: [
     { key: 'evolution', icon: Sparkles, href: '#/evolution', tone: 'gold' },
     { key: 'share', icon: Share2, href: '#/5/partage', tone: 'violet' },
-    { key: 'friends', icon: Users, href: null, tone: 'emerald' },
-    { key: 'messages', icon: MessagesSquare, href: null, tone: 'ocean' },
-    { key: 'challenges', icon: Puzzle, href: null, tone: 'gold' },
+    { key: 'friends', icon: Users, href: '#/amis', tone: 'emerald' },
+    { key: 'messages', icon: MessagesSquare, href: '#/messages', tone: 'ocean' },
+    { key: 'challenges', icon: Puzzle, href: '#/defis', tone: 'gold' },
   ],
 }
 

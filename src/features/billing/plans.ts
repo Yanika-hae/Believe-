@@ -16,7 +16,7 @@ export const FREE_LIMITS = {
   libraryPerMonth: 1,
 } as const
 
-export type PaywallContext = 'habits' | 'companion' | 'scanner' | 'steps_history' | 'library' | 'academy' | 'prayers_cloud' | 'stories' | 'general'
+export type PaywallContext = 'habits' | 'companion' | 'scanner' | 'steps_history' | 'library' | 'academy' | 'prayers_cloud' | 'stories' | 'coach' | 'general'
 
 /** Message contextuel et bienveillant : il dit ce que Pro apporte ici, jamais ce qui « manque » ni de compteur technique. */
 export const PAYWALL_COPY: Record<PaywallContext, { title: string; line: string }> = {
@@ -24,7 +24,8 @@ export const PAYWALL_COPY: Record<PaywallContext, { title: string; line: string 
   companion: { title: 'Continuez la conversation', line: 'Avec Believe Pro, le Compagnon Believe vous accompagne sans limite, avec des conseils détaillés et un suivi dans la durée.' },
   scanner: { title: 'Analysez sans compter', line: 'Avec Believe Pro, analysez autant de repas et de tenues que vous le souhaitez, avec des fiches nutrition avancées.' },
   steps_history: { title: 'Voyez tout votre chemin parcouru', line: 'Avec Believe Pro, retrouvez l’historique complet de vos pas et vos statistiques mensuelles.' },
-  library: { title: 'Toute la bibliothèque', line: 'Avec Believe Pro, accédez à toutes les fiches de lecture et à leurs axes de débat.' },
+  library: { title: 'Toute la bibliothèque', line: 'Avec Believe Pro, accédez à toutes les fiches de lecture, et demandez une fiche pour n’importe quel livre ou auteur.' },
+  coach: { title: 'Ta coach chaque jour', line: 'Avec Believe Pro, ta coach prépare autant de séances sur mesure que tu le souhaites.' },
   academy: { title: 'L’Académie complète', line: 'Avec Believe Pro : bienséance, art de la table, et les langues du niveau A1 à C2.' },
   prayers_cloud: { title: 'Vos prières sur tous vos appareils', line: 'Avec Believe Pro, vos prières sont sauvegardées et synchronisées, toujours chiffrées par votre appareil.' },
   stories: { title: 'Partagez sans limite', line: 'Avec Believe Pro, publiez autant de stories que vous le souhaitez et créez des groupes.' },
