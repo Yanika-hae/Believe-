@@ -77,6 +77,14 @@ export default function Legal({ sub }: Partial<P>) {
             <tr><td>Lecture vidéo et couvertures de livres</td><td>—</td><td>Oui : YouTube (domaine sans cookies) et sites des catalogues reçoivent votre adresse IP à l’affichage</td></tr>
             <tr><td>Compte en ligne (si vous en créez un) : adresse e-mail, nom, habitudes, planning, consentements</td><td>Base de données Believe (Supabase, Union européenne)</td><td>Non (hébergeur seulement)</td></tr>
             <tr><td>Données de santé et prières, avec un compte</td><td>Base de données Believe, seulement avec votre consentement explicite (santé, prières) ; les prières y sont chiffrées par votre appareil et illisibles par Believe</td><td>Non</td></tr>
+            <tr><td>Amis (code ami, relations) et prénom affiché à vos amies</td><td>Base de données Believe (Supabase, Union européenne) ; seul votre prénom est montré, jamais votre e-mail</td><td>Non (hébergeur seulement)</td></tr>
+            <tr><td>Stories (photo ou vidéo), réduites et dépouillées de leurs métadonnées sur votre appareil avant l’envoi</td><td>Stockage privé de Believe, lisible par vos amies seulement, par des adresses temporaires de 5 minutes ; effacées sous 24 heures</td><td>Non (hébergeur seulement)</td></tr>
+            <tr><td>Messages privés et de groupe</td><td>Base de données Believe, lisibles par les membres de la conversation ; protégés en transit (HTTPS) et au repos</td><td>Non (hébergeur seulement)</td></tr>
+            <tr><td>Signalements et décisions de modération</td><td>Base de données Believe, 12 mois au plus ; l’identité de qui signale n’est jamais transmise à la personne signalée</td><td>Non</td></tr>
+            <tr><td>Pas du jour lus dans Apple Santé ou Health Connect (application mobile, lecture seule)</td><td>Sur l’appareil, après votre accord « Santé et sport » ; Believe n’écrit rien dans Santé</td><td>Non</td></tr>
+            <tr><td>Objectif, niveau, durée et lieu demandés au coaching sportif (aucune donnée de santé)</td><td>Non conservés par Believe</td><td>Oui : serveur Believe, puis Google (API Gemini) pour préparer la séance</td></tr>
+            <tr><td>Titre et auteur d’un livre demandés pour une fiche (Believe Pro)</td><td>La fiche créée est ajoutée à la Bibliothèque, sans lien avec votre compte</td><td>Oui : serveur Believe, puis Google (API Gemini)</td></tr>
+            <tr><td>Dernière connexion (purge des comptes inactifs depuis 3 ans)</td><td>Base de données Believe, une date par compte</td><td>Non</td></tr>
             <tr><td>Abonnement Believe Pro</td><td>Identifiant client Stripe et état de l’abonnement ; aucune donnée bancaire</td><td>Oui : Stripe (Web) ou Apple / Google via RevenueCat (mobile)</td></tr>
             <tr><td>Dictée vocale de vos questions au Compagnon Believe (si vous l’activez ; une phrase à chaque appui sur « Dicter »)</td><td>Believe ne garde aucun son. Le texte reconnu est ajouté au champ de votre question, sur l’appareil, et ne part vers l’IA que si vous appuyez sur « Envoyer »</td><td>Oui, par le navigateur et non par Believe : selon le navigateur et l’appareil, le son est envoyé à Google (Chrome) ou à Apple (Safari) pour être transcrit. Believe ne reçoit que le texte</td></tr>
           </tbody>
@@ -126,6 +134,7 @@ export default function Legal({ sub }: Partial<P>) {
           <li>Les images de plats sont des illustrations créées par un modèle d’image de Google, à la demande, d’après le titre et les ingrédients de la recette seulement ; elles portent un filigrane invisible (SynthID) et peuvent différer du plat réel.</li>
           <li>Les réponses peuvent être fausses, incomplètes ou inadaptées. Elles ne remplacent ni un médecin, ni un diététicien, ni un psychologue, ni un conseiller spirituel.</li>
           <li>Aucune décision automatique n’est prise à votre place : les estimations de repas se valident avant d’être ajoutées, les questions générées sont signalées comme non vérifiées.</li>
+          <li>Les séances du coaching sportif et les fiches de lecture préparées à la demande sont aussi créées avec l’IA, sous la même étiquette. Les séances ne demandent aucune donnée de santé ; les fiches à la demande ne contiennent aucune citation attribuée à un auteur, qui ne vient que de la rédaction de Believe.</li>
           <li>Vous gardez la maîtrise : l’accord à l’IA et l’accord pour les photos se retirent à tout moment ; aucun envoi n’a lieu sans votre action.</li>
         </ul>
       </details>
