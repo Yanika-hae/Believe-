@@ -1,4 +1,5 @@
 import MediaLibrary from './features/media/MediaLibrary'
+import Selection from './features/media/Selection'
 import { useRef, useState } from 'react'
 import type { Habit, State } from './lib'
 import type { Role } from './data'
@@ -25,10 +26,10 @@ export default function MediaPage({ S, upd, m, setM, account }: SP) {
     setBusy(true); setEr(''); ac.current = new AbortController()
     try { setHits(await searchYT(query, ac.current.signal)) } catch (e) { setEr((e as Error).message) } finally { setBusy(false) }
   }
-  const add = (id: string, t: string) => {
-    if (S.playlist.some(p => p.id === id && p.k === kind)) return setM({ e: 1, t: 'Déjà dans la playlist.' })
+  const add = (id: string, t: string, k: Kind = kind) => {
+    if (S.playlist.some(p => p.id === id && p.k === k)) return setM({ e: 1, t: 'Déjà dans la playlist.' })
     if (S.playlist.length >= 100) return setM({ e: 1, t: 'Playlist pleine (100 vidéos).' })
-    upd(s => { s.playlist.push({ id, t: t.slice(0, 120), k: kind }) }, 'Ajouté à la playlist.')
+    upd(s => { s.playlist.push({ id, t: t.slice(0, 120), k }) }, 'Ajouté à la playlist ' + (k === 'danse' ? 'Danse' : 'Louange') + '.')
   }
   const addUrl = () => { const id = ytId(url); if (!id) return setM({ e: 1, t: 'Adresse YouTube non reconnue.' }); setUrl(''); add(id, 'Vidéo YouTube ' + id) }
   const validate = (roles: Role[]) => {
@@ -39,8 +40,11 @@ export default function MediaPage({ S, upd, m, setM, account }: SP) {
   return (
     <>
       <h1>Élan, Louange & Podcasts</h1>
-      <MediaLibrary account={account} />
       {m && <p className={m.e ? 'ko' : 'ok'} role="status">{m.t}</p>}
+      {cur && <Player cur={cur} next={idx >= 0 && idx < list.length - 1 ? () => setCur({ id: list[idx + 1].id, t: list[idx + 1].t }) : null} close={() => setCur(null)} />}
+      <Selection onPlay={setCur} onAdd={add} />
+      <MediaLibrary account={account} onVideo={setCur} />
+      <h2>Rechercher sur YouTube</h2>
       <div className="chips" role="group" aria-label="Section">{(['danse', 'louange'] as const).map(k => <button key={k} className="chip" aria-pressed={kind === k} onClick={() => pick(k)}>{k === 'danse' ? 'Danse' : 'Louange'}</button>)}</div>
       <div className="chips" role="group" aria-label="Filtre">{FILTERS[kind].map(f => <button key={f} className="chip" aria-pressed={flt === f} onClick={() => setFlt(f)}>{f}</button>)}</div>
       <div className="row">
@@ -51,12 +55,6 @@ export default function MediaPage({ S, upd, m, setM, account }: SP) {
       </div>
       {er && <p className="ko" role="alert">{EM[er] ?? 'Service indisponible, réessayez.'}</p>}
       {hits.map(h => <div className="li" key={h.id}><span>{h.t}<br /><small className="mut">{h.ch}</small></span><span className="row"><button className="chip" onClick={() => setCur({ id: h.id, t: h.t })}>Regarder</button><button className="chip" onClick={() => add(h.id, h.t)}>Ajouter</button></span></div>)}
-      {cur && (
-        <div style={{ margin: '12px 0' }}>
-          <iframe title={cur.t} src={embed(cur.id, true)} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen style={{ width: '100%', aspectRatio: '16 / 9', border: 0, borderRadius: 12 }} />
-          <div className="row"><b>{cur.t}</b>{idx >= 0 && idx < list.length - 1 && <button className="chip" onClick={() => setCur({ id: list[idx + 1].id, t: list[idx + 1].t })}>Suivant</button>}<button className="chip" onClick={() => setCur(null)}>Fermer le lecteur</button></div>
-        </div>
-      )}
       <h2>Ma playlist ({kind})</h2>
       {list.map(p => <div className="li" key={p.id}><span>{p.t}</span><span className="row"><button className="chip" onClick={() => setCur({ id: p.id, t: p.t })}>Lire</button><button className="cb" style={{ color: 'var(--mut)' }} aria-label={'Retirer ' + p.t} onClick={() => upd(s => { s.playlist = s.playlist.filter(x => !(x.id === p.id && x.k === p.k)) })}>✕</button></span></div>)}
       {!list.length && <p className="mut">Playlist vide.</p>}
@@ -66,5 +64,15 @@ export default function MediaPage({ S, upd, m, setM, account }: SP) {
       <p className="mut">Danse : valide les habitudes Sport et Activité créative. Louange : valide Prier le matin. La validation est déclarative : Believe ne mesure pas ce que vous regardez.</p>
       <p className="mut">Les vidéos passent par le lecteur intégré de YouTube (youtube-nocookie.com), sans téléchargement : les droits des ayants droit sont respectés. YouTube reçoit votre adresse IP à la lecture. Rien ne démarre au chargement de la page, et le lecteur s’arrête quand vous quittez la rubrique.</p>
     </>
+  )
+}
+
+/** Lecteur intégré officiel de YouTube, en haut de page : il ne se charge qu'au clic sur « Regarder ». */
+function Player({ cur, next, close }: { cur: { id: string; t: string }; next: (() => void) | null; close: () => void }) {
+  return (
+    <div style={{ margin: '12px 0' }}>
+      <iframe title={cur.t} src={embed(cur.id, true)} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen style={{ width: '100%', aspectRatio: '16 / 9', border: 0, borderRadius: 12 }} />
+      <div className="row"><b>{cur.t}</b>{next && <button className="chip" onClick={next}>Suivant</button>}<button className="chip" onClick={close}>Fermer le lecteur</button></div>
+    </div>
   )
 }

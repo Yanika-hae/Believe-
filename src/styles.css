@@ -362,11 +362,6 @@ nav.bot .lion-nav[aria-current=page]{background:transparent}
 .name-lion{display:flex;gap:12px;align-items:center}.name-lion input{width:100%}
 
 /* pattes levées de la lionne */
-.lion-paw{transform-box:fill-box;transform-origin:50% 100%}
-.lion-paw.wave{animation:lion-wave2 1.1s ease-in-out infinite}
-.lion--success_habit .lion-paw{animation:lion-cheer .7s ease-in-out infinite alternate}
-@keyframes lion-wave2{0%,100%{transform:rotate(0)}50%{transform:rotate(16deg)}}
-@keyframes lion-cheer{from{transform:translateY(0)}to{transform:translateY(-4px)}}
 /* Lot 4 : Académie (leçons, mots, révisions, shadowing). */
 .lesson h2{margin:.3em 0}.lesson ul{padding-left:20px}.keep{padding:10px 12px;border-radius:14px;background:var(--soft)}
 .tip{padding:10px 12px;border-radius:14px;border:1.5px dashed var(--deco);font-weight:600}

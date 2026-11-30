@@ -7,17 +7,19 @@ import type { P } from '../../ui'
 import { getSupabase } from '../../infra/supabase'
 import { Icon, StateView } from '../../components/ui/kit'
 import { playTrack, savedPos, usePlayer } from './player'
+import { ytId } from '../../media'
 
 export const MediaItem = z.object({ id: z.string().uuid(), type: z.enum(['louange', 'danse', 'podcast', 'elan']), title: z.string(), author: z.string().nullable(), audio_or_video_url: z.string().url(), duration_seconds: z.number().int(), is_premium: z.boolean() })
 export type MediaItem = z.infer<typeof MediaItem>
 const TYPE: Record<MediaItem['type'], string> = { elan: 'Élan', louange: 'Louange', danse: 'Danse', podcast: 'Podcasts' }
 
 /** Les écoutes en ligne ne sont demandées qu'avec un compte (sans compte : rien n'est affiché ni demandé). */
-export default function MediaLibrary({ account }: Pick<P, 'account'>) {
-  return account?.session ? <Online /> : null
+type OnVideo = (v: { id: string; t: string }) => void
+export default function MediaLibrary({ account, onVideo }: Pick<P, 'account'> & { onVideo?: OnVideo }) {
+  return account?.session ? <Online onVideo={onVideo} /> : null
 }
 
-function Online() {
+function Online({ onVideo }: { onVideo?: OnVideo }) {
   const player = usePlayer()
   const [type, setType] = useState<MediaItem['type'] | 'all'>('all')
   const q = useQuery({
@@ -37,7 +39,7 @@ function Online() {
       <StateView status={q.isPending ? 'loading' : q.isError ? 'error' : list.length ? 'ready' : 'empty'} empty="De nouvelles écoutes arrivent bientôt." onRetry={() => void q.refetch()}>
         <ul className="th">{list.map(m => (
           <li key={m.id}>
-            <button className="ib" aria-label={'Écouter ' + m.title} onClick={() => playTrack({ id: m.id, title: m.title, author: m.author, url: m.audio_or_video_url })}><Icon of={Play} size={18} /></button>
+            <button className="ib" aria-label={'Écouter ' + m.title} onClick={() => { const yt = ytId(m.audio_or_video_url); if (yt && onVideo) { onVideo({ id: yt, t: m.title }); try { document.querySelector('main')?.scrollIntoView?.({ behavior: 'smooth' }) } catch { /* sans effet */ } } else playTrack({ id: m.id, title: m.title, author: m.author, url: m.audio_or_video_url }) }}><Icon of={Play} size={18} /></button>
             <span><b>{m.title}</b><br /><small className="mut">{TYPE[m.type]}{m.author ? ' · ' + m.author : ''}{pos[m.id] ? ' · reprise à ' + Math.floor(pos[m.id] / 60) + ' min' : ''}{player.track?.id === m.id && player.playing ? ' · en cours' : ''}</small></span>
           </li>
         ))}</ul>

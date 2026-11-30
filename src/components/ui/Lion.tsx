@@ -40,13 +40,35 @@ function Crown() {
   )
 }
 
-/** Patte levée (salut ou joie) : coussinet crème et doigts, près de la joue. */
-function RaisedPaw({ x, y, cls }: { x: number; y: number; cls: string }) {
+/**
+ * Bras attaché à l'épaule : il part du flanc (à l'intérieur du corps), passe derrière la joue et se termine par la patte.
+ * Le bras est dessiné AVANT la tête (l'épaule est cachée sous la joue, comme sur un vrai lionceau), la patte APRÈS (elle reste devant).
+ */
+const FUR_ARM = '#EDB066'
+function Arm({ d }: { d: string }) {
+  return (
+    <g>
+      <path d={d} fill="none" stroke={C.line} strokeWidth="15" strokeLinecap="round" />
+      <path d={d} fill="none" stroke={FUR_ARM} strokeWidth="12" strokeLinecap="round" />
+    </g>
+  )
+}
+/** Bras levés (salut, joie) et bras replié sur le cœur (encouragement) : épaule → coude → patte. */
+const ARM = {
+  R: 'M100 124 C112 120 122 110 128 98',
+  L: 'M60 124 C48 120 38 110 32 98',
+  heart: 'M106 118 C114 128 108 138 96 136',
+}
+/** Mouvement du bras ENTIER (bras + patte) autour de l'épaule : la patte ne se détache jamais. Absent en mouvement réduit. */
+function Swing({ cx, cy, amp, dur }: { cx: number; cy: number; amp: number; dur: string }) {
+  return <animateTransform attributeName="transform" type="rotate" values={`0 ${cx} ${cy}; ${amp} ${cx} ${cy}; 0 ${cx} ${cy}`} dur={dur} repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1; .45 0 .55 1" />
+}
+const SHOULDER = { R: [100, 124], L: [60, 124] } as const
+function Paw({ x, y, cls, children }: { x: number; y: number; cls: string; children?: ReactNode }) {
   return (
     <g className={cls}>
-      <path d={`M${x} ${y + 26} L${x} ${y + 6}`} stroke={C.line} strokeWidth="15" strokeLinecap="round" />
-      <path d={`M${x} ${y + 26} L${x} ${y + 6}`} stroke="#EDB066" strokeWidth="12" strokeLinecap="round" />
-      <ellipse cx={x} cy={y} rx="10.5" ry="10" fill="#EDB066" stroke={C.line} strokeWidth="1.6" />
+      {children}
+      <ellipse cx={x} cy={y} rx="10.5" ry="10" fill={FUR_ARM} stroke={C.line} strokeWidth="1.6" />
       <ellipse cx={x} cy={y + 2} rx="5" ry="4" fill={C.pink} opacity=".8" />
       <circle cx={x - 5} cy={y - 5} r="2" fill={C.pink} opacity=".8" /><circle cx={x} cy={y - 7} r="2" fill={C.pink} opacity=".8" /><circle cx={x + 5} cy={y - 5} r="2" fill={C.pink} opacity=".8" />
     </g>
@@ -60,6 +82,9 @@ export function Lion({ state, size = 120, decorative = false, stage = 0 }: { sta
   const sleep = state === 'rest_evening', happy = state === 'success_habit', soft = state === 'soft_encouragement', focus = state === 'focus_academy'
   const k = SCALE[stage]
   const raised = state === 'idle_welcome' || happy
+  const still = (typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches) || (typeof document !== 'undefined' && document.documentElement.dataset.motion === 'reduced')
+  const swingR = still ? null : happy ? <Swing cx={SHOULDER.R[0]} cy={SHOULDER.R[1]} amp={-8} dur=".7s" /> : state === 'idle_welcome' ? <Swing cx={SHOULDER.R[0]} cy={SHOULDER.R[1]} amp={-14} dur="1.2s" /> : null
+  const swingL = still || !happy ? null : <Swing cx={SHOULDER.L[0]} cy={SHOULDER.L[1]} amp={8} dur=".7s" />
   return (
     <svg className={'lion lion--' + state + ' stage-' + stage} width={size} height={Math.round(size * 1.125)} viewBox="0 0 160 180"
       role={decorative ? undefined : 'img'} aria-hidden={decorative || undefined} aria-label={decorative ? undefined : t(`lion.${state}`)}>
@@ -72,8 +97,9 @@ export function Lion({ state, size = 120, decorative = false, stage = 0 }: { sta
         <g className="lion-all">
           {/* queue qui s'enroule, pompon brun foncé */}
           <g className="lion-tail">
-            <path d="M110 166 C136 170 148 150 140 126" fill="none" stroke="#D48F45" strokeWidth="7" strokeLinecap="round" />
-            <path d="M140 126 c-10 -1 -12 -16 -2 -20 c4 -6 12 -2 11 4 c7 3 4 16 -9 16 z" fill={C.tuft} stroke={C.line} strokeWidth="1.6" strokeLinejoin="round" />
+            <path d="M112 168 C134 176 152 170 148 150" fill="none" stroke={C.line} strokeWidth="9" strokeLinecap="round" />
+            <path d="M112 168 C134 176 152 170 148 150" fill="none" stroke="#D48F45" strokeWidth="6.5" strokeLinecap="round" />
+            <path d="M148 152 c-9 -1 -11 -14 -2 -18 c4 -5 11 -2 10 4 c6 3 3 14 -8 14 z" fill={C.tuft} stroke={C.line} strokeWidth="1.6" strokeLinejoin="round" />
           </g>
           {/* corps assis : arrière-trains, dos, poitrail (sous la tête : aucun vide) */}
           <ellipse cx="50" cy="158" rx="19" ry="17" fill={body} stroke={C.line} strokeWidth="1.8" />
@@ -89,7 +115,7 @@ export function Lion({ state, size = 120, decorative = false, stage = 0 }: { sta
               <path d="M60 172 l0 -4 M65 173 l0 -4 M70 172 l0 -4" stroke={C.line} strokeWidth="1.3" strokeLinecap="round" />
             </g>
           )}
-          {!raised && (
+          {!raised && !soft && (
             <g>
               <path d="M92 118 C96 136 96 154 94 168" fill="none" stroke={C.line} strokeWidth="15" strokeLinecap="round" />
               <path d="M92 118 C96 136 96 154 94 168" fill="none" stroke="#EDB066" strokeWidth="12" strokeLinecap="round" />
@@ -104,6 +130,10 @@ export function Lion({ state, size = 120, decorative = false, stage = 0 }: { sta
               <path className="lion-heart" d="M80 128 c-4 -6 -13 -3 -11 4 c1 5 11 11 11 11 s10 -6 11 -11 c2 -7 -7 -10 -11 -4 z" fill={C.heart} stroke={C.line} strokeWidth="1.4" />
             </g>
           )}
+          {/* bras attachés aux épaules (derrière la joue) */}
+          {raised && <g className="lion-arm R"><Arm d={ARM.R} />{swingR}</g>}
+          {happy && <g className="lion-arm L"><Arm d={ARM.L} />{swingL}</g>}
+          {soft && <g className="lion-arm H"><Arm d={ARM.heart} /></g>}
           {/* tête */}
           <g className="lion-head">
             {/* oreilles */}
@@ -162,9 +192,9 @@ export function Lion({ state, size = 120, decorative = false, stage = 0 }: { sta
             )}
             {stage === 4 && <Crown />}
           </g>
-          {raised && <RaisedPaw x={128} y={96} cls={'lion-paw R' + (state === 'idle_welcome' ? ' wave' : '')} />}
-          {happy && <RaisedPaw x={32} y={96} cls="lion-paw L" />}
-          {soft && <g className="lion-pawheart"><ellipse cx="94" cy="132" rx="10" ry="8" fill="#EDB066" stroke={C.line} strokeWidth="1.6" /><path d="M89 130 l0 4 M94 129 l0 4 M99 130 l0 4" stroke={C.line} strokeWidth="1.2" strokeLinecap="round" /></g>}
+          {raised && <Paw x={128} y={94} cls="lion-paw R">{swingR}</Paw>}
+          {happy && <Paw x={32} y={94} cls="lion-paw L">{swingL}</Paw>}
+          {soft && <g className="lion-pawheart"><ellipse cx="95" cy="135" rx="10" ry="8" fill={FUR_ARM} stroke={C.line} strokeWidth="1.6" /><path d="M90 133 l0 4 M95 132 l0 4 M100 133 l0 4" stroke={C.line} strokeWidth="1.2" strokeLinecap="round" /></g>}
           {focus && (
             <g className="lion-book">
               <path d="M56 140 L80 146 L104 140 L104 162 L80 168 L56 162 Z" fill="#fff" stroke={C.line} strokeWidth="1.8" strokeLinejoin="round" />
