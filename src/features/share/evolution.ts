@@ -5,10 +5,12 @@ import { BADGES, earnedBadges } from '../../badges'
 import { bilanOf } from '../../bilan'
 import { streak, today } from '../../lib'
 import type { State } from '../../lib'
+import i18n from 'i18next'
 import { DOMAINS, STAGES, domainXp, lionNameOf, nextStep, xpFrom } from '../lioness/growth'
 import type { Stage } from '../lioness/growth'
 
 export const CW = 1080, CH = 1920
+const en = (): boolean => !!i18n.language?.startsWith('en')
 
 export interface Evolution {
   name: string; stage: Stage; stageName: string; virtue: string; xp: number; pct: number; nextName: string | null
@@ -20,11 +22,11 @@ export function evolutionOf(s: Readonly<State>, day = today()): Evolution {
   const xp = xpFrom(s), n = nextStep(xp), st = STAGES[n.stage], dx = domainXp(s)
   const max = Math.max(1, ...Object.values(dx))
   return {
-    name: lionNameOf(s), stage: n.stage, stageName: st.name, virtue: st.virtue, xp, pct: n.pct, nextName: n.next === null ? null : STAGES[n.next].name,
+    name: lionNameOf(s), stage: n.stage, stageName: en() ? st.en : st.name, virtue: en() ? st.virtueEn : st.virtue, xp, pct: n.pct, nextName: n.next === null ? null : en() ? STAGES[n.next].en : STAGES[n.next].name,
     streak: Math.max(0, ...s.habits.map(h => streak(s as State, h.id))),
     rate: bilanOf(s as State, day).rate,
     badges: earnedBadges(s as State).length, badgesTotal: BADGES.length,
-    domains: DOMAINS.map(d => ({ label: d.label, pct: Math.round(100 * dx[d.key] / max) })),
+    domains: DOMAINS.map(d => ({ label: en() ? d.en : d.label, pct: Math.round(100 * dx[d.key] / max) })),
   }
 }
 
@@ -32,12 +34,12 @@ export function evolutionOf(s: Readonly<State>, day = today()): Evolution {
 export function rowsOfEvolution(e: Evolution): string[] {
   return [
     e.name,
-    'Étape ' + (e.stage + 1) + ' sur 5 · ' + e.stageName,
+    en() ? 'Stage ' + (e.stage + 1) + ' of 5 · ' + e.stageName : 'Étape ' + (e.stage + 1) + ' sur 5 · ' + e.stageName,
     e.virtue,
-    e.xp + ' points de croissance',
-    'Série : ' + e.streak + ' jour' + (e.streak > 1 ? 's' : ''),
-    'Habitudes cette semaine : ' + e.rate + ' %',
-    'Badges : ' + e.badges + ' sur ' + e.badgesTotal,
+    e.xp + (en() ? ' growth points' : ' points de croissance'),
+    en() ? 'Streak: ' + e.streak + ' day' + (e.streak > 1 ? 's' : '') : 'Série : ' + e.streak + ' jour' + (e.streak > 1 ? 's' : ''),
+    en() ? 'Habits this week: ' + e.rate + '%' : 'Habitudes cette semaine : ' + e.rate + ' %',
+    en() ? 'Badges: ' + e.badges + ' of ' + e.badgesTotal : 'Badges : ' + e.badges + ' sur ' + e.badgesTotal,
   ]
 }
 
@@ -70,9 +72,9 @@ export function paintEvolution(ctx: CanvasRenderingContext2D, e: Evolution, lion
   // jauge vers l'étape suivante
   ctx.fillStyle = K.bar; round(ctx, 140, 1140, CW - 280, 22, 11)
   ctx.fillStyle = K.gold; round(ctx, 140, 1140, Math.max(22, (CW - 280) * e.pct / 100), 22, 11)
-  center(ctx, rows[3] + (e.nextName ? ' · prochaine étape : ' + e.nextName : ' · étape finale'), 1214, '400 32px ' + SANS, K.mut)
+  center(ctx, rows[3] + (e.nextName ? (en() ? ' · next stage: ' : ' · prochaine étape : ') + e.nextName : en() ? ' · final stage' : ' · étape finale'), 1214, '400 32px ' + SANS, K.mut)
   // trois tuiles
-  const tiles: [string, string][] = [[String(e.streak), 'jours de série'], [e.rate + ' %', 'habitudes'], [e.badges + '/' + e.badgesTotal, 'badges']]
+  const tiles: [string, string][] = [[String(e.streak), en() ? 'day streak' : 'jours de série'], [e.rate + (en() ? '%' : ' %'), en() ? 'habits' : 'habitudes'], [e.badges + '/' + e.badgesTotal, 'badges']]
   tiles.forEach(([v, l], i) => {
     const x = 90 + i * 310
     ctx.fillStyle = K.tile; round(ctx, x, 1270, 280, 200, 28)
@@ -88,7 +90,7 @@ export function paintEvolution(ctx: CanvasRenderingContext2D, e: Evolution, lion
     ctx.fillStyle = K.r[i]; round(ctx, 560, y, Math.max(18, 380 * d.pct / 100), 18, 9)
   })
   ctx.textAlign = 'center'
-  center(ctx, 'Grandis avec moi sur Believe', 1860, '600 34px ' + SANS, K.gold)
+  center(ctx, en() ? 'Grow with me on Believe' : 'Grandis avec moi sur Believe', 1860, '600 34px ' + SANS, K.gold)
 }
 
 /** Image de la mascotte à partir de son SVG affiché à l'écran (même dessin, sans requête réseau). */
