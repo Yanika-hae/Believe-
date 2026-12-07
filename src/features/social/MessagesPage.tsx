@@ -6,8 +6,9 @@ import { useQuery, useQueryClient } from '@tanstack/react-query'
 import type { P } from '../../ui'
 import { getSupabase } from '../../infra/supabase'
 import { InfoButton, StateView } from '../../components/ui/kit'
-import { createGroup, deleteMessage, messagesOf, myConversations, myFriends, namesOf, sendMessage } from './api'
-import { ago, BlockButton, ReportButton, SignedIn } from './common'
+import { blockUser, createGroup, deleteMessage, editMessage, messagesOf, myConversations, myFriends, namesOf, sendMessage, type Message } from './api'
+import { Bubble, MessageMenu, type MenuActions } from './MessageMenu'
+import { ago, SignedIn } from './common'
 
 export default function MessagesPage({ account, sub }: P) {
   return (
@@ -61,35 +62,40 @@ function Thread({ id, uid }: { id: string; uid: string }) {
     return () => { void sb.removeChannel(ch) }
   }, [id])
   useEffect(() => { end.current?.scrollIntoView?.({ block: 'end' }) }, [q.data?.length])
+  const [menu, setMenu] = useState<Message | null>(null), [editing, setEditing] = useState<Message | null>(null)
   const send = async () => {
     if (!text.trim()) return
-    try { await sendMessage(sb, id, text); setText(''); setErr(''); await qc.invalidateQueries({ queryKey: ['messages', id] }) }
-    catch { setErr(tr('Message non envoyé. Si tu as été bloquée, la conversation est fermée.')) }
+    try {
+      if (editing) await editMessage(sb, editing.id, text); else await sendMessage(sb, id, text)
+      setText(''); setErr(''); setEditing(null); await qc.invalidateQueries({ queryKey: ['messages', id] })
+    } catch { setErr(editing ? tr('Modification impossible : un message se modifie dans les 15 minutes.') : tr('Message non envoyé. Si tu as été bloquée, la conversation est fermée.')) }
+  }
+  const act: MenuActions = {
+    paste: t => setText(x => (x ? x + ' ' : '') + t),
+    edit: m => { setEditing(m); setText(m.content) },
+    remove: async m => { await deleteMessage(sb, m.id); await q.refetch() },
+    block: async u => { await blockUser(sb, u); await qc.invalidateQueries({ queryKey: ['conversations'] }); await qc.invalidateQueries({ queryKey: ['friends'] }); location.hash = '#/messages' },
   }
   const info = (conv.data ?? []).find(c => c.conversation_id === id)
   return (
     <>
       <p><a href="#/messages">{tr('← Toutes les conversations')}</a></p>
       <h2>{info?.title ?? tr('Conversation')}</h2>
-      {info && !info.is_group && info.other_id && <div className="row"><ReportButton target={{ type: 'user', id: info.other_id }} label={info.title ?? tr('cette personne')} /><BlockButton userId={info.other_id} name={info.title ?? tr('cette personne')} onDone={() => { location.hash = '#/messages' }} /></div>}
+      <p className="mut"><small>{tr('Maintiens un message pour le copier, le modifier, le supprimer, le signaler ou bloquer la personne.')}</small></p>
       <StateView status={q.isPending ? 'loading' : q.isError ? 'error' : q.data?.length ? 'ready' : 'empty'} empty={tr('Écris le premier message.')} onRetry={() => void q.refetch()}>
         <ol className="thread" aria-label="Messages">{(q.data ?? []).map(m => {
           const mine = m.sender_id === uid, who = mine ? tr('Moi') : names.data?.[m.sender_id] ?? tr('Membre')
-          return (
-            <li key={m.id} className={'msg' + (mine ? ' mine' : '')}>
-              <small className="mut">{who} · {ago(m.created_at)}</small>
-              <p>{m.deleted_at ? <i className="mut">{tr('Message supprimé')}</i> : m.is_hidden_by_moderation ? <i className="mut">{tr('Message retiré par la modération')}</i> : m.content}</p>
-              {!m.deleted_at && (mine ? <button className="chip" onClick={() => void deleteMessage(sb, m.id).then(() => q.refetch())}>{tr('Supprimer')}</button> : <ReportButton target={{ type: 'message', id: m.id }} label={tr('le message de') + ' ' + who} />)}
-            </li>
-          )
+          return <Bubble key={m.id} m={m} mine={mine} who={who} text={m.deleted_at ? tr('Message supprimé') : m.is_hidden_by_moderation ? tr('Message retiré par la modération') : m.content} onOpen={setMenu} />
         })}</ol>
       </StateView>
       <div ref={end} />
+      {editing && <p className="mut" role="status">{tr('Modification du message')} <button type="button" className="chip" onClick={() => { setEditing(null); setText('') }}>{tr('Annuler')}</button></p>}
       <form className="row composer" onSubmit={e => { e.preventDefault(); void send() }}>
         <textarea aria-label={tr('Ton message')} rows={2} maxLength={4000} value={text} onChange={e => setText(e.target.value)} style={{ flex: '1 1 200px', width: 'auto' }} />
-        <button className="btn">{tr('Envoyer')}</button>
+        <button className="btn">{editing ? tr('Enregistrer') : tr('Envoyer')}</button>
       </form>
       {err && <p className="ko" role="alert">{err}</p>}
+      <MessageMenu m={menu} mine={menu?.sender_id === uid} who={menu ? (menu.sender_id === uid ? tr('Moi') : names.data?.[menu.sender_id] ?? tr('Membre')) : ''} onClose={() => setMenu(null)} act={act} />
     </>
   )
 }

@@ -21,7 +21,7 @@ describe('Socle : RLS sur 100 % des tables', () => {
     const r = await rows<{ relname: string }>(db, service, "SELECT c.relname FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace WHERE n.nspname = 'public' AND c.relkind = 'r' AND NOT c.relrowsecurity")
     expect(r).toEqual([])
     const n = await rows<{ n: number }>(db, service, "SELECT count(*)::int AS n FROM pg_tables WHERE schemaname = 'public'")
-    expect(n[0].n).toBe(36) // à mettre à jour à chaque nouvelle table (oblige à relire sa politique)
+    expect(n[0].n).toBe(37) // à mettre à jour à chaque nouvelle table (oblige à relire sa politique)
   })
 
   it('les 7 tables oubliées par le cahier des charges sont bien protégées', async () => {

@@ -18,6 +18,7 @@ export function captureReferral(loc: Pick<Location, 'search' | 'pathname' | 'has
   try { history.replaceState(null, '', loc.pathname + loc.hash) } catch { /* sans effet */ }
   return code
 }
+export const setReferral = (code: string) => { try { localStorage.setItem(KEY, code) } catch { /* indisponible */ } }
 export const pendingReferral = (): string | null => { try { const v = localStorage.getItem(KEY); return v && CODE_RE.test(v) ? v : null } catch { return null } }
 export const clearReferral = () => { try { localStorage.removeItem(KEY) } catch { /* indisponible */ } }
 

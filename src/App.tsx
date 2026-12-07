@@ -33,6 +33,11 @@ import { resetP, usePomo } from './pomo'
 import { wipeIDB } from './idb'
 import { QueryProvider, wipeQueryCache } from './infra/query'
 import { useReferral } from './features/share/useReferral'
+import AccessGate from './features/access/AccessGate'
+import InviteSheet from './features/invites/InviteSheet'
+import { useFriendToasts } from './features/invites/useFriendToasts'
+import { readGate, type GateRecord } from './features/access/gate'
+import { useGateSync } from './features/access/useGateSync'
 import { useLionLife } from './features/lioness/life'
 import type { Stage } from './components/ui/Lion'
 import { clock } from './geo'
@@ -164,9 +169,13 @@ function Shell() {
     if (seen === undefined) { upd(s => { s.ui.lionStage = stage }, undefined, true); return }
     if (stage > seen) { upd(s => { s.ui.lionStage = stage }, undefined, true); if (!lockedRef.current) celebrateLevel(stage) }
   }, [stage, S.ui.onboard])
-  const account = useAccount(S, locked)
+  // Accès : 18 ans ou plus et quatre documents acceptés. Tant que ce n'est pas fait, aucune donnée n'est synchronisée.
+  const [gateRec, setGateRec] = useState<GateRecord | null>(readGate)
+  const account = useAccount(S, locked || !gateRec)
+  const { checking } = useGateSync(account, gateRec, setGateRec)
   const ent = useEntitlement(account)
-  useReferral(account, ent)
+  useReferral(account, ent, !!gateRec)
+  useFriendToasts(account, !!gateRec && !locked && S.ui.onboard)
   setPlayerUser(account.session?.user.id ?? null)
   const [pw, setPw] = useState<PaywallContext | null>(null)
   /** Verrouillage automatique : retour dans l'application après le délai choisi, ou inactivité (au moins 1 minute). */
@@ -216,6 +225,7 @@ function Shell() {
   const QA: [string, string, string][] = [['✓', 'Cocher une habitude', '#/6'], ['✎', 'Nouvelle note', '#/11/notes'], ['●', 'Enregistrer un audio', '#/11/audio'], ['☑', 'Nouvelle tâche', '#/9'], ['♡', 'Ajouter une prière', '#/4/prieres'], ['↗', 'Démarrer une séance', '#/7'], ['♌', 'Demander au Compagnon Believe', '#/3']]
 
   if (locked) return <Lock onUnlock={() => { lock(false); askVerse() }} onForgot={async () => { const ok = await purge(); return ok }} />
+  if (!gateRec) return <AccessGate account={account} checking={checking} onAccepted={setGateRec} />
   if (!S.ui.onboard) return <Onboarding S={S} upd={upd} account={account} onFinish={() => { upd(s => { applyStarters(s, s.ui.goal); s.ui.onboard = true }); askVerse() }} />
   return (
     <>
@@ -256,6 +266,7 @@ function Shell() {
       <VerseModal S={S} upd={upd} open={vm} onClose={closeVerse} />
       {pw && <Paywall context={pw} account={account} ent={ent} onClose={() => setPw(null)} />}
       <LionMoment />
+      <InviteSheet account={account} enabled={!!gateRec && !locked && S.ui.onboard} />
       <MiniPlayer />
     </>
   )

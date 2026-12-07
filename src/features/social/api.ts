@@ -10,7 +10,7 @@ export const Story = z.object({ id: uuid, user_id: uuid, name: z.string(), media
 export type Story = z.infer<typeof Story>
 export const Conversation = z.object({ conversation_id: uuid, title: z.string().nullable(), is_group: z.boolean(), last_at: z.string(), last_text: z.string().nullable(), other_id: uuid.nullable() })
 export type Conversation = z.infer<typeof Conversation>
-export const Message = z.object({ id: uuid, conversation_id: uuid, sender_id: uuid, content: z.string(), created_at: z.string(), deleted_at: z.string().nullable(), is_hidden_by_moderation: z.boolean() })
+export const Message = z.object({ id: uuid, conversation_id: uuid, sender_id: uuid, content: z.string(), created_at: z.string(), deleted_at: z.string().nullable(), edited_at: z.string().nullable().default(null), is_hidden_by_moderation: z.boolean() })
 export type Message = z.infer<typeof Message>
 export const Board = z.object({ user_id: uuid, name: z.string(), score: z.number().int(), status: z.string(), me: z.boolean() })
 export type Board = z.infer<typeof Board>
@@ -76,7 +76,7 @@ export async function createGroup(sb: SupabaseClient, name: string, members: str
   return uuid.parse(data)
 }
 export async function messagesOf(sb: SupabaseClient, conv: string): Promise<Message[]> {
-  const { data, error } = await sb.from('messages').select('id, conversation_id, sender_id, content, created_at, deleted_at, is_hidden_by_moderation').eq('conversation_id', conv).order('created_at', { ascending: true }).limit(300)
+  const { data, error } = await sb.from('messages').select('id, conversation_id, sender_id, content, created_at, deleted_at, edited_at, is_hidden_by_moderation').eq('conversation_id', conv).order('created_at', { ascending: true }).limit(300)
   if (error) fail(error)
   return z.array(Message).parse(data)
 }
@@ -124,4 +124,24 @@ export async function shrinkImage(file: Blob, max = 1080): Promise<Blob> {
   const ctx = c.getContext('2d'); if (!ctx) throw new Error('canvas')
   ctx.drawImage(bmp, 0, 0, c.width, c.height)
   return new Promise((res, rej) => c.toBlob(b => (b ? res(b) : rej(new Error('jpeg'))), 'image/jpeg', 0.82))
+}
+
+// ---- Invitations par lien
+export async function friendInvitePreview(sb: SupabaseClient, code: string): Promise<string | null> {
+  const { data, error } = await sb.rpc('friend_invite_preview', { p_code: code }); if (error) fail(error)
+  return z.string().nullable().parse(data)
+}
+export async function acceptFriendInvite(sb: SupabaseClient, code: string): Promise<'accepted' | 'already_friends' | 'not_found'> {
+  const { data, error } = await sb.rpc('accept_friend_invite', { p_code: code }); if (error) fail(error)
+  return z.enum(['accepted', 'already_friends', 'not_found']).parse(data)
+}
+export const ChallengePreview = z.object({ id: uuid, title: z.string(), type: z.enum(['streak_7d', 'quiz_5q']), owner_name: z.string(), participants: z.number().int(), joined: z.boolean() })
+export type ChallengePreview = z.infer<typeof ChallengePreview>
+export async function challengePreview(sb: SupabaseClient, code: string): Promise<ChallengePreview | null> {
+  const { data, error } = await sb.rpc('challenge_preview', { p_code: code }); if (error) fail(error)
+  const rows = z.array(ChallengePreview).parse(data)
+  return rows[0] ?? null
+}
+export async function editMessage(sb: SupabaseClient, id: string, content: string): Promise<void> {
+  const { error } = await sb.rpc('edit_message', { p_id: id, p_content: content.trim().slice(0, 4000) }); if (error) fail(error)
 }

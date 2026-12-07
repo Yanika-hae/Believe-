@@ -15,27 +15,34 @@ export function SignedIn({ account, what, children }: Pick<P, 'account'> & { wha
   return account?.available ? <><p className="mut">{what}{tr(' est disponible avec un compte Believe.')}</p><AccountCard account={account} /></> : <p className="mut">{what}{tr(' est disponible avec un compte Believe.')}</p>
 }
 
-/** Signaler (stories, messages, profils) : motif au choix, précision facultative, envoi à l'équipe de modération. */
-export function ReportButton({ target, label }: { target: { type: 'story' | 'message' | 'user'; id: string }; label: string }) {
-  const [open, setOpen] = useState(false), [why, setWhy] = useState<string>(REPORT_REASONS[0]), [more, setMore] = useState(''), [msg, setMsg] = useState('')
+/** Feuille « Signaler » (stories, messages, profils) : motif au choix, précision facultative, envoi à l'équipe de modération. */
+export function ReportSheet({ open, onClose, target, label }: { open: boolean; onClose: () => void; target: { type: 'story' | 'message' | 'user'; id: string }; label: string }) {
+  const [why, setWhy] = useState<string>(REPORT_REASONS[0]), [more, setMore] = useState(''), [msg, setMsg] = useState('')
   const send = async () => {
     const sb = getSupabase(); if (!sb) return
     try { await report(sb, target, more.trim() ? why + ' : ' + more.trim().slice(0, 900) : why); setMsg(tr('Merci : ton signalement a été envoyé. Tu recevras une réponse après examen.')) }
     catch { setMsg(tr('Le signalement n’a pas pu être envoyé. Réessaie.')) }
   }
   return (
+    <BottomSheet open={open} onClose={() => { setMsg(''); onClose() }} title={tr('Signaler') + ' ' + label}>
+      {msg ? <p role="status">{msg}</p> : (
+        <>
+          <fieldset><legend>{tr('Motif')}</legend>{REPORT_REASONS.map(r => <label key={r} className="chk"><input type="radio" name="why" checked={why === r} onChange={() => setWhy(r)} /> {tr(r)}</label>)}</fieldset>
+          <label className="fld">{tr('Précision (facultatif)')}<textarea rows={3} maxLength={900} value={more} onChange={e => setMore(e.target.value)} /></label>
+          <p className="mut">{tr('Un membre de l’équipe examine chaque signalement. En cas de danger immédiat, appelle le 112.')}</p>
+          <button className="btn" onClick={() => void send()}>{tr('Envoyer le signalement')}</button>
+        </>
+      )}
+    </BottomSheet>
+  )
+}
+
+export function ReportButton({ target, label }: { target: { type: 'story' | 'message' | 'user'; id: string }; label: string }) {
+  const [open, setOpen] = useState(false)
+  return (
     <>
-      <button className="chip" aria-label={tr('Signaler') + ' ' + label} onClick={() => { setMsg(''); setOpen(true) }}>{tr('Signaler')}</button>
-      <BottomSheet open={open} onClose={() => setOpen(false)} title={tr('Signaler') + ' ' + label}>
-        {msg ? <p role="status">{msg}</p> : (
-          <>
-            <fieldset><legend>{tr('Motif')}</legend>{REPORT_REASONS.map(r => <label key={r} className="chk"><input type="radio" name="why" checked={why === r} onChange={() => setWhy(r)} /> {tr(r)}</label>)}</fieldset>
-            <label className="fld">{tr('Précision (facultatif)')}<textarea rows={3} maxLength={900} value={more} onChange={e => setMore(e.target.value)} /></label>
-            <p className="mut">{tr('Un membre de l’équipe examine chaque signalement. En cas de danger immédiat, appelle le 112.')}</p>
-            <button className="btn" onClick={() => void send()}>{tr('Envoyer le signalement')}</button>
-          </>
-        )}
-      </BottomSheet>
+      <button className="chip" aria-label={tr('Signaler') + ' ' + label} onClick={() => setOpen(true)}>{tr('Signaler')}</button>
+      <ReportSheet open={open} onClose={() => setOpen(false)} target={target} label={label} />
     </>
   )
 }

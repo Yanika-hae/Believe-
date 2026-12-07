@@ -7,10 +7,10 @@ import type { P } from '../../ui'
 import { getSupabase } from '../../infra/supabase'
 import { BottomSheet, InfoButton, StateView } from '../../components/ui/kit'
 import { getCloudProfile } from '../auth/profile'
-import { acceptFriend, deleteStory, myFriends, postStory, removeFriend, requestFriend, setStoryVisibility, shrinkImage, startConversation, storyFeed, storyUrl, type Story } from './api'
+import { deleteStory, myFriends, postStory, removeFriend, setStoryVisibility, shrinkImage, startConversation, storyFeed, storyUrl, type Story } from './api'
+import { friendLink, shareLink } from '../invites/invites'
 import { ago, BlockButton, Notices, ReportButton, SignedIn } from './common'
 
-const REQ_MSG = { requested: tr('Demande envoyée.'), accepted: tr('Vous êtes maintenant amies !'), already_friends: tr('Vous êtes déjà amies.'), already_requested: tr('Demande déjà envoyée.'), not_found: tr('Ce code ne correspond à aucun compte.') } as const
 
 export default function FriendsPage({ account }: P) {
   return (
@@ -29,12 +29,13 @@ function Online({ uid }: { uid: string }) {
   const me = useQuery({ queryKey: ['profile', uid], queryFn: () => getCloudProfile(sb, uid) })
   const friends = useQuery({ queryKey: ['friends'], queryFn: () => myFriends(sb) })
   const stories = useQuery({ queryKey: ['stories'], queryFn: () => storyFeed(sb), refetchInterval: 60_000 })
-  const [code, setCode] = useState(''), [msg, setMsg] = useState<{ t: string; e?: 1 } | null>(null), [busy, setBusy] = useState(false), [view, setView] = useState<Story | null>(null)
+  const [msg, setMsg] = useState<{ t: string; e?: 1 } | null>(null), [busy, setBusy] = useState(false), [view, setView] = useState<Story | null>(null)
   const file = useRef<HTMLInputElement>(null)
   const refresh = () => { void qc.invalidateQueries({ queryKey: ['friends'] }); void qc.invalidateQueries({ queryKey: ['stories'] }) }
-  const add = async () => {
-    if (!/^[A-Za-z0-9]{6,12}$/.test(code.trim())) return setMsg({ e: 1, t: tr('Un code ami compte 6 à 12 lettres ou chiffres.') })
-    try { setMsg({ t: REQ_MSG[await requestFriend(sb, code)] }); setCode(''); refresh() } catch { setMsg({ e: 1, t: tr('La demande n’a pas pu être envoyée.') }) }
+  const invite = async () => {
+    const c = me.data?.referral_code; if (!c) return
+    const r = await shareLink({ title: 'Believe', text: tr('Je t’invite sur Believe : ouvre le lien puis accepte pour devenir mon amie.'), url: friendLink(c) })
+    setMsg(r.ok ? (r.copied ? { t: tr('Lien copié : colle-le dans un message.') } : null) : { e: 1, t: tr('Le lien n’a pas pu être partagé.') })
   }
   const publish = async (f: File | undefined) => {
     if (!f) return
@@ -60,18 +61,10 @@ function Online({ uid }: { uid: string }) {
       </section>
       {msg && <p className={msg.e ? 'ko' : 'ok'} role="status">{msg.t}</p>}
       <section className="card" aria-labelledby="code-h">
-        <h2 id="code-h">{tr('Ajouter une amie')}</h2>
-        <p>{tr('Ton code ami :')} <b className="code">{me.data?.referral_code ?? '…'}</b></p>
-        <form className="row" onSubmit={e => { e.preventDefault(); void add() }}>
-          <input aria-label={tr('Code ami de ton amie')} placeholder={tr('Code ami')} value={code} maxLength={12} onChange={e => setCode(e.target.value)} style={{ flex: '1 1 140px', width: 'auto' }} />
-          <button className="btn">{tr('Ajouter')}</button>
-        </form>
+        <h2 id="code-h">{tr('Inviter une amie')}</h2>
+        <p>{tr('Envoie ton lien : ton amie n’a qu’à l’ouvrir puis accepter. Aucun code à saisir.')}</p>
+        <button className="btn" disabled={!me.data?.referral_code} onClick={() => void invite()}>{tr('Envoyer mon invitation')}</button>
       </section>
-      {incoming.length > 0 && (
-        <section className="card" aria-label={tr('Demandes reçues')}><h2>{tr('Demandes reçues')}</h2>
-          <ul className="th">{incoming.map(f => <li key={f.friendship_id}><span style={{ flex: 1 }}>{f.name}</span><button className="chip" onClick={() => void acceptFriend(sb, f.friendship_id).then(refresh)}>{tr('Accepter')}</button><button className="chip" onClick={() => void removeFriend(sb, f.friendship_id).then(refresh)}>{tr('Refuser')}</button><BlockButton userId={f.user_id} name={f.name} /></li>)}</ul>
-        </section>
-      )}
       <section aria-label={tr('Mes amies')}>
         <h2>{tr('Mes amies')}</h2>
         <StateView status={friends.isPending ? 'loading' : friends.isError ? 'error' : accepted.length ? 'ready' : 'empty'} empty={tr('Partage ton code ami pour commencer.')} onRetry={() => void friends.refetch()}>
