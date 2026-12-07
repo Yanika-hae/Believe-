@@ -36,6 +36,7 @@ Lis d'abord `CLAUDE.md` à la racine : il contient les règles non négociables,
 ### Genre, mascotte et peu de texte
 - Règle de produit (voir « Parcours selon le genre » dans `CLAUDE.md`, **pas encore implémentée**) : si la personne s'identifie comme un homme, toute l'interface, la mascotte (un lion, prénom par défaut = le prénom de l'utilisateur) et les versets (grands hommes de la Bible) s'adaptent. Un seul point de bascule, jamais de copie d'écran ; ne devine jamais le genre.
 - **Peu de texte à l'écran** : toute nouvelle explication va dans un (i) (`InfoButton`) ; ne laisse visibles que le titre, les actions et les états. Avant de livrer un écran, supprime chaque phrase d'aide qui n'est pas indispensable.
+- Parcours masculin en 6 étapes : Joseph, Josué, David, Salomon, Daniel, puis Jésus au sommet (étendre `Stage` à 0–5 pour ce parcours seulement). Shop homme : orienté homme d'affaires. Ateliers au choix (langue des signes, instruments, chant, cuisine, ateliers créatifs…) ouverts à tous : jamais de contenu inventé, seulement des ressources légales et vérifiées.
 - Versets : domaine public (Segond 1910), toujours référencés, jamais inventés.
 
 ### Invitations et liens
