@@ -9,6 +9,9 @@ import { pathToFileURL } from 'node:url'
 import { build } from 'esbuild'
 const AXE_SRC = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8') // injecté par évaluation (la CSP de l'application interdit les scripts en ligne : elle reste active pendant les tests)
 
+// Accès : l'accord (18 ans et documents) est posé d'avance dans chaque contexte ; l'écran d'entrée a ses propres parcours plus bas.
+const LEGAL_V = /LEGAL_VERSION = '([^']+)'/.exec(readFileSync('src/legal.ts', 'utf8'))[1]
+const GATE_SEED = JSON.stringify({ v: LEGAL_V, at: '2026-12-07T09:00:00.000Z', adult: true, docs: ['cgu_cgv', 'confidentialite', 'ia', 'rgpd'], synced: true })
 const PORT = 4173, URL0 = 'http://localhost:' + PORT + '/'
 const SHOTS = process.env.SHOTS || join(process.cwd(), 'e2e-shots')
 mkdirSync(SHOTS, { recursive: true })
@@ -35,6 +38,7 @@ for (let i = 0; i < 60; i++) { try { if ((await fetch(URL0)).ok) break } catch {
 const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', headless: true, args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream', '--autoplay-policy=no-user-gesture-required', '--no-sandbox'] })
 const mk = async (extra = {}) => {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2, locale: 'fr-FR', timezoneId: 'Europe/Paris', permissions: ['microphone'], ...extra })
+  await ctx.addInitScript(g => { try { if (!localStorage.getItem('believe:gate')) localStorage.setItem('believe:gate', g) } catch { /* page sans stockage (iframe isolée) */ } }, GATE_SEED)
   await ctx.addInitScript(() => { // compte les clics du métronome (oscillateurs créés) pour prouver qu'un son est réellement produit
     window.__osc = []
     const P = window.AudioContext?.prototype

@@ -9,7 +9,7 @@ import { STAGES } from '../../features/lioness/growth'
 
 const EVENT = 'believe:lion'
 type Detail =
-  | { kind: 'say'; text: string; state: LionState }
+  | { kind: 'say'; text: string; state: LionState; ms?: number }
   | { kind: 'day'; day: string }
   | { kind: 'level'; stage: Stage }
 
@@ -21,7 +21,7 @@ export const setLionStage = (s: Stage) => { currentStage = s }
 const send = (d: Detail) => dispatchEvent(new CustomEvent<Detail>(EVENT, { detail: d }))
 
 /** Petite bulle de la lionne, quelques secondes, au-dessus de la barre du bas. */
-export function lionSay(text: string, state: LionState = 'dance'): void { send({ kind: 'say', text, state }) }
+export function lionSay(text: string, state: LionState = 'dance', ms?: number): void { send({ kind: 'say', text, state, ms }) }
 
 /** Journée complète : célébrée une seule fois par jour. */
 export function celebrateDay(day: string): void {
@@ -49,7 +49,7 @@ export function LionMoment() {
     addEventListener(EVENT, on)
     return () => removeEventListener(EVENT, on)
   }, [])
-  useEffect(() => { if (!say) return; const t = setTimeout(() => setSay(null), 2600); return () => clearTimeout(t) }, [say])
+  useEffect(() => { if (!say) return; const t = setTimeout(() => setSay(null), say.ms ?? 2600); return () => clearTimeout(t) }, [say])
   useEffect(() => { if (!big) return; const t = setTimeout(() => setBig(null), big.kind === 'level' ? 5000 : 3200); return () => clearTimeout(t) }, [big])
   return (
     <>

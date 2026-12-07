@@ -24,9 +24,9 @@ describe('Pages légales', () => {
     render(<Legal />)
     for (const x of ['aucun cookie publicitaire ni de profilage', 'IDFA, AAID', 'sous 24 heures', '10 ans', '12 mois au plus', 'Directives après le décès', 'www.cnil.fr', 'Data Privacy Framework']) expect(text()).toContain(x)
   })
-  it('CGU : règles DSA (signaler, bloquer, contestation), licence limitée, 15 ans, clause non médicale', () => {
+  it('CGU : règles DSA (signaler, bloquer, contestation), licence limitée, 18 ans minimum, clause non médicale', () => {
     render(<Legal />)
-    for (const x of ['« Signaler » et « Bloquer »', 'contester la décision', 'licence non exclusive', 'moins de 15 ans', 'aucun avis médical']) expect(text()).toContain(x)
+    for (const x of ['« Signaler » et « Bloquer »', 'contester la décision', 'licence non exclusive', '18 ans ou plus', 'aucun avis médical']) expect(text()).toContain(x)
   })
   it('affiliation : mention exacte ; publicité contextuelle étiquetée, sans suivi', () => {
     render(<Legal />)

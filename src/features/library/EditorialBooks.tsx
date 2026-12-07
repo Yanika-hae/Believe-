@@ -2,6 +2,7 @@
 // Offre gratuite : une fiche par mois, au choix dans tous les domaines, gardée ensuite (règle appliquée aussi par la base :
 // unlock_library_book) ; des suggestions qui changent chaque jour ; Believe Pro : tout le catalogue, et une fiche pour n'importe quel livre (fonction serveur library-fiche).
 import { useState } from 'react'
+import { tr } from '../../i18n/tr'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { z } from 'zod'
 import { today } from '../../lib'
@@ -12,7 +13,7 @@ import { BOOKS, Book } from '../academy/content'
 import { accessOf, picksOfDay } from './daily'
 import { FICHE_ERR, requestFiche } from './fiche'
 
-const Row = z.object({ id: z.string().uuid(), title: z.string(), author: z.string(), domain: z.string().default('Culture générale'), summary: z.string(), key_points_json: z.array(z.string()), takeaways_json: z.array(z.string()), debate_topics_json: z.array(z.string()), quotes_json: z.array(z.object({ text: z.string(), source: z.string() })).default([]), current_events_link: z.string().nullable(), is_premium: z.boolean() })
+const Row = z.object({ id: z.string().uuid(), title: z.string(), author: z.string(), domain: z.string().default(tr('Culture générale')), summary: z.string(), key_points_json: z.array(z.string()), takeaways_json: z.array(z.string()), debate_topics_json: z.array(z.string()), quotes_json: z.array(z.object({ text: z.string(), source: z.string() })).default([]), current_events_link: z.string().nullable(), is_premium: z.boolean() })
 
 /** Catalogue : fiches intégrées à l'application, complétées par celles publiées depuis le Back-Office (même identifiant = la version en ligne l'emporte). */
 function useCatalog(signed: boolean) {
@@ -34,11 +35,11 @@ export function BookFiche({ b }: { b: Book }) {
   return (
     <div className="fiche">
       <p>{b.summary}</p>
-      <h4>Points clés</h4><ul>{b.key_points.map((x, i) => <li key={i}>{x}</li>)}</ul>
-      <h4>À retenir</h4><ul>{b.takeaways.map((x, i) => <li key={i}>{x}</li>)}</ul>
-      {b.debate_topics.length > 0 && <><h4>Axes de débat</h4><ul>{b.debate_topics.map((x, i) => <li key={i}>{x}</li>)}</ul></>}
-      {b.quotes.length > 0 && <><h4>Citations à retenir</h4>{b.quotes.map((x, i) => <figure key={i} className="quote"><blockquote>« {x.text} »</blockquote><figcaption>{b.author.split(',')[0]} · {x.source}</figcaption></figure>)}</>}
-      {b.current_events_link && <><h4>Et aujourd’hui</h4><p>{b.current_events_link}</p></>}
+      <h4>{tr('Points clés')}</h4><ul>{b.key_points.map((x, i) => <li key={i}>{x}</li>)}</ul>
+      <h4>{tr('À retenir')}</h4><ul>{b.takeaways.map((x, i) => <li key={i}>{x}</li>)}</ul>
+      {b.debate_topics.length > 0 && <><h4>{tr('Axes de débat')}</h4><ul>{b.debate_topics.map((x, i) => <li key={i}>{x}</li>)}</ul></>}
+      {b.quotes.length > 0 && <><h4>{tr('Citations à retenir')}</h4>{b.quotes.map((x, i) => <figure key={i} className="quote"><blockquote>« {x.text} »</blockquote><figcaption>{b.author.split(',')[0]} · {x.source}</figcaption></figure>)}</>}
+      {b.current_events_link && <><h4>{tr('Et aujourd’hui')}</h4><p>{b.current_events_link}</p></>}
     </div>
   )
 }
@@ -55,14 +56,14 @@ function Online(p: P) {
 function Shelf({ S, upd, account, ent, paywall, books }: P & { books: readonly Book[] }) {
   const signed = !!account?.session
   const day = today(), month = day.slice(0, 7)
-  const [open, setOpen] = useState<string | null>(null), [dom, setDom] = useState<string>('Tous'), [all, setAll] = useState(false)
+  const [open, setOpen] = useState<string | null>(null), [dom, setDom] = useState<string>(tr('Tous')), [all, setAll] = useState(false)
   const gated = !!account?.available && !!ent && !!paywall && !ent.isPro && (ent.status === 'ready' || ent.status === 'signed_out')
   const picks = picksOfDay(books, day), pickIds = picks.map(b => b.id)
   const kept = S.libKept ?? []
   const chosen = S.libUnlock
   const acc = (b: Book) => accessOf({ gated, id: b.id, month, chosen, kept })
-  const domains = ['Tous', ...[...new Set(books.map(b => b.domain))].sort((a, b) => a.localeCompare(b, 'fr'))]
-  const byDom = (l: readonly Book[]) => (dom === 'Tous' ? l : l.filter(b => b.domain === dom))
+  const domains = [tr('Tous'), ...[...new Set(books.map(b => b.domain))].sort((a, b) => a.localeCompare(b, 'fr'))]
+  const byDom = (l: readonly Book[]) => (dom === tr('Tous') ? l : l.filter(b => b.domain === dom))
   const read = async (b: Book) => {
     const a = acc(b)
     if (a === 'open' || a === 'month' || a === 'kept') return setOpen(open === b.id ? null : b.id)
@@ -81,18 +82,18 @@ function Shelf({ S, upd, account, ent, paywall, books }: P & { books: readonly B
       <div className="card book">
         <h3>{b.title}</h3>
         <p className="mut"><span className="chip-dom">{b.domain}</span> {b.author}{label(b)}</p>
-        <button className="btn alt" aria-expanded={open === b.id} onClick={() => void read(b)}>{open === b.id ? 'Refermer la fiche' : acc(b) === 'choose' ? 'Choisir cette fiche' : 'Lire la fiche'}</button>
+        <button className="btn alt" aria-expanded={open === b.id} onClick={() => void read(b)}>{open === b.id ? tr('Refermer la fiche') : acc(b) === 'choose' ? tr('Choisir cette fiche') : tr('Lire la fiche')}</button>
         {open === b.id && <BookFiche b={b} />}
       </div>
     </li>
   )
   const mine = books.filter(b => kept.includes(b.id) || (chosen?.month === month && chosen.id === b.id))
   return (
-    <section aria-label="Fiches de lecture">
-      <div className="ti"><h2>Fiches de lecture</h2>
-        <InfoButton topic="Fiches de lecture"><p>Des fiches rédigées pour Believe, dans tous les domaines et corps de métier (santé, droit, éducation, économie, management, agriculture, arts, communication, sciences, gastronomie, spiritualité…) : l’essentiel du livre, les points clés, ce qu’il faut retenir, des citations, des axes de débat et un lien avec l’actualité.</p><p>Offre gratuite : une fiche par mois, au choix dans tous les domaines, que tu gardes ensuite ; chaque jour, de nouvelles suggestions. Believe Pro : toutes les fiches, et une fiche pour n’importe quel livre ou auteur.</p></InfoButton>
+    <section aria-label={tr('Fiches de lecture')}>
+      <div className="ti"><h2>{tr('Fiches de lecture')}</h2>
+        <InfoButton topic={tr('Fiches de lecture')}><p>Des fiches rédigées pour Believe, dans tous les domaines et corps de métier (santé, droit, éducation, économie, management, agriculture, arts, communication, sciences, gastronomie, spiritualité…) : l’essentiel du livre, les points clés, ce qu’il faut retenir, des citations, des axes de débat et un lien avec l’actualité.</p><p>Offre gratuite : une fiche par mois, au choix dans tous les domaines, que tu gardes ensuite ; chaque jour, de nouvelles suggestions. Believe Pro : toutes les fiches, et une fiche pour n’importe quel livre ou auteur.</p></InfoButton>
       </div>
-      <div className="chips wrap" role="group" aria-label="Domaine ou métier">{domains.map(x => <button key={x} className="chip" aria-pressed={dom === x} onClick={() => setDom(x)}>{x}</button>)}</div>
+      <div className="chips wrap" role="group" aria-label={tr('Domaine ou métier')}>{domains.map(x => <button key={x} className="chip" aria-pressed={dom === x} onClick={() => setDom(x)}>{x}</button>)}</div>
       {!gated ? (
         <>
           {signed && ent?.isPro && <AnyBook onReady={id => setOpen(id)} />}
@@ -100,11 +101,11 @@ function Shelf({ S, upd, account, ent, paywall, books }: P & { books: readonly B
         </>
       ) : (
         <>
-          <p className="mut">{chosen?.month === month ? 'Ta fiche du mois est choisie. Le mois prochain, tu en choisiras une nouvelle.' : 'Choisis ta fiche du mois, dans le domaine que tu veux.'}</p>
-          <h3>Suggestions du jour</h3>
+          <p className="mut">{chosen?.month === month ? tr('Ta fiche du mois est choisie. Le mois prochain, tu en choisiras une nouvelle.') : tr('Choisis ta fiche du mois, dans le domaine que tu veux.')}</p>
+          <h3>{tr('Suggestions du jour')}</h3>
           <ul className="th">{byDom(picks).map(card)}</ul>
-          {mine.length > 0 && <><h3>Mes fiches</h3><ul className="th">{byDom(mine).filter(b => !pickIds.includes(b.id)).map(card)}</ul></>}
-          {!all ? <button className="btn alt" onClick={() => setAll(true)}>Voir toutes les fiches ({books.length})</button> : <><h3>Toutes les fiches</h3><ul className="th">{byDom(books.filter(b => !pickIds.includes(b.id) && !kept.includes(b.id))).map(card)}</ul></>}
+          {mine.length > 0 && <><h3>{tr('Mes fiches')}</h3><ul className="th">{byDom(mine).filter(b => !pickIds.includes(b.id)).map(card)}</ul></>}
+          {!all ? <button className="btn alt" onClick={() => setAll(true)}>Voir toutes les fiches ({books.length})</button> : <><h3>{tr('Toutes les fiches')}</h3><ul className="th">{byDom(books.filter(b => !pickIds.includes(b.id) && !kept.includes(b.id))).map(card)}</ul></>}
         </>
       )}
     </section>
@@ -117,20 +118,20 @@ function AnyBook({ onReady }: { onReady: (id: string) => void }) {
   const [t, setT] = useState(''), [a, setA] = useState(''), [busy, setBusy] = useState(false), [msg, setMsg] = useState<{ t: string; e?: 1 } | null>(null)
   const go = async () => {
     const sb = getSupabase(); if (!sb) return
-    if (t.trim().length < 2 || a.trim().length < 2) return setMsg({ e: 1, t: 'Indique le titre et l’auteur.' })
+    if (t.trim().length < 2 || a.trim().length < 2) return setMsg({ e: 1, t: tr('Indique le titre et l’auteur.') })
     setBusy(true); setMsg(null)
     const r = await requestFiche(sb, { title: t.trim(), author: a.trim() })
     setBusy(false)
     if (r.kind === 'ok') { await qc.invalidateQueries({ queryKey: ['library-books'] }); setMsg({ t: 'Fiche prête : « ' + r.title + ' ».' }); setT(''); setA(''); onReady(r.id) }
-    else setMsg({ e: 1, t: FICHE_ERR[r.code] ?? 'La fiche n’a pas pu être préparée. Réessaie dans un moment.' })
+    else setMsg({ e: 1, t: tr(FICHE_ERR[r.code] ?? 'La fiche n’a pas pu être préparée. Réessaie dans un moment.') })
   }
   return (
     <form className="card any-book" onSubmit={e => { e.preventDefault(); void go() }}>
-      <h3>Une fiche pour n’importe quel livre</h3>
-      <p className="mut">Believe Pro : indique un titre et son auteur, dans le domaine de ton choix. La fiche est préparée pour toi puis ajoutée à la Bibliothèque.</p>
-      <label className="fld">Titre<input value={t} maxLength={160} onChange={e => setT(e.target.value)} /></label>
-      <label className="fld">Auteur<input value={a} maxLength={120} onChange={e => setA(e.target.value)} /></label>
-      <button className="btn" disabled={busy} aria-busy={busy}>{busy ? 'Préparation de la fiche…' : 'Préparer la fiche'}</button>
+      <h3>{tr('Une fiche pour n’importe quel livre')}</h3>
+      <p className="mut">{tr('Believe Pro : indique un titre et son auteur, dans le domaine de ton choix. La fiche est préparée pour toi puis ajoutée à la Bibliothèque.')}</p>
+      <label className="fld">{tr('Titre')}<input value={t} maxLength={160} onChange={e => setT(e.target.value)} /></label>
+      <label className="fld">{tr('Auteur')}<input value={a} maxLength={120} onChange={e => setA(e.target.value)} /></label>
+      <button className="btn" disabled={busy} aria-busy={busy}>{busy ? tr('Préparation de la fiche…') : tr('Préparer la fiche')}</button>
       {msg && <p className={msg.e ? 'ko' : 'ok'} role="status">{msg.t}</p>}
     </form>
   )
