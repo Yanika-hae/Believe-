@@ -14,7 +14,8 @@ Believe est une application de croissance personnelle d'éthique chrétienne, ou
 9. **Pas de « généré par IA », « crédits » ni « prompt »** dans l'interface : on dit « Compagnon », « Conseil du Compagnon ». La transparence IA reste dans les boutons (i) et les pages légales.
 10. **Ne copie ni images, ni textes, ni musiques protégés.** Les écoutes passent par le lecteur YouTube officiel (youtube-nocookie) : aucun téléchargement. Citations : seulement du domaine public, sourcées ; ne fabrique jamais une citation.
 11. **N'invente jamais l'identité juridique de l'éditeur** (`src/legal.ts` : champs vides = « à renseigner »), ni de prix, d'avis ou de témoignages.
-12. Réponds de façon vérifiable : annonce les échecs avec leur sortie, ne dis pas « fait » sans l'avoir exécuté.
+12. **Peu de texte à l'écran : privilégier les boutons (i).** Un écran = un titre, des actions, des icônes ; toute explication longue va dans la feuille du bas d'un (i) (`InfoButton`). Une phrase d'aide visible = l'exception. Ne rajoute pas de paragraphes d'explication sous les boutons.
+13. Réponds de façon vérifiable : annonce les échecs avec leur sortie, ne dis pas « fait » sans l'avoir exécuté.
 
 ## Pile et structure
 - **Application** : React 18 + TypeScript strict (pas de `any`) + Vite 5 PWA, **routage par fragment** (`#/4`, `#/amis`, `#/messages/<id>`, `#/legal/<section>`…). Pas de TanStack Router (zéro régression). Tailwind 3.4 sans preflight, icônes Lucide, polices auto-hébergées (Inter, Playfair Display).
@@ -41,10 +42,19 @@ Believe est une application de croissance personnelle d'éthique chrétienne, ou
 - Stories : 24 h, photo réduite sur l'appareil (métadonnées retirées), stockage privé, adresses temporaires, **purge physique** (ligne + fichier) par la tâche `maintenance`. Le blocage ne se contourne pas (tests).
 - Modération DSA : décision motivée obligatoire, notice à la personne concernée (voie de contestation), réponse à l'auteur du signalement, journal d'audit.
 
+## Parcours selon le genre (décision de produit : À IMPLÉMENTER, pas encore codé)
+Le genre vient du profil (champ `g`, déjà demandé à l'accueil guidé). Quand la personne s'identifie comme **un homme**, **toute l'interface s'adapte** ; pour une femme, rien ne change.
+- **Mascotte** : un **lion** (crinière, même style kawaii en couleur) au lieu de la lionne ; mêmes 5 humeurs et 5 émotions, 5 étapes de croissance. **Prénom par défaut = le prénom de la personne** (champ `profile.name`) ; elle peut le changer. (Pour les femmes : inchangé, « Grâce » par défaut.)
+- **Versets et figures** : les versets du jour, les étapes et les paroles de la mascotte s'appuient sur **les grands hommes de la Bible** (Joseph, Josué, David, Salomon, Daniel, Néhémie, Paul, Pierre…). Chemin de croissance proposé, **à faire valider par la personne** : Joseph (intégrité), Josué (courage), David (le cœur), Salomon (sagesse), Daniel (fidélité sous pression) ; domaines de vie identiques. Versets : Segond 1910 ou autre texte du domaine public, toujours avec la référence ; ne jamais fabriquer ni paraphraser un verset en le faisant passer pour une citation.
+- **Langue** : accords grammaticaux au masculin (« amie » → « ami », « majeure » → « majeur », « fière » → « fier »…), tournures neutres quand c'est possible. Prévois un seul point de bascule (une fonction `gender(S)` et des variantes dans le dictionnaire de `tr()`), pas de copie des écrans. Les écrans légaux restent neutres.
+- **Contenus** : l'Académie, la bibliothèque, les leçons d'élégance et de soins gardent leurs catégories ; les leçons de maquillage ne sont proposées par défaut qu'aux femmes (accessibles dans « tout voir »). Le shop suit le même principe (tenues et soins selon le genre).
+- **Ne jamais deviner le genre** : seulement ce que la personne a choisi (avec une option « Préférer ne pas préciser » qui garde l'interface neutre et la mascotte au choix : lion ou lionne). Aucune donnée supplémentaire n'est envoyée au serveur pour cela.
+- Tests à écrire : bascule complète fr/en, aucune chaîne « lionne » côté masculin ni « lion » côté féminin, prénom par défaut, versets sourcés présents pour chaque étape.
+
 ## Offre gratuite et Pro
 - Gratuit : 3 habitudes personnalisées, Compagnon limité par jour, **une fiche de lecture par mois au choix** (suggestions du jour, fiches gardées), une séance de coach sur mesure par jour, étapes de base.
 - **Believe Pro** (7,99 €/mois, 59,99 €/an) : habitudes illimitées, Compagnon sans limite, toutes les fiches + fiche pour n'importe quel livre (`library-fiche`), coach, etc. Le statut est calculé côté serveur (`refresh_subscription_tier`) à partir de `subscriptions` (stripe / revenuecat / admin).
-- La mascotte : prénom choisi par la personne (« Grâce » par défaut). **Le mot « lionne » n'apparaît jamais** dans l'interface. 5 étapes bibliques (Ruth, Marthe et Marie, Débora, la femme vertueuse, Esther), 5 humeurs + 5 émotions. Style kawaii en couleur **uniquement pour la mascotte** ; l'interface garde son style sombre et vibrant.
+- La mascotte : prénom choisi par la personne (« Grâce » par défaut pour les femmes ; le prénom de l'utilisateur pour les hommes, voir « Parcours selon le genre »). **Le mot « lionne » n'apparaît jamais** dans l'interface ; le mot « lion » non plus (seulement le prénom). 5 étapes bibliques (Ruth, Marthe et Marie, Débora, la femme vertueuse, Esther), 5 humeurs + 5 émotions. Style kawaii en couleur **uniquement pour la mascotte** ; l'interface garde son style sombre et vibrant.
 
 ## Commandes
 ```bash

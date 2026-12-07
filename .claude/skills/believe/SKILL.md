@@ -16,7 +16,7 @@ Lis d'abord `CLAUDE.md` à la racine : il contient les règles non négociables,
 
 ### Ajouter ou modifier un écran
 - Place le code dans `src/features/<fonction>/`, route par fragment dans `src/App.tsx` (objet `PG`, `PILLAR_OF`), entrée dans `src/features/hubs/Hubs.tsx` si besoin.
-- Texte : `tr('français')` + traduction dans `src/i18n/screens-en.ts`. Quatre états (`StateView`). Aucune requête serveur sans compte (rends les composants à requêtes seulement quand la session existe : `SignedIn`).
+- Texte : le moins possible à l'écran (explications dans un (i)) ; `tr('français')` + traduction dans `src/i18n/screens-en.ts`. Quatre états (`StateView`). Aucune requête serveur sans compte (rends les composants à requêtes seulement quand la session existe : `SignedIn`).
 - Contenu d'autrui : toujours « Signaler » et « Bloquer ». Messages : menu au maintien (`MessageMenu`), jamais de bouton permanent.
 - Accessibilité : nom accessible = texte visible ; `.chk` pour les cases avec libellé. Vérifie avec `node scripts/a11y-social.cjs`.
 
@@ -32,6 +32,11 @@ Lis d'abord `CLAUDE.md` à la racine : il contient les règles non négociables,
 
 ### Modifier un texte légal
 - Édite `src/LegalPage.tsx` / `src/legal.ts`, puis **change `LEGAL_VERSION`** (tout le monde réaccepte). Mets à jour `src/legal.test.tsx` et, si besoin, le tableau des données (confidentialité) et la page IA.
+
+### Genre, mascotte et peu de texte
+- Règle de produit (voir « Parcours selon le genre » dans `CLAUDE.md`, **pas encore implémentée**) : si la personne s'identifie comme un homme, toute l'interface, la mascotte (un lion, prénom par défaut = le prénom de l'utilisateur) et les versets (grands hommes de la Bible) s'adaptent. Un seul point de bascule, jamais de copie d'écran ; ne devine jamais le genre.
+- **Peu de texte à l'écran** : toute nouvelle explication va dans un (i) (`InfoButton`) ; ne laisse visibles que le titre, les actions et les états. Avant de livrer un écran, supprime chaque phrase d'aide qui n'est pas indispensable.
+- Versets : domaine public (Segond 1910), toujours référencés, jamais inventés.
 
 ### Invitations et liens
 - Liens : `friendLink` / `challengeLink` (`src/features/invites/invites.ts`). La capture se fait au lancement (`captureInvites`), l'acceptation après l'écran d'entrée (`InviteSheet`). Ne réintroduis jamais un champ « code à saisir ».
