@@ -6,6 +6,7 @@ import { EXOS, KINDS, PER_DAY, WINDOW, discovered, ensureDaily, exoById, exoStre
 import type { ExoItem, ExoKind } from './exo'
 import { TimerBox } from './Timer'
 import Listen from './Listen'
+import CoachFeedback from './features/coach/CoachFeedback'
 import { mmss } from './util'
 
 const TXT_LABEL: Record<ExoKind, string> = { diction: 'Texte à lire à voix haute', articulation: 'Texte à répéter à voix haute', souffle: 'Phrase à dire sur votre souffle', figures: 'Définition et exemple', repartie: 'Situation ou réplique à laquelle répondre', posture: 'Texte' }
@@ -24,6 +25,7 @@ function ExoDialog({ e, done, S, upd, setM, onClose }: Pick<P, 'S' | 'upd' | 'se
       <h3>Chrono</h3>
       <TimerBox S={S} sec={sec} setSec={setSec} id={'tm-' + e.id} label="Chrono de l’exercice" />
       <Listen S={S} upd={upd} setM={setM} title={'Éloquence : ' + e.t} />
+      <CoachFeedback kind="eloquence" S={S} upd={upd} target={e.txt ? e.txt.slice(0, 480) : undefined} topic={e.t} />
       <div className="row" style={{ marginTop: 14 }}>
         {done
           ? <button className="btn alt" onClick={() => { upd(s => { unmarkDone(s, e.id, today()) }, 'Marque « fait » retirée.') }}>Retirer la marque « fait »</button>

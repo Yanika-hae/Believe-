@@ -144,7 +144,7 @@ export default function SportPage(p: P) {
       <Flash m={p.m} />
       <Tabs items={['Séance GPS', 'Programmes', 'Podomètre']} v={tab} set={setTab} label="Section" S={p.S}>
         <div hidden={tab !== 0}><Gps {...p} /></div>
-        <div hidden={tab !== 1}><CoachCard account={p.account} paywall={p.paywall} /><Progs {...p} /></div>
+        <div hidden={tab !== 1}><CoachCard account={p.account} paywall={p.paywall} S={p.S} /><Progs {...p} /></div>
         <div hidden={tab !== 2}><Ped {...p} /><StepsHistory S={p.S} account={p.account} ent={p.ent} paywall={p.paywall} /></div>
       </Tabs>
       <h2>Dernières séances</h2>

@@ -484,7 +484,7 @@ await T('Académie, auto-écoute : vrai micro simulé demandé au clic, relâch�
   const open = async () => { await pa.locator(EXO_CARD).first().getByRole('button', { name: /^Ouvrir/ }).click(); const d = pa.getByRole('dialog'); await d.waitFor(); return d }
   let d = await open()
   eq(await pa.evaluate(() => window.__streams.length), 0, 'micro ouvert avant tout clic')
-  await d.getByRole('button', { name: 'J’accepte' }).click(); eq(await pa.evaluate(() => window.__streams.length), 0, 'micro ouvert par l’accord seul')
+  await d.getByRole('button', { name: 'J’accepte' }).first().click(); eq(await pa.evaluate(() => window.__streams.length), 0, 'micro ouvert par l’accord seul')
   await d.getByRole('button', { name: 'M’enregistrer' }).click(); await d.getByRole('timer', { name: 'Durée enregistrée' }).waitFor()
   eq(await liveOf(pa), 1, 'micro inactif pendant l’enregistrement'); await wait(2600)
   yes(secs(await d.getByRole('timer', { name: 'Durée enregistrée' }).textContent()) >= 2, 'durée enregistrée')
@@ -648,7 +648,7 @@ for (const theme of ['light', 'dark', 'oled']) {
     await patchOf(pb, t => { const s = JSON.parse(localStorage.getItem('believe:v2')); s.settings.theme = t; localStorage.setItem('believe:v2', JSON.stringify(s)) }, theme)
     await aca(pb, '#/13/exo'); await pb.waitForSelector(EXO_CARD); await axe(pb, 'exercices/' + theme)
     await pb.locator(EXO_CARD).first().getByRole('button', { name: /^Ouvrir/ }).click(); await pb.getByRole('dialog').waitFor(); await wait(300); await axe(pb, 'exercice-ouvert-sans-accord-micro/' + theme)
-    await pb.getByRole('button', { name: 'J’accepte' }).click(); await pb.getByRole('button', { name: 'Démarrer le chrono' }).click(); await wait(600); await axe(pb, 'exercice-chrono-en-cours/' + theme)
+    await pb.getByRole('button', { name: 'J’accepte' }).first().click(); await pb.getByRole('button', { name: 'Démarrer le chrono' }).click(); await wait(600); await axe(pb, 'exercice-chrono-en-cours/' + theme)
     if (theme === 'dark') await shot(pb, 'academie-exercice-sombre')
     await pb.keyboard.press('Escape')
     await aca(pb, '#/13/quiz'); await axe(pb, 'quiz-accueil/' + theme)

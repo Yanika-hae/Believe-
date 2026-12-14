@@ -7,6 +7,7 @@ import { Icon, InfoButton } from '../../components/ui/kit'
 import { LionSays } from '../../components/ui/Lion'
 import { lionSay } from '../../components/ui/LionMoment'
 import { LANG_LESSONS, type LangLesson, type Word } from './content'
+import CoachFeedback from '../coach/CoachFeedback'
 import { LANGUAGES, LEVELS, addWords, dueWords, lessonsFor, review, speak, type Level } from './languages'
 import { syncLessonProgress } from './progress'
 
@@ -98,6 +99,7 @@ export default function LanguagesPage({ S, upd, account, ent, paywall }: P) {
             ))}
           </ul>
           <h3>Shadowing</h3>
+          <CoachFeedback kind="pronunciation" S={S} upd={upd} lang={lang.code as 'en' | 'fr'} target={open.words.map(w => w.context_sentence ?? w.term).join('. ').slice(0, 480)} />
           <Shadowing text={open.words.map(w => w.context_sentence ?? w.term).join('. ')} voice={lang.voice} allowed={S.consents.mic} allow={() => upd(s => { s.consents.mic = true }, 'Accord « Microphone » donné : retirable à tout moment dans la rubrique 5.')} />
           <div className="row" style={{ marginTop: 12 }}>
             <button className="btn" onClick={() => finish(open)}>Terminer la leçon</button>

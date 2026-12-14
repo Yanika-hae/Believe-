@@ -21,7 +21,7 @@ serve('POST', async req => {
   }
   const r = await generate({
     system: COACH_SYSTEM,
-    contents: [{ role: 'user', parts: [{ text: `Objectif : ${q.goal}. Niveau : ${LEVEL[q.level]}. Durée : ${q.minutes} minutes. Lieu : ${PLACE[q.place]}.` }] }],
+    contents: [{ role: 'user', parts: [{ text: `Objectif : ${q.goal}. Niveau : ${LEVEL[q.level]}. Durée : ${q.minutes} minutes. Lieu : ${PLACE[q.place]}.${q.ageBand ? ' Tranche d’âge : ' + q.ageBand + '.' : ''}` }] }],
     maxOutputTokens: 1200, temperature: 0.6, jsonSchema: COACH_SCHEMA,
   }, { apiKey: denoEnv('GEMINI_API_KEY'), primary: denoEnv('GEMINI_MODEL_PRIMARY'), fallback: denoEnv('GEMINI_MODEL_FALLBACK') })
   if (r.ok) {

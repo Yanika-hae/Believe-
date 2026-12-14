@@ -463,3 +463,5 @@ nav.bot .lion-nav[aria-current=page]{background:transparent}
 .msg:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .menu{display:grid;gap:6px;margin:8px 0}.menu-it{font:inherit;text-align:left;padding:12px 14px;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .menu-it.danger{color:var(--err)}
+.ex-fig{flex:0 0 auto;color:var(--pri);background:var(--soft);border-radius:16px;padding:6px}
+.ex-step{display:flex;gap:12px;align-items:flex-start}
