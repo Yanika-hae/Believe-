@@ -90,7 +90,7 @@ describe('Rubrique 13 : exercices d’éloquence', () => {
     const open = () => fireEvent.click(within(cards()[0]).getByRole('button', { name: /^Ouvrir/ })), title = cards()[0].getAttribute('aria-label')!.replace('Exercice : ', '')
     open()
     expect(screen.getByText('Microphone')).toBeTruthy(); expect(mic.gum).not.toHaveBeenCalled(); expect(screen.queryByRole('button', { name: 'M’enregistrer' })).toBeNull()
-    fireEvent.click(btn('J’accepte')); expect(stored().consents.mic).toBe(true); expect(mic.gum).not.toHaveBeenCalled() // l’accord ne démarre pas le micro
+    fireEvent.click(screen.getAllByRole('button', { name: 'J’accepte' })[0]); expect(stored().consents.mic).toBe(true); expect(mic.gum).not.toHaveBeenCalled() // l’accord ne démarre pas le micro
     fireEvent.click(btn('M’enregistrer')); await tick(20)
     expect(mic.gum).toHaveBeenCalledTimes(1); expect(screen.getByRole('timer', { name: 'Durée enregistrée' })).toBeTruthy(); expect(screen.queryByText(/Enregistrement en cours/)).toBeNull() // pas de bandeau renvoyant au dictaphone
     fireEvent.click(btn('Arrêter et m’écouter')); await tick(10)

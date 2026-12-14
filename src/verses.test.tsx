@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { act, cleanup, fireEvent, screen, within } from '@testing-library/react'
-import { VF, VM, refSpoken, trLabel } from './verses'
+import { VF, VH, VJ, VM, refSpoken, trLabel } from './verses'
 import { btn, iso, mount, reopen, stored, tick, withCrypto } from './testkit'
 import type { Profile } from './lib'
 
@@ -13,10 +13,10 @@ const verse = () => screen.getByRole('region', { name: 'Verset du jour' })
 const win = () => screen.queryByRole('dialog', { name: 'Verset du jour' })
 
 describe('Rubrique 4 : versets', () => {
-  it('28 versets pour le profil Femme, 29 pour le profil Homme, références uniques et bien formées, textes soignés', () => {
-    const all = [...VF, ...VM]
-    expect([VF.length, VM.length]).toEqual([28, 29])
-    expect(new Set(all.map(v => v[0])).size).toBe(57); expect(new Set(all.map(v => v[1])).size).toBe(57)
+  it('28 versets pour le profil Femme, 29 pour le profil Homme, 26 paroles de Jésus, références uniques et bien formées, textes soignés', () => {
+    const all = [...VF, ...VM, ...VJ]
+    expect([VF.length, VM.length, VJ.length]).toEqual([28, 29, 26])
+    expect(new Set(all.map(v => v[0])).size).toBe(83); expect(new Set(all.map(v => v[1])).size).toBe(83)
     for (const [ref, text, tr] of all) {
       expect(ref, ref).toMatch(/^(\d )?\p{L}[\p{L} ]* \d+:\d+[ab]?$/u)
       expect(text.length, ref).toBeGreaterThan(15)
@@ -35,7 +35,7 @@ describe('Rubrique 4 : versets', () => {
     }
     for (const [ref, want] of Object.entries(spoken)) expect(refSpoken(ref)).toBe(want)
     expect(refSpoken('1 Corinthiens 16:13a')).toBe('Première épître aux Corinthiens, chapitre 16, verset 13, première partie'); expect(refSpoken('n’importe quoi')).toBe('n’importe quoi')
-    for (const [ref] of [...VF, ...VM]) { const r = refSpoken(ref); expect(r, ref).not.toMatch(/^\d/); expect(r, ref).toMatch(/verset \d+/) }
+    for (const [ref] of [...VF, ...VM, ...VJ]) { const r = refSpoken(ref); expect(r, ref).not.toMatch(/^\d/); expect(r, ref).toMatch(/verset \d+/) }
   })
 
   it('l’accueil montre un verset de la liste du profil, avec sa référence et sa traduction ; « Nouveau verset » passe au suivant, enregistré, et revient au début après le dernier', async () => {
@@ -49,10 +49,10 @@ describe('Rubrique 4 : versets', () => {
 
   it('profil Homme : liste Homme, la Martin 1744 est signalée ; sans profil, la liste complète est proposée', async () => {
     await mount('#/4', s => { s.profile = MAN; s.verse = { d: day(0), i: 3 } })
-    expect(verse().textContent).toContain(VM[3][1]); expect(within(verse()).getByText('Proverbes 27:17, Martin 1744 (domaine public)')).toBeTruthy()
-    cleanup(); await mount('#/4', s => { s.verse = { d: day(0), i: 30 } }) // 28 versets Femme, puis les versets Homme : l’indice 30 est le troisième verset Homme
-    expect(verse().textContent).toContain(VM[2][1]); expect(screen.getByRole('link', { name: 'Renseigner mon profil' }).getAttribute('href')).toBe('#/1')
-    fireEvent.click(within(verse()).getByRole('button', { name: 'Nouveau verset' })); expect(verse().textContent).toContain(VM[3][1])
+    expect(verse().textContent).toContain(VH[3][1]); expect(within(verse()).getByText('Jean 16:33, Louis Segond 1910 (domaine public)')).toBeTruthy()
+    cleanup(); await mount('#/4', s => { s.verse = { d: day(0), i: 32 } }) // 28 versets Femme, puis les versets Homme : l’indice 32 est le cinquième verset Homme
+    expect(verse().textContent).toContain(VH[4][1]); expect(screen.getByRole('link', { name: 'Renseigner mon profil' }).getAttribute('href')).toBe('#/1')
+    fireEvent.click(within(verse()).getByRole('button', { name: 'Nouveau verset' })); expect(verse().textContent).toContain(VH[5][1])
   })
 
   it('un nouveau jour, sans choix mémorisé, donne un verset de la liste du profil (jamais en dehors de la liste)', async () => {
@@ -89,7 +89,7 @@ describe('Rubrique 4 : fenêtre du verset du jour', () => {
   it('« Nouveau verset » dans la fenêtre change le verset du jour et l’enregistre ; Échap ferme la fenêtre et compte comme vue', async () => {
     await mount('#/4', s => { s.profile = MAN; s.verse = { d: day(0), i: 0 }; s.ui.verseDay = null })
     fireEvent.click(within(win()!).getByRole('button', { name: 'Nouveau verset' }))
-    expect(within(win()!).getByText('« ' + VM[1][1] + ' »')).toBeTruthy(); expect(stored().verse).toEqual({ d: day(0), i: 1 }); expect(verse().textContent).toContain(VM[1][1]) // la page derrière montre le même verset
+    expect(within(win()!).getByText('« ' + VH[1][1] + ' »')).toBeTruthy(); expect(stored().verse).toEqual({ d: day(0), i: 1 }); expect(verse().textContent).toContain(VH[1][1]) // la page derrière montre le même verset
     fireEvent.keyDown(document, { key: 'Escape' }); expect(win()).toBeNull(); expect(stored().ui.verseDay).toBe(day(0))
   })
 

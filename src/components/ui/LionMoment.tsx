@@ -5,11 +5,12 @@
 // N'importe quel écran déclenche ces moments par un événement du navigateur ; un seul composant les affiche.
 import { useEffect, useState } from 'react'
 import { Lion, type LionState, type Stage } from './Lion'
-import { STAGES } from '../../features/lioness/growth'
+import { stagesFor } from '../../features/lioness/growth'
+import { currentGender } from '../../features/gender/gender'
 
 const EVENT = 'believe:lion'
 type Detail =
-  | { kind: 'say'; text: string; state: LionState }
+  | { kind: 'say'; text: string; state: LionState; ms?: number }
   | { kind: 'day'; day: string }
   | { kind: 'level'; stage: Stage }
 
@@ -21,7 +22,7 @@ export const setLionStage = (s: Stage) => { currentStage = s }
 const send = (d: Detail) => dispatchEvent(new CustomEvent<Detail>(EVENT, { detail: d }))
 
 /** Petite bulle de la lionne, quelques secondes, au-dessus de la barre du bas. */
-export function lionSay(text: string, state: LionState = 'dance'): void { send({ kind: 'say', text, state }) }
+export function lionSay(text: string, state: LionState = 'dance', ms?: number): void { send({ kind: 'say', text, state, ms }) }
 
 /** Journée complète : célébrée une seule fois par jour. */
 export function celebrateDay(day: string): void {
@@ -49,7 +50,7 @@ export function LionMoment() {
     addEventListener(EVENT, on)
     return () => removeEventListener(EVENT, on)
   }, [])
-  useEffect(() => { if (!say) return; const t = setTimeout(() => setSay(null), 2600); return () => clearTimeout(t) }, [say])
+  useEffect(() => { if (!say) return; const t = setTimeout(() => setSay(null), say.ms ?? 2600); return () => clearTimeout(t) }, [say])
   useEffect(() => { if (!big) return; const t = setTimeout(() => setBig(null), big.kind === 'level' ? 5000 : 3200); return () => clearTimeout(t) }, [big])
   return (
     <>
@@ -65,7 +66,7 @@ export function LionMoment() {
             <Lion state={big.kind === 'level' ? 'proud' : 'dance'} size={150} stage={big.kind === 'level' ? big.stage : currentStage} />
             {big.kind === 'day'
               ? <p>Journée complète ! Toutes vos habitudes sont faites.</p>
-              : <><p>Je grandis grâce à toi !</p><p className="mut" style={{ fontWeight: 600, fontSize: '1rem', marginTop: 0 }}>Nouvelle étape : {STAGES[big.stage].name}, {STAGES[big.stage].virtue.toLowerCase()}.</p></>}
+              : <><p>Je grandis grâce à toi !</p><p className="mut" style={{ fontWeight: 600, fontSize: '1rem', marginTop: 0 }}>Nouvelle étape : {stagesFor(currentGender())[big.stage].name}, {stagesFor(currentGender())[big.stage].virtue.toLowerCase()}.</p></>}
             <button className="btn" onClick={() => setBig(null)}>Continuer</button>
           </div>
         </div>

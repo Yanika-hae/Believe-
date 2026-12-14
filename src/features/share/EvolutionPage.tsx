@@ -1,6 +1,7 @@
 // Communauté : « Ma lionne & Invitations ». Carte d'évolution 9:16 à partager (faite sur l'appareil) et lien d'invitation
 // personnel (14 jours de Believe Pro pour vous et la personne invitée, accordés par le serveur).
 import { useRef, useState } from 'react'
+import { tr } from '../../i18n/tr'
 import { useQuery } from '@tanstack/react-query'
 import type { P } from '../../ui'
 import { Flash } from '../../ui'
@@ -19,10 +20,10 @@ async function shareOrDownload(blob: Blob, name: string, text: string): Promise<
   try {
     if (typeof navigator.canShare === 'function' && navigator.canShare({ files: [file] })) {
       await navigator.share({ files: [file], text })
-      return { t: 'Carte remise à l’application que vous avez choisie.' }
+      return { t: tr('Carte remise à l’application que vous avez choisie.') }
     }
   } catch (e) {
-    if ((e as Error).name === 'AbortError') return { t: 'Partage annulé : rien n’a été envoyé.' }
+    if ((e as Error).name === 'AbortError') return { t: tr('Partage annulé : rien n’a été envoyé.') }
   }
   const url = URL.createObjectURL(blob), a = document.createElement('a')
   a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove()
@@ -42,14 +43,14 @@ function EvolutionCard({ S }: Pick<P, 'S'>) {
   }
   return (
     <section className="card evo" aria-labelledby="evo-h">
-      <div className="ti"><h2 id="evo-h">Ma carte d’évolution</h2>
-        <InfoButton topic="Carte d’évolution"><p>Une image au format story, créée sur votre appareil. Elle montre uniquement votre compagne, son étape, vos points, votre série, votre taux d’habitudes de la semaine et vos badges.</p><p>Jamais le nom de vos habitudes, vos prières, vos notes ni vos données de santé. C’est vous qui choisissez où l’envoyer.</p></InfoButton>
+      <div className="ti"><h2 id="evo-h">{tr('Ma carte d’évolution')}</h2>
+        <InfoButton topic={tr('Carte d’évolution')}><p>{tr('Une image au format story, créée sur votre appareil. Elle montre uniquement votre compagne, son étape, vos points, votre série, votre taux d’habitudes de la semaine et vos badges.')}</p><p>{tr('Jamais le nom de vos habitudes, vos prières, vos notes ni vos données de santé. C’est vous qui choisissez où l’envoyer.')}</p></InfoButton>
       </div>
-      <div className="evo-prev" aria-label="Aperçu de la carte">
+      <div className="evo-prev" aria-label={tr('Aperçu de la carte')}>
         <div ref={box} className="evo-lion"><Lion state="proud" size={150} stage={e.stage} decorative /></div>
         <ul className="evo-rows">{rows.map((r, i) => <li key={i} className={i === 0 ? 'evo-name' : undefined}>{r}</li>)}</ul>
       </div>
-      <button className="btn" onClick={() => void go()} disabled={busy} aria-busy={busy}>{busy ? 'Création de l’image…' : 'Partager ma carte'}</button>
+      <button className="btn" onClick={() => void go()} disabled={busy} aria-busy={busy}>{busy ? tr('Création de l’image…') : tr('Partager ma carte')}</button>
       <Flash m={note} />
     </section>
   )
@@ -60,11 +61,11 @@ function InviteCard({ account }: Pick<P, 'account'>) {
   const uid = account?.session?.user.id
   return (
     <section className="card" aria-labelledby="inv-h">
-      <div className="ti"><h2 id="inv-h">Invite un proche</h2>
-        <InfoButton topic="Invitations"><p>Partagez votre lien. Quand une personne crée son compte Believe avec ce lien (dans les 7 jours suivant son inscription), vous recevez toutes les deux 14 jours de Believe Pro.</p><p>Une seule invitation par nouveau compte ; jusqu’à 10 invitations récompensées par an.</p></InfoButton>
+      <div className="ti"><h2 id="inv-h">{tr('Invite un proche')}</h2>
+        <InfoButton topic={tr('Invitations')}><p>{tr('Partagez votre lien. Quand une personne crée son compte Believe avec ce lien (dans les 7 jours suivant son inscription), vous recevez toutes les deux 14 jours de Believe Pro.')}</p><p>{tr('Une seule invitation par nouveau compte ; jusqu’à 10 invitations récompensées par an.')}</p></InfoButton>
       </div>
-      <p>14 jours de Believe Pro offerts, pour vous et pour elle.</p>
-      {uid ? <InviteLink uid={uid} /> : account?.available ? <AccountCard account={account} /> : <p className="mut">Les invitations sont disponibles avec un compte Believe.</p>}
+      <p>{tr('14 jours de Believe Pro offerts, pour vous et pour elle.')}</p>
+      {uid ? <InviteLink uid={uid} /> : account?.available ? <AccountCard account={account} /> : <p className="mut">{tr('Les invitations sont disponibles avec un compte Believe.')}</p>}
     </section>
   )
 }
@@ -85,12 +86,12 @@ function InviteLink({ uid }: { uid: string }) {
     try {
       if (typeof navigator.share === 'function') { await navigator.share({ title: 'Believe', text: 'Je t’offre 14 jours de Believe Pro : rejoins-moi !', url: link }); return }
     } catch (e) { if ((e as Error).name === 'AbortError') return }
-    try { await navigator.clipboard.writeText(link); setNote({ t: 'Lien copié.' }) } catch { setNote({ e: 1, t: 'Copie refusée : sélectionnez le lien et copiez-le.' }) }
+    try { await navigator.clipboard.writeText(link); setNote({ t: tr('Lien copié.') }) } catch { setNote({ e: 1, t: tr('Copie refusée : sélectionnez le lien et copiez-le.') }) }
   }
   return (
-    <StateView status={q.isPending ? 'loading' : q.isError ? 'error' : link ? 'ready' : 'empty'} empty="Votre lien d’invitation sera bientôt prêt." onRetry={() => void q.refetch()}>
+    <StateView status={q.isPending ? 'loading' : q.isError ? 'error' : link ? 'ready' : 'empty'} empty={tr('Votre lien d’invitation sera bientôt prêt.')} onRetry={() => void q.refetch()}>
       <p className="inv-link"><code>{link}</code></p>
-      <button className="btn" onClick={() => void share()}>Envoyer mon invitation</button>
+      <button className="btn" onClick={() => void share()}>{tr('Envoyer mon invitation')}</button>
       {(q.data?.rewarded ?? 0) > 0 && <p className="mut">{q.data?.rewarded} invitation{(q.data?.rewarded ?? 0) > 1 ? 's' : ''} récompensée{(q.data?.rewarded ?? 0) > 1 ? 's' : ''}. Merci de faire grandir la famille Believe.</p>}
       <Flash m={note} />
     </StateView>
@@ -100,7 +101,7 @@ function InviteLink({ uid }: { uid: string }) {
 export default function EvolutionPage({ S, account }: P) {
   return (
     <>
-      <h1>Mon évolution & Invitations</h1>
+      <h1>{tr('Mon évolution & Invitations')}</h1>
       <EvolutionCard S={S} />
       <InviteCard account={account} />
     </>

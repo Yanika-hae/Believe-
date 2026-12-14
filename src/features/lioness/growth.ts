@@ -2,6 +2,8 @@
 // Cinq étapes inspirées de figures bibliques, cinq domaines de vie (esprit, corps, intelligence, soin de soi et des autres, œuvre et entreprise).
 // Ouvert à tous, dans une éthique chrétienne. Les points viennent uniquement des données déjà présentes sur l'appareil : rien n'est caché ni envoyé.
 import type { Role, State } from '../../lib'
+import { gender, type Gender } from '../gender/gender'
+import { VJ } from '../../verses'
 
 export type Stage = 0 | 1 | 2 | 3 | 4
 export type Domain = 'esprit' | 'corps' | 'intelligence' | 'soin' | 'oeuvre'
@@ -19,6 +21,8 @@ export interface StageInfo {
   /** Ce que cela veut dire aujourd'hui. */
   today: string
   todayEn: string
+  /** Parcours masculin : référence de la parole de Jésus qui éclaire l'étape (texte Segond 1910 dans `VJ`, cité mot pour mot). */
+  jesus?: string
 }
 
 export const STAGES: readonly StageInfo[] = [
@@ -33,6 +37,28 @@ export const STAGES: readonly StageInfo[] = [
   { min: 2000, name: 'Esther', en: 'Esther', virtue: 'Le courage d’une reine', virtueEn: 'A queen’s courage', ref: 'Esther 4, 14',
     today: 'Être à sa place « pour un temps comme celui-ci » : servir et rayonner dans tous les domaines.', todayEn: 'Being in your place “for such a time as this”: serving and shining in every area.' },
 ]
+
+/** Parcours masculin : mêmes 5 étapes et mêmes paliers de points. */
+export const STAGES_M: readonly StageInfo[] = [
+  { min: 0, name: 'Joseph', en: 'Joseph', virtue: 'L’intégrité', virtueEn: 'Integrity', ref: 'Genèse 39 à 41',
+    today: 'Rester droit dans les petites choses, même quand personne ne regarde.', todayEn: 'Staying upright in small things, even when no one is watching.',
+    jesus: 'Luc 16:10' },
+  { min: 150, name: 'Josué', en: 'Joshua', virtue: 'Le courage', virtueEn: 'Courage', ref: 'Josué 1',
+    today: 'Avancer malgré la peur et tenir ses engagements.', todayEn: 'Moving forward despite fear and keeping your commitments.',
+    jesus: 'Jean 16:33' },
+  { min: 450, name: 'David', en: 'David', virtue: 'Le cœur', virtueEn: 'The heart', ref: '1 Samuel 16, 7',
+    today: 'Soigner ce qu’il y a à l’intérieur avant l’apparence, et savoir se relever.', todayEn: 'Caring for what is inside before appearances, and getting back up.',
+    jesus: 'Matthieu 22:37b' },
+  { min: 1000, name: 'Salomon', en: 'Solomon', virtue: 'La sagesse', virtueEn: 'Wisdom', ref: '1 Rois 3',
+    today: 'Apprendre, discerner et bâtir sur du solide.', todayEn: 'Learning, discerning and building on firm ground.',
+    jesus: 'Matthieu 7:24' },
+  { min: 2000, name: 'Daniel', en: 'Daniel', virtue: 'La fidélité sous pression', virtueEn: 'Faithfulness under pressure', ref: 'Daniel 1 et 6',
+    today: 'Garder ses convictions au travail et dans la cité, avec respect.', todayEn: 'Holding your convictions at work and in public life, with respect.',
+    jesus: 'Marc 10:45' },
+]
+/** Parole de Jésus (Segond 1910) d'une étape du parcours masculin. */
+export const jesusWord = (x: StageInfo) => (x.jesus ? VJ.find(v => v[0] === x.jesus) : undefined)
+export const stagesFor = (g: Gender): readonly StageInfo[] => (g === 'm' ? STAGES_M : STAGES)
 
 export const DOMAINS: readonly { key: Domain; label: string; en: string }[] = [
   { key: 'esprit', label: 'Esprit', en: 'Spirit' },
@@ -80,4 +106,6 @@ export const LION_NAME_RE = /^[\p{L}][\p{L} '’-]{0,19}$/u
 export const cleanLionName = (v: string): string | null => { const n = v.trim().replace(/\s+/g, ' '); return LION_NAME_RE.test(n) ? n : null }
 /** Prénom par défaut si l'utilisatrice n'en a pas choisi (le mot « lionne » n'apparaît jamais dans l'interface). */
 export const DEFAULT_LION_NAME = 'Grâce'
-export const lionNameOf = (s: Readonly<State>): string => s.ui.lionName || DEFAULT_LION_NAME
+/** Sans choix : « Grâce » pour une femme ; pour un homme, son propre prénom. */
+export const lionNameOf = (s: Readonly<State>): string =>
+  s.ui.lionName || (gender(s) === 'm' ? cleanLionName(s.profile?.name ?? '') ?? 'David' : DEFAULT_LION_NAME)

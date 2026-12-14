@@ -28,7 +28,7 @@ describe('Rubriques 1 et 2 : accueil guidé du premier lancement (orientation, a
     expect(stored().ui.goal).toBe('spiritualite')
     fireEvent.click(btn('Continuer')); expect(h1()).toBe('Votre espace'); expect(screen.getByText('Étape 3 sur 3')).toBeTruthy()
     expect(screen.getByText(/organisé autour de votre objectif : Spiritualité/)).toBeTruthy()
-    fireEvent.click(btn('Enregistrer et commencer')); expect(screen.getByText('Choisissez Femme ou Homme.')).toBeTruthy(); expect(h1()).toBe('Votre espace'); expect(stored().profile).toBeNull()
+    fireEvent.click(btn('Enregistrer et commencer')); expect(screen.getByText('Faites un choix pour le profil affiché.')).toBeTruthy(); expect(h1()).toBe('Votre espace'); expect(stored().profile).toBeNull()
     fill(); type('Poids cible (kg)', '40'); fireEvent.click(btn('Enregistrer et commencer')); expect(screen.getByText(/Objectif refusé/)).toBeTruthy(); expect(stored().profile).toBeNull() // les contrôles du profil s’appliquent aussi ici
     type('Poids cible (kg)', '60'); fireEvent.click(btn('Enregistrer et commencer'))
     expect(stored().profile).toMatchObject({ name: 'Ada', g: 'F', w: 65, t: 60, ws: 71 }); expect(stored().ui.onboard).toBe(true)
@@ -113,6 +113,9 @@ describe('Rubriques 1 et 2 : accueil guidé du premier lancement (orientation, a
     fireEvent.click(btn('PIN oublié ?')); fireEvent.click(btn('Effacer et réinitialiser'))
     expect(await screen.findByText('Bienvenue')).toBeTruthy(); expect(screen.queryByText('Étape 1 sur 3')).toBeNull(); expect(win()).toBeNull() // pas d’accueil guidé ni de verset juste après l’effacement
     cleanup(); await tick(10); expect(localStorage.getItem('believe:v2')).toBeNull() // plus aucune donnée
-    await reopen('#/4'); expect(h1()).toBe('Bienvenue dans Believe'); expect(screen.getByText('Étape 1 sur 3')).toBeTruthy()
+    expect(localStorage.getItem('believe:gate')).toBeNull() // l'accord (âge et documents) est effacé avec le reste
+    await reopen('#/4'); expect(h1()).toBe('Bienvenue sur Believe') // l'écran d'entrée revient d'abord
+    fireEvent.change(screen.getByLabelText('Ton âge'), { target: { value: '30' } }); screen.getAllByRole('checkbox').forEach(c => fireEvent.click(c)); fireEvent.click(btn('Accepter et continuer')); await tick(10)
+    expect(h1()).toBe('Bienvenue dans Believe'); expect(screen.getByText('Étape 1 sur 3')).toBeTruthy()
   })
 })

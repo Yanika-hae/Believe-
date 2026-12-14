@@ -2,8 +2,9 @@
 // Les entrées des lots suivants sont visibles mais marquées « Bientôt », sans lien mort.
 import { useTranslation } from 'react-i18next'
 import type { LucideIcon } from 'lucide-react'
-import { BookOpen, Camera, CalendarDays, ChefHat, Dumbbell, HeartPulse, Languages, Mic, MessagesSquare, Music, NotebookPen, Puzzle, Share2, Sparkles, Shirt, Gem, Users } from 'lucide-react'
+import { BookOpen, Camera, CalendarDays, ChefHat, Dumbbell, HeartPulse, Languages, Mic, MessagesSquare, Music, NotebookPen, Puzzle, Share2, Sparkles, Shirt, Gem, Users, Palette } from 'lucide-react'
 import { Icon } from '../../components/ui/kit'
+import { currentGrammar } from '../gender/gender'
 
 type Tone = 'violet' | 'amber' | 'emerald' | 'coral' | 'ocean' | 'rose' | 'indigo' | 'gold'
 type Entry = { key: string; icon: LucideIcon; href: string | null; tone: Tone }
@@ -16,6 +17,7 @@ export const HUBS: Record<Pillar, Entry[]> = {
     { key: 'media', icon: Music, href: '#/10', tone: 'violet' },
     { key: 'elegance', icon: Gem, href: '#/elegance', tone: 'rose' },
     { key: 'languages', icon: Languages, href: '#/langues', tone: 'ocean' },
+    { key: 'workshops', icon: Palette, href: '#/ateliers', tone: 'emerald' },
   ],
   lifestyle: [
     { key: 'recipes', icon: ChefHat, href: '#/recettes', tone: 'coral' },
@@ -45,7 +47,7 @@ export function Hub({ pillar }: { pillar: Pillar }) {
       <ul className="hub" role="list">
         {HUBS[pillar].map(e => {
           const k = `${base}.${e.key}` as `hubs.academy.library`
-          const title = t(`${k}.t` as 'hubs.academy.library.t'), desc = t(`${k}.d` as 'hubs.academy.library.d')
+          const title = t(`${k}.t` as 'hubs.academy.library.t'), gr = currentGrammar(), alt = pillar === 'community' && (e.key === 'evolution' || e.key === 'messages') && gr !== 'f', desc = t((alt ? `hubs.community.${e.key}_${gr}` : `${k}.d`) as 'hubs.academy.library.d')
           const body = (
             <>
               <span className="hub-ic"><Icon of={e.icon} /></span>

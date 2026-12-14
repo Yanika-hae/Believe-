@@ -27,7 +27,7 @@ export const ready = () => waitFor(() => expect(screen.queryByTestId('skeleton')
 export async function mount(hash = '#/4', seed: (s: State) => void = () => {}, pre: () => Promise<void> = async () => {}) {
   localStorage.clear(); location.hash = hash; vi.resetModules()
   const { DEF, KEY: K } = await import('./lib')
-  const s = DEF(); s.ui = { ...s.ui, onboard: true, verseDay: iso(new Date()) }; seed(s); localStorage.setItem(K, JSON.stringify(s)); await pre()
+  const s = DEF(); s.ui = { ...s.ui, onboard: true, verseDay: iso(new Date()) }; seed(s); localStorage.setItem(K, JSON.stringify(s)); await import('./features/access/gate').then(g => { g.writeGate(true) }); await pre()
   const { default: App } = await import('./App')
   const r = render(<App />); await tick(); await ready(); return r
 }

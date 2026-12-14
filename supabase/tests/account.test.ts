@@ -30,6 +30,7 @@ beforeAll(async () => {
   const [ch] = await q("INSERT INTO public.challenges (type, title, created_by) VALUES ('streak_7d', 'Défi', $1) RETURNING id", [A]) as { id: string }[]
   await q('INSERT INTO public.challenge_participants (challenge_id, user_id) VALUES ($1, $2), ($1, $3)', [ch.id, A, B])
   await q("INSERT INTO public.moderation_reports (reporter_id, target_type, target_id, reason) VALUES ($1, 'user', $2, 'spam')", [A, B])
+  await q("INSERT INTO public.terms_acceptances (user_id, version, documents, adult) VALUES ($1, '2026-12-07', ARRAY['cgu_cgv','confidentialite','ia','rgpd'], true)", [A])
   await q("INSERT INTO public.user_notices (user_id, kind, body) VALUES ($1, 'report_outcome', 'Merci pour votre signalement : il a été examiné.')", [A])
   await q("INSERT INTO public.referrals (referrer_id, referred_id, code) VALUES ($1, $2, 'ABCDEF12')", [A, B])
   const [it] = await q("INSERT INTO public.shopping_items (space, title, image_url, affiliate_url, merchant_name) VALUES ('courses', 'Riz', 'https://x', 'https://www.amazon.fr/dp/1', 'Amazon') RETURNING id") as { id: string }[]

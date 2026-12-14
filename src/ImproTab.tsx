@@ -6,6 +6,7 @@ import { DURATIONS, IMPRO_TOTAL, current, decode, drawSubject, finishImpro } fro
 import type { Subject } from './impro'
 import { TimerView, chime, useCountdown } from './Timer'
 import Listen from './Listen'
+import CoachFeedback from './features/coach/CoachFeedback'
 import { mmss } from './util'
 
 const dayFr = (d: string) => { const x = new Date(d + 'T00:00:00'); return isNaN(+x) ? d : x.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' }) }
@@ -76,6 +77,7 @@ function Session({ sub, S, upd, setM }: Pick<P, 'S' | 'upd' | 'setM'> & { sub: S
         </div>
         <TimerView t={t} sec={sec} setSec={setSec} id="tm-impro" label="Chrono de l’improvisation" max={900} />
         <Listen S={S} upd={upd} setM={setM} title={'Improvisation : ' + sub.theme} />
+        <CoachFeedback kind="improvisation" S={S} upd={upd} topic={sub.text.slice(0, 230)} />
         <div className="row" style={{ marginTop: 14 }}>
           <button className="btn" disabled={recorded} onClick={finish}>{recorded ? '✓ Enregistrée dans l’historique' : 'J’ai terminé cette improvisation'}</button>
           <Advice sub={sub} S={S} upd={upd} />

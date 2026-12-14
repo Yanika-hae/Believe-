@@ -70,13 +70,13 @@ function locate(src, disp) {
 
 const errors = []
 const fail = (ref, msg) => errors.push(ref + ' : ' + msg)
-const { VF, VM } = await loadVerses()
+const { VF, VM, VJ } = await loadVerses()
 const ed = {}
 for (const tr of Object.keys(SOURCES)) ed[tr] = await edition(tr)
 
 let n = 0
 const seenRef = new Set(), seenText = new Set()
-for (const [list, name] of [[VF, 'VF'], [VM, 'VM']]) {
+for (const [list, name] of [[VF, 'VF'], [VM, 'VM'], [VJ, 'VJ']]) {
   if (list.length < 20) fail(name, 'au moins 20 versets attendus, ' + list.length + ' trouvés')
   for (const v of list) {
     const [ref, text, trKey] = v, tr = trKey ?? 'LSG', k = ref + ' (' + tr + ')'
@@ -104,9 +104,9 @@ for (const [list, name] of [[VF, 'VF'], [VM, 'VM']]) {
     else if (!suf && !(at.whole || (psalm && at.i > 0 && at.tail))) fail(k, 'texte incomplet sans suffixe « a » ou « b » (seul l’intitulé d’un psaume peut être omis)')
   }
 }
-const both = VF.filter(v => VM.some(w => w[0] === v[0])).map(v => v[0])
+const both = VF.filter(v => [...VM, ...VJ].some(w => w[0] === v[0])).concat(VM.filter(v => VJ.some(w => w[0] === v[0]))).map(v => v[0])
 if (both.length) fail('VF/VM', 'versets présents dans les deux listes : ' + both.join(', '))
 
 console.log('Éditions : ' + Object.entries(ed).map(([k, e]) => k + ' ← ' + e.label).join(' ; '))
 if (errors.length) { console.error('\n' + errors.length + ' ÉCART(S) sur ' + n + ' versets :\n- ' + errors.join('\n- ')); process.exit(1) }
-console.log('OK : ' + n + ' versets (' + VF.length + ' profil Femme, ' + VM.length + ' profil Homme) identiques aux éditions, mot pour mot.')
+console.log('OK : ' + n + ' versets (' + VF.length + ' profil Femme, ' + VM.length + ' profil Homme, ' + VJ.length + ' paroles de Jésus) identiques aux éditions, mot pour mot.')

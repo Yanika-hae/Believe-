@@ -29,6 +29,7 @@ export const EXPORT_TABLES: readonly { table: string; columns: readonly string[]
   { table: 'challenge_participants', columns: ['user_id'] },
   { table: 'moderation_reports', columns: ['reporter_id'] },
   { table: 'user_notices', columns: ['user_id'] },
+  { table: 'terms_acceptances', columns: ['user_id'] },
   { table: 'referrals', columns: ['referrer_id', 'referred_id'] },
   { table: 'affiliate_clicks', columns: ['user_id'] },
   { table: 'ai_usage_logs', columns: ['user_id'] },

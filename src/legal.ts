@@ -22,4 +22,4 @@ export const PUBLISHER = {
   mediateur: '',
   hebergeur: 'Supabase Inc. (base de données, authentification, stockage, fonctions serveur ; infrastructure Amazon Web Services, région de l’Union européenne choisie à la création du projet) et Vercel Inc. (site web), États-Unis',
 }
-export const LEGAL_VERSION = '30 novembre 2026'
+export const LEGAL_VERSION = '7 décembre 2026'

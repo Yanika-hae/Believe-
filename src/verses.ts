@@ -97,3 +97,44 @@ export const VM: readonly Verse[] = [
   ['Exode 14:14', 'L’Éternel combattra pour vous; et vous, gardez le silence.'],
   ['Genèse 39:9b', 'Comment ferais-je un aussi grand mal et pécherais-je contre Dieu?'],
 ]
+
+/**
+ * Paroles de Jésus (Segond 1910, domaine public) : seules les paroles de Jésus sont citées, jamais le récit qui les introduit (suffixe « b » quand le verset commence par le récit).
+ * Texte recopié par script depuis l'édition numérique « LA SAINTE BIBLE, version Louis Segond 1910 » (UBS, domaine public) puis contrôlé mot pour mot par `npm run verify:verses`.
+ * Cinq d'entre eux éclairent les étapes du parcours masculin (Luc 16:10, Jean 16:33, Matthieu 22:37b, Matthieu 7:24, Marc 10:45) ; tous alimentent le verset du jour des hommes.
+ */
+export const VJ: readonly Verse[] = [
+  ['Luc 16:10', 'Celui qui est fidèle dans les moindres choses l’est aussi dans les grandes, et celui qui est injuste dans les moindres choses l’est aussi dans les grandes.'],
+  ['Jean 16:33', 'Je vous ai dit ces choses, afin que vous ayez la paix en moi. Vous aurez des tribulations dans le monde; mais prenez courage, j’ai vaincu le monde.'],
+  ['Matthieu 22:37b', 'Tu aimeras le Seigneur, ton Dieu, de tout ton cœur, de toute ton âme, et de toute ta pensée.'],
+  ['Matthieu 22:39', 'Et voici le second, qui lui est semblable: Tu aimeras ton prochain comme toi-même.'],
+  ['Matthieu 7:24', 'C’est pourquoi, quiconque entend ces paroles que je dis et les met en pratique, sera semblable à un homme prudent qui a bâti sa maison sur le roc.'],
+  ['Marc 10:45', 'Car le Fils de l’homme est venu, non pour être servi, mais pour servir et donner sa vie comme la rançon de plusieurs.'],
+  ['Matthieu 5:8', 'Heureux ceux qui ont le cœur pur, car ils verront Dieu!'],
+  ['Matthieu 5:9', 'Heureux ceux qui procurent la paix, car ils seront appelés fils de Dieu!'],
+  ['Matthieu 5:16', 'Que votre lumière luise ainsi devant les hommes, afin qu’ils voient vos bonnes œuvres, et qu’ils glorifient votre Père qui est dans les cieux.'],
+  ['Matthieu 6:33', 'Cherchez premièrement le royaume et la justice de Dieu; et toutes ces choses vous seront données par-dessus.'],
+  ['Matthieu 7:12', 'Tout ce que vous voulez que les hommes fassent pour vous, faites-le de même pour eux, car c’est la loi et les prophètes.'],
+  ['Matthieu 11:28', 'Venez à moi, vous tous qui êtes fatigués et chargés, et je vous donnerai du repos.'],
+  ['Matthieu 23:11', 'Le plus grand parmi vous sera votre serviteur.'],
+  ['Matthieu 6:21', 'Car là où est ton trésor, là aussi sera ton cœur.'],
+  ['Luc 6:36', 'Soyez donc miséricordieux, comme votre Père est miséricordieux.'],
+  ['Luc 6:38', 'Donnez, et il vous sera donné: on versera dans votre sein une bonne mesure, serrée, secouée et qui déborde; car on vous mesurera avec la mesure dont vous vous serez servis.'],
+  ['Luc 14:11', 'Car quiconque s’élève sera abaissé, et quiconque s’abaisse sera élevé.'],
+  ['Jean 10:10', 'Le voleur ne vient que pour dérober, égorger et détruire; moi, je suis venu afin que les brebis aient la vie, et qu’elles soient dans l’abondance.'],
+  ['Jean 13:34', 'Je vous donne un commandement nouveau: Aimez-vous les uns les autres; comme je vous ai aimés, vous aussi, aimez-vous les uns les autres.'],
+  ['Jean 14:27', 'Je vous laisse la paix, je vous donne ma paix. Je ne vous donne pas comme le monde donne. Que votre cœur ne se trouble point, et ne s’alarme point.'],
+  ['Jean 15:5', 'Je suis le cep, vous êtes les sarments. Celui qui demeure en moi et en qui je demeure porte beaucoup de fruit, car sans moi vous ne pouvez rien faire.'],
+  ['Jean 15:12', 'C’est ici mon commandement: Aimez-vous les uns les autres, comme je vous ai aimés.'],
+  ['Jean 15:13', 'Il n’y a pas de plus grand amour que de donner sa vie pour ses amis.'],
+  ['Marc 9:35b', 'Si quelqu’un veut être le premier, il sera le dernier de tous et le serviteur de tous.'],
+  ['Jean 14:6b', 'Je suis le chemin, la vérité, et la vie. Nul ne vient au Père que par moi.'],
+  ['Luc 12:15b', 'Gardez-vous avec soin de toute avarice; car la vie d’un homme ne dépend pas de ses biens, fût-il dans l’abondance.'],
+]
+
+/** Verset du jour des hommes : un verset des grands hommes de la Bible, puis une parole de Jésus, en alternance. */
+export const VH: readonly Verse[] = (() => {
+  const out: Verse[] = []
+  for (let i = 0; i < Math.max(VM.length, VJ.length); i++) { if (VM[i]) out.push(VM[i]); if (VJ[i]) out.push(VJ[i]) }
+  return out
+})()

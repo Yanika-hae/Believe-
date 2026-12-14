@@ -5,7 +5,7 @@ export type Role=typeof ROLES[number];
 /** Début du nom d'origine de chaque rôle : sert à retrouver l'habitude dans les données créées avant les rôles. */
 export const ROLE_PREFIX:Record<Role,string>={sport:'Sport',pas:'10 000',sante:'Santé',apprendre:'Apprendre',priere:'Prier',cours:'20 pages de cours',livre:'20 pages de mon',creatif:'Activité'};
 export const DH:[string,string,Role][]=[['Sport : marche, course ou salle','Sport','sport'],['10 000 pas','Sport','pas'],['Santé : pas de grignotage, peu de sucre','Santé','sante'],['Apprendre une chose (mini-carnet)','Études','apprendre'],['Prier le matin','Esprit','priere'],['20 pages de cours','Études','cours'],['20 pages de mon livre','Études','livre'],['Activité créative','Créativité','creatif']];
-export { VF, VM, TR, refSpoken, trLabel } from './verses';
+export { VF, VH, VJ, VM, TR, refSpoken, trLabel } from './verses';
 export type { TrKey, Verse } from './verses';
 export const NOTE_CATS=['Rêves','Cauchemars','Chants','Poèmes','Apprentissages'] as const;
 export type NoteCat=typeof NOTE_CATS[number];

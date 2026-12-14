@@ -67,8 +67,10 @@ export async function rows<T = Record<string, unknown>>(db: PGlite, who: Who, sq
 }
 
 /** Crée un compte (comme Supabase Auth) : le trigger handle_new_user crée le profil. */
-export async function signUp(db: PGlite, id: string, email: string, meta: Record<string, string> = {}): Promise<void> {
+export async function signUp(db: PGlite, id: string, email: string, meta: Record<string, string> = {}, opts: { accept?: boolean } = {}): Promise<void> {
   await db.query('INSERT INTO auth.users (id, email, raw_user_meta_data) VALUES ($1, $2, $3)', [id, email, JSON.stringify(meta)])
+  // Par défaut, le compte de test a accepté les conditions (accès adulte) ; { accept: false } pour tester le refus.
+  if (opts.accept !== false) await db.query("UPDATE public.profiles SET terms_version = 'test', terms_accepted_at = NOW(), adult_confirmed_at = NOW() WHERE id = $1", [id])
 }
 
 export const A = '00000000-0000-4000-8000-00000000000a'

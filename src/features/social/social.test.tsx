@@ -40,3 +40,22 @@ describe('Coaching sportif', () => {
     expect(screen.getByText(/Chat-vache/)).toBeTruthy()
   })
 })
+
+describe('Anglais', () => {
+  it('les écrans de la communauté, du coaching et de la bibliothèque se lisent en anglais, sans clé technique', async () => {
+    const { default: i18n } = await import('i18next')
+    const { EN } = await import('../../i18n/screens-en')
+    await i18n.changeLanguage('en')
+    try {
+      render(<><FriendsPage {...base} /><MessagesPage {...base} /><ChallengesPage {...base} /><CoachCard /></>)
+      expect(screen.getByRole('heading', { level: 1, name: 'Friends & Stories' })).toBeTruthy()
+      expect(screen.getByRole('heading', { level: 1, name: 'Messages' })).toBeTruthy()
+      expect(screen.getByRole('heading', { level: 1, name: 'Games & Challenges' })).toBeTruthy()
+      expect(screen.getByRole('heading', { name: 'My fitness coach' })).toBeTruthy()
+      expect(screen.getByRole('button', { name: 'Prepare my session' })).toBeTruthy()
+      expect(screen.getAllByText(/is available with a Believe account/).length).toBe(3)
+      expect(screen.queryByText(/Préparer|Amis|défi/i)).toBeNull()
+    } finally { await i18n.changeLanguage('fr') }
+    expect(Object.values(EN).every(v => v.length > 0 && !/[À-ÿ]{2}.*(votre|tes |ton )/.test(v))).toBe(true)
+  })
+})

@@ -90,3 +90,7 @@ import_map = "./functions/import_map.json"
 [functions.ai-coach]
 verify_jwt = true
 import_map = "./functions/import_map.json"
+
+[functions.coach-feedback]
+verify_jwt = true
+import_map = "./functions/import_map.json"
