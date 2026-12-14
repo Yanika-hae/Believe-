@@ -14,7 +14,7 @@ describe('Believe : parcours d’interface (jsdom)', () => {
 
   it('profil : validations, objectif dangereux refusé, enregistrement persisté, accords', async () => {
     await mount('#/1')
-    fireEvent.click(btn('Enregistrer')); expect(screen.getByText('Choisissez Femme ou Homme.')).toBeTruthy()
+    fireEvent.click(btn('Enregistrer')); expect(screen.getByText('Faites un choix pour le profil affiché.')).toBeTruthy()
     fireEvent.click(screen.getByRole('radio', { name: 'Femme' })); type('Prénom', 'Ada'); type('Âge', '30'); type('Taille (cm)', '170'); type('Poids de départ (kg)', '71'); type('Poids actuel (kg)', '65'); type('Poids cible (kg)', '40')
     fireEvent.change(screen.getByLabelText('Sexe utilisé dans les formules de santé'), { target: { value: 'F' } })
     fireEvent.click(btn('Enregistrer')); expect(screen.getByText(/Objectif refusé/)).toBeTruthy(); expect(stored().profile).toBeNull()

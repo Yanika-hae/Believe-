@@ -5,7 +5,8 @@
 // N'importe quel écran déclenche ces moments par un événement du navigateur ; un seul composant les affiche.
 import { useEffect, useState } from 'react'
 import { Lion, type LionState, type Stage } from './Lion'
-import { STAGES } from '../../features/lioness/growth'
+import { stagesFor } from '../../features/lioness/growth'
+import { currentGender } from '../../features/gender/gender'
 
 const EVENT = 'believe:lion'
 type Detail =
@@ -65,7 +66,7 @@ export function LionMoment() {
             <Lion state={big.kind === 'level' ? 'proud' : 'dance'} size={150} stage={big.kind === 'level' ? big.stage : currentStage} />
             {big.kind === 'day'
               ? <p>Journée complète ! Toutes vos habitudes sont faites.</p>
-              : <><p>Je grandis grâce à toi !</p><p className="mut" style={{ fontWeight: 600, fontSize: '1rem', marginTop: 0 }}>Nouvelle étape : {STAGES[big.stage].name}, {STAGES[big.stage].virtue.toLowerCase()}.</p></>}
+              : <><p>Je grandis grâce à toi !</p><p className="mut" style={{ fontWeight: 600, fontSize: '1rem', marginTop: 0 }}>Nouvelle étape : {stagesFor(currentGender())[big.stage].name}, {stagesFor(currentGender())[big.stage].virtue.toLowerCase()}.</p></>}
             <button className="btn" onClick={() => setBig(null)}>Continuer</button>
           </div>
         </div>

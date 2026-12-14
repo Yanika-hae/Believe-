@@ -907,7 +907,7 @@ await T('Accueil guidé (Chromium réel) : trois étapes au premier lancement, a
   eq(await pf.getByRole('checkbox', { checked: true }).count(), 0, 'consentement pré-coché')
   yes(await flat(pf), 'débordement horizontal (étape 2)'); await themed(pf, 'accueil/étape 2'); await shot(pf, 'accueil-guide-2')
   await pf.getByRole('button', { name: 'Continuer' }).click(); await pf.waitForSelector('h1:has-text("Votre espace")')
-  await pf.getByRole('button', { name: 'Enregistrer et commencer' }).click(); await pf.getByText('Choisissez Femme ou Homme.').waitFor()
+  await pf.getByRole('button', { name: 'Enregistrer et commencer' }).click(); await pf.getByText('Faites un choix pour le profil affiché.').waitFor()
   yes(await flat(pf), 'débordement horizontal (étape 3)'); await themed(pf, 'accueil/étape 3 avec erreur'); await shot(pf, 'accueil-guide-3')
   await pf.getByRole('radio', { name: 'Femme' }).check(); await pf.getByLabel('Prénom', { exact: true }).fill('Ada'); await pf.getByLabel('Âge', { exact: true }).fill('34'); await pf.getByLabel('Taille (cm)', { exact: true }).fill('168')
   await pf.getByLabel('Poids de départ (kg)', { exact: true }).fill('72,5'); await pf.getByLabel('Poids actuel (kg)', { exact: true }).fill('68'); await pf.getByLabel('Poids cible (kg)', { exact: true }).fill('40')
@@ -1369,6 +1369,52 @@ await T('Aucune erreur inattendue dans la console pendant les parcours de la rub
 const badE = E.errors.filter(e => !/favicon|Failed to load resource/.test(e))
 await T('Aucune erreur inattendue dans la console pendant les parcours de la rubrique 5 (partage, bilan, badges)', async () => { eq(badE, []) })
 
+
+// ---- Parcours masculin, « Préférer ne pas préciser » et Ateliers (Chromium réel)
+const W = await mk(), pw = W.page
+await pw.goto(URL0 + '#/4'); await pw.waitForSelector('h1')
+const setProfile = ([g, mascot]) => {
+  const d = new Date(), iso = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'), s = JSON.parse(localStorage.getItem('believe:v2'))
+  s.ui = { onboard: true, verseDay: iso, ...(mascot ? { mascot } : {}) }; s.profile = { g, name: 'Léo', age: 32, h: 178, w: 76, t: 72, ws: 80, lv: 'I', sx: g === 'F' ? 'F' : 'M' }; delete s.ateliers
+  localStorage.setItem('believe:v2', JSON.stringify(s))
+}
+await T('Parcours masculin (Chromium réel) : accueil, chemin et communauté accordés au masculin, aucune mention de « lion », accessibilité dans les 3 thèmes', async () => {
+  await viaStatic(pw, setProfile, ['M', undefined]); await pw.goto(URL0 + '#/4'); await pw.waitForSelector('h1:has-text("Bonjour Léo")')
+  yes(await pw.getByText('Prêt pour aujourd’hui ?').count() === 1, 'accord masculin absent'); yes(!/\blionn?e?\b/i.test(await pw.textContent('body')), 'mot « lion » visible')
+  yes(await flat(pw), 'débordement horizontal'); await themed(pw, 'accueil-homme'); await shot(pw, 'homme-accueil')
+  await pw.goto(URL0 + '#/communaute'); await pw.waitForSelector('h1'); yes((await pw.textContent('body')).includes('entre amis'), '« entre amis » attendu'); yes(!(await pw.textContent('body')).includes('entre amies'))
+})
+await T('« Préférer ne pas préciser » (Chromium réel) : la mascotte se choisit, les accords restent neutres', async () => {
+  await viaStatic(pw, setProfile, ['N', 'f']); await pw.goto(URL0 + '#/communaute'); await pw.waitForSelector('h1'); yes((await pw.textContent('body')).includes('entre proches'), '« entre proches » attendu')
+  await pw.goto(URL0 + '#/1'); await pw.waitForSelector('h1'); await pw.getByRole('radio', { name: 'Préférer ne pas préciser' }).check()
+  await pw.getByRole('button', { name: 'Mascotte à la crinière fauve' }).click(); eq(await pw.getByRole('button', { name: 'Mascotte à la crinière fauve' }).getAttribute('aria-pressed'), 'true')
+  await pw.getByRole('button', { name: 'Enregistrer' }).click(); await pw.getByText('Profil enregistré.').waitFor(); const s = await store(pw); eq([s.profile.g, s.ui.mascot], ['N', 'm'])
+  yes(await flat(pw), 'débordement horizontal'); await themed(pw, 'profil-ne-pas-preciser'); await shot(pw, 'profil-ne-pas-preciser')
+})
+await T('Ateliers (Chromium réel) : choisir, pratiquer un pas par jour, rappel et lien de recherche officiel, accessibilité dans les 3 thèmes', async () => {
+  await viaStatic(pw, setProfile, ['M', undefined]); await pw.goto(URL0 + '#/ateliers'); await pw.waitForSelector('h1:has-text("Ateliers")')
+  await pw.getByRole('button', { name: 'Piano', exact: true }).click(); await pw.getByRole('button', { name: 'Chant', exact: true }).click(); await pw.getByRole('heading', { name: 'Mes ateliers' }).waitFor()
+  await pw.getByRole('button', { name: 'J’ai pratiqué : Piano' }).click(); await pw.getByRole('button', { name: 'Fait aujourd’hui : Piano' }).waitFor()
+  const s = await store(pw); eq(Object.keys(s.ateliers).sort(), ['chant', 'piano']); eq(s.ateliers.piano.days.length, 1); eq(s.ateliers.chant.days.length, 0)
+  const href = await pw.getByRole('link', { name: 'Trouver une leçon : Piano' }).getAttribute('href'); yes(href.startsWith('https://www.youtube.com/results?search_query='), href)
+  yes(await flat(pw), 'débordement horizontal'); await themed(pw, 'ateliers'); await shot(pw, 'ateliers')
+  await pw.getByRole('searchbox', { name: 'Rechercher un atelier' }).fill('signes'); eq(await pw.locator('.chips.wrap .chip').count(), 1)
+  await pw.reload(); await pw.waitForSelector('h1:has-text("Ateliers")'); eq(Object.keys((await store(pw)).ateliers).length, 2) // conservé après rechargement
+})
+await T('Mascotte vivante (Chromium réel) : le regard suit le doigt, un hochement répond à la saisie, un appui la fait sursauter', async () => {
+  await viaStatic(pw, setProfile, ['M', undefined]); await pw.goto(URL0 + '#/4'); await pw.waitForSelector('svg.lion')
+  const before = await pw.evaluate(() => getComputedStyle(document.querySelector('svg.lion')).getPropertyValue('--lx'))
+  await pw.mouse.move(380, 20); await pw.mouse.move(380, 22); await wait(300)
+  const after = await pw.evaluate(() => getComputedStyle(document.querySelector('svg.lion')).getPropertyValue('--lx')); yes(after !== before && after !== '', 'regard immobile (' + before + ' → ' + after + ')')
+  await pw.evaluate(() => { const el = document.querySelector('svg.lion'); el.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, clientX: 10, clientY: 10 })) })
+  await pw.waitForSelector('svg.lion.lion-poke', { timeout: 1500 }) // sursaut au toucher
+  await pw.evaluate(() => { const t = document.createElement('input'); t.id = 'e2e-in'; document.body.appendChild(t); t.dispatchEvent(new Event('input', { bubbles: true })) })
+  await pw.waitForSelector('svg.lion.lion-nod', { timeout: 1500 }) // hochement quand on écrit
+})
+await W.ctx.close()
+
+const badW = W.errors.filter(e => !/favicon|Failed to load resource/.test(e))
+await T('Aucune erreur inattendue dans la console pendant les parcours masculin et ateliers', async () => { eq(badW, []) })
 const badB = B.errors.filter(e => !/favicon|Failed to load resource|evil\.example|Content Security Policy|service ?worker/i.test(e))
 await T('Aucune erreur inattendue dans la console pendant les parcours de la rubrique 12 (hors blocages CSP provoqués volontairement)', async () => { eq(badB, []) })
 

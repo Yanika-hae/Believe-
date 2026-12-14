@@ -60,19 +60,17 @@ Supports : PWA Web, applications iOS et Android (Capacitor 6). Langues de l'inte
 - Style kawaii en couleur **uniquement pour la mascotte** ; l'interface garde son style sombre et vibrant. Mascotte dynamique : 5 humeurs, 5 émotions, 5 étapes de croissance, corps entier.
 - Prénom choisi par la personne. Le mot « lionne » (et « lion ») n'apparaît jamais à l'écran.
 - **Parcours féminin (livré)** : « Grâce » par défaut ; 5 étapes bibliques : Ruth, Marthe et Marie, Débora, la femme vertueuse, Esther.
-- **Parcours masculin (spécifié, PAS encore codé)** :
-  - Si la personne s'identifie comme un homme, toute l'interface s'adapte ; la mascotte est un **lion** (même style kawaii, mêmes humeurs et émotions) dont le prénom par défaut est celui de la personne.
-  - **5 étapes pour tout le monde (décision : on reste sur 5)** : Joseph (intégrité), Josué (courage), David (le cœur), Salomon (sagesse), Daniel (fidélité sous pression).
-  - **Jésus est présent partout** : ses paroles des Évangiles (Segond 1910, avec référence) éclairent chaque étape, le verset du jour et les paroles de la mascotte. Le type `Stage` reste 0 à 4.
-  - Versets : Segond 1910 ou domaine public, toujours référencés ; jamais de verset fabriqué ou paraphrasé.
-  - Accords grammaticaux au masculin via un seul point de bascule `gender(S)` et le dictionnaire de `tr()`.
-  - Option « Préférer ne pas préciser » : interface neutre, mascotte au choix. Le genre n'est jamais deviné ; aucune donnée supplémentaire envoyée au serveur.
-  - **Shop homme** : orienté homme d'affaires (costumes, vestes, chemises, cravates, chaussures de ville, montres, maroquinerie, soins barbe, rasage, peau) ; onglet « Soins » ; composition textile, liens d'affiliation transparents, « Ma liste ».
-  - Tests à écrire : bascule fr/en complète, aucune chaîne « lionne » côté masculin ni « lion » côté féminin, prénom par défaut, versets sourcés pour chaque étape.
+- **Parcours masculin (CODÉ)** :
+  - Si la personne s'identifie comme un homme, toute l'interface s'adapte : la mascotte est un **lion** (même style kawaii, mêmes humeurs et émotions) dont le prénom par défaut est celui de la personne ; accords au masculin partout (Amis, Messages, répliques…), via un seul point de bascule (`gender(S)` pour le chemin, `grammar(S)` pour les accords, `tr()` pour le texte).
+  - **5 étapes pour tout le monde** : Joseph (intégrité), Josué (courage), David (le cœur), Salomon (sagesse), Daniel (fidélité sous pression). Le type `Stage` reste 0 à 4.
+  - **Jésus est présent partout** : sa parole (Segond 1910, mot pour mot, avec référence) éclaire chaque étape ; 26 paroles de Jésus alternent avec les versets des grands hommes dans le verset du jour des hommes.
+  - Versets : Segond 1910 ou domaine public, toujours référencés et **contrôlés mot pour mot** (`npm run verify:verses`) ; jamais de verset fabriqué ou paraphrasé.
+  - Option **« Préférer ne pas préciser »** : tournures neutres, mascotte au choix (deux aperçus). Le genre n'est jamais deviné ; aucune donnée supplémentaire envoyée au serveur.
+  - **Shop homme (à faire)** : orienté homme d'affaires (costumes, vestes, chemises, cravates, chaussures de ville, montres, maroquinerie, soins barbe, rasage, peau) ; onglet « Soins » ; composition textile, liens d'affiliation transparents, « Ma liste ».
 
-## 8. Ateliers au choix (spécifié, PAS encore codé)
+## 8. Ateliers au choix (CODÉ)
 
-Pour tout le monde : une longue liste de domaines à choisir librement (langue des signes, instruments, chant, cuisine, pâtisserie, dessin, peinture, couture, poterie, calligraphie, danse, photographie, écriture, code, bricolage, jardinage, premiers secours, échecs, langues, prise de parole…). Écran « Ateliers » dans l'Académie : puces par thème, recherche, un pas par jour, progression, rappel. Contenus uniquement légaux (chaînes officielles ou gratuites, lecteur YouTube officiel) ; aucun cours ni identifiant de vidéo inventé : tout est vérifié.
+Pour tout le monde : environ 60 domaines en 7 thèmes (musique, cuisine, créatif, expression, vie pratique, réflexion, bien-être), choisis librement, un ou plusieurs à la fois ; recherche ; **un pas par jour** validé par la personne ; jours conservés si l'atelier est retiré ; **rappel à 18 h** (si les notifications sont autorisées). Aucun cours ni identifiant de vidéo inventé : le lien ouvre une recherche YouTube officielle.
 
 ## 9. Coaching IA — accompagnement (livré)
 
@@ -112,9 +110,9 @@ Tout doit passer avant un commit.
 
 ## 12. État et reste à faire
 
-**Livré** : lots 1 à 5, accès adultes, invitations par lien, messagerie par appui long, mascotte en couleur, bibliothèque et fiches, Pro, social, coaching IA vocal et sportif illustré.
+**Livré** : lots 1 à 5, accès adultes, invitations par lien, messagerie par appui long, mascotte en couleur, bibliothèque et fiches, Pro, social, coaching IA vocal et sportif illustré, parcours masculin (lion, 5 étapes avec Jésus, versets contrôlés, accords), « Préférer ne pas préciser », Ateliers avec rappel, mascotte plus vivante.
 
-**Spécifié mais pas encore codé** : parcours masculin (lion, versets, Jésus partout, accords, shop homme), écran « Ateliers au choix ».
+**Spécifié mais pas encore codé** : shop pour les hommes (onglet « Soins », articles d'homme d'affaires).
 
 **Bloqué, à fournir par vous** :
 - **Stripe** : la clé enregistrée est une clé réelle (live), rien n'a été créé. Fournir une clé de **test** (`sk_test_…` ou restreinte) via le formulaire sécurisé ; ensuite : produit Believe Pro, prix 7,99 €/mois et 59,99 €/an, webhook `…/functions/v1/webhooks-stripe`.

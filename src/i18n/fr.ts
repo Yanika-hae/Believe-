@@ -13,6 +13,7 @@ export const fr = {
       media: { t: 'Élan, Louange & Podcasts', d: 'Louange, danse, podcasts, métiers, débats et actualité' },
       elegance: { t: 'Élégance & Soins', d: 'La leçon du jour : bienséance, art de la table, style' },
       languages: { t: 'Langues & Vocabulaire', d: 'Du niveau A1 au C2, à votre rythme' },
+      workshops: { t: 'Ateliers', d: 'Musique, cuisine, couture, langue des signes : à vous de choisir' },
     },
     lifestyle: {
       title: 'Lifestyle', lead: 'Le quotidien, soigné dans les moindres détails.',
@@ -31,6 +32,10 @@ export const fr = {
       friends: { t: 'Amis & Stories', d: 'Vos proches et leurs stories du jour, visibles 24 heures' },
       messages: { t: 'Messagerie', d: 'Conversations privées et groupes entre amies' },
       challenges: { t: 'Jeux & Défis', d: 'Défis de 7 jours et quiz à deux' },
+      evolution_m: 'Votre carte d’évolution à partager, et 14 jours Pro offerts pour vous et un proche',
+      messages_m: 'Conversations privées et groupes entre amis',
+      evolution_n: 'Votre carte d’évolution à partager, et 14 jours Pro offerts pour vous et un proche',
+      messages_n: 'Conversations privées et groupes entre proches',
       soon: 'Bientôt',
     },
   },
@@ -46,6 +51,7 @@ export const fr = {
     soft_encouragement: '{{name}} vous encourage avec douceur.', focus_academy: '{{name}} est concentrée avec vous.',
     rest_evening: '{{name}} se repose : belle soirée.',
     dance: '{{name}} danse de joie.', love: '{{name}} vous envoie de l’amour.', surprised: '{{name}} est toute surprise.', proud: '{{name}} est fière de vous.', wink: '{{name}} vous fait un clin d’œil.',
+    working: '{{name}} réfléchit avec vous.', focus_academy_m: '{{name}} est concentré avec vous.', surprised_m: '{{name}} est tout surpris.', proud_m: '{{name}} est fier de vous.',
     greet: { morning: 'Bonjour', afternoon: 'Bon après-midi', evening: 'Bonsoir' },
     line: {
       idle_welcome: 'Une journée de plus pour avancer, pas à pas.',

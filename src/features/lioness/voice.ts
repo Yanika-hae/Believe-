@@ -1,6 +1,7 @@
 // La voix de la lionne : courtes répliques chaleureuses, un brin espiègles, jamais culpabilisantes (inspiration : compagnons d'apprentissage).
 // Elle tutoie, comme une amie. Les répliques varient d'un jour à l'autre (choix déterministe : stable dans la journée, testable).
 import { currentLang } from '../../i18n'
+import { currentGrammar, type Grammar } from '../gender/gender'
 
 export type Moment =
   | 'morning' | 'afternoon' | 'evening' | 'night'
@@ -36,9 +37,26 @@ const EN: Record<Moment, readonly string[]> = {
   steps_goal: ['10,000 steps! My paws are still shaking.', 'Step goal reached, what a royal walk!'],
 }
 
+/** Parcours masculin : seules les répliques qui s’accordaient au féminin changent. */
+const FR_M: Partial<Record<Moment, readonly string[]>> = {
+  afternoon: ['Pause de l’après-midi : un petit pas maintenant ?', 'Tu tiens le rythme, je suis fier de toi.', 'Encore un effort, tu avances comme Josué.'],
+  all_done: ['Tout est fait ! Tu rugis comme un roi.', 'Journée parfaite. Je fais la roue (enfin, j’essaie).', 'Bravo ! Même ma couronne brille plus.'],
+  first_day: ['Enchanté ! Je suis {me}. On grandit ensemble ?', 'Bienvenue ! Moi, c’est {me}. Chaque habitude me fera grandir un peu.'],
+}
+/** Neutre (« Préférer ne pas préciser ») : tournures sans accord. */
+const FR_N: Partial<Record<Moment, readonly string[]>> = {
+  afternoon: ['Pause de l’après-midi : un petit pas maintenant ?', 'Tu tiens le rythme, bravo.', 'Encore un effort, tu avances pas à pas.'],
+  all_done: ['Tout est fait ! Quelle belle journée.', 'Journée parfaite. Je fais la roue (enfin, j’essaie).', 'Bravo ! Même ma couronne brille plus.'],
+  first_day: ['Enchanté de te rencontrer ! Moi, c’est {me}. On grandit ensemble ?', 'Bienvenue ! Moi, c’est {me}. Chaque habitude me fera grandir un peu.'],
+}
+const EN_M: Partial<Record<Moment, readonly string[]>> = {
+  afternoon: ['Afternoon break: one small step now?', 'You’re keeping the pace, I’m proud of you.', 'One more push, you’re advancing like Joshua.'],
+  all_done: ['All done! You roar like a king.', 'Perfect day. I’m doing a happy dance (well, trying).', 'Well done! Even my crown shines brighter.'],
+}
+
 /** Réplique du moment ; `seed` (ex. le jour) choisit la variante pour qu'elle reste stable dans la journée. */
-export function line(m: Moment, seed: string, vars: Record<string, string | number> = {}, lang = currentLang()): string {
-  const bank = (lang === 'en' ? EN : FR)[m]
+export function line(m: Moment, seed: string, vars: Record<string, string | number> = {}, lang = currentLang(), g: Grammar = currentGrammar()): string {
+  const bank = (g === 'm' ? (lang === 'en' ? EN_M : FR_M)[m] : g === 'n' ? (lang === 'en' ? EN_M : FR_N)[m] : undefined) ?? (lang === 'en' ? EN : FR)[m]
   let h = 0
   for (const c of seed + m) h = (h * 31 + c.charCodeAt(0)) >>> 0
   return bank[h % bank.length].replace(/\{(\w+)\}/g, (_, k: string) => String(vars[k] ?? ''))

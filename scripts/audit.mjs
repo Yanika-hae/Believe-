@@ -1186,9 +1186,9 @@ await T('Données : clés de visibilité connues et booléennes acceptées, clé
 })
 
 // Versets, accueil guidé, mur de prières et gratitudes
-await T('Versets : 28 (Femme) + 29 (Homme), références uniques, textes non vides et terminés, traduction connue, référence prononcée sans chiffre en tête', () => {
-  eq([L.VF.length, L.VM.length], [28, 29]); const all = [...L.VF, ...L.VM]
-  eq(new Set(all.map(v => v[0])).size, 57); eq(new Set(all.map(v => v[1])).size, 57)
+await T('Versets : 28 (Femme) + 29 (Homme) + 26 paroles de Jésus, références uniques, textes non vides et terminés, traduction connue, référence prononcée sans chiffre en tête', () => {
+  eq([L.VF.length, L.VM.length, L.VJ.length], [28, 29, 26]); const all = [...L.VF, ...L.VM, ...L.VJ]
+  eq(new Set(all.map(v => v[0])).size, 83); eq(new Set(all.map(v => v[1])).size, 83)
   for (const [ref, text, tr] of all) {
     yes(/^(\d )?\p{L}[\p{L} ]* \d+:\d+[ab]?$/u.test(ref), 'référence ' + ref); yes(text.length > 15 && /[.!?…]$/.test(text), 'texte de ' + ref); yes(!/['[\]]|\s\s/.test(text), 'typographie de ' + ref); yes(tr === undefined || tr === 'MAR', 'traduction de ' + ref)
     yes(!/^\d/.test(L.refSpoken(ref)) && /verset \d+/.test(L.refSpoken(ref)), 'lecture de ' + ref)
@@ -1196,8 +1196,8 @@ await T('Versets : 28 (Femme) + 29 (Homme), références uniques, textes non vid
   eq([L.trLabel(['x', 'y']), L.trLabel(['x', 'y', 'MAR'])], ['Louis Segond 1910 (domaine public)', 'Martin 1744 (domaine public)']); eq(L.refSpoken('Psaume 46:6'), 'Psaume 46, verset 6'); eq(L.refSpoken('1 Jean 1:9'), 'Première épître de Jean, chapitre 1, verset 9')
 })
 await T('Versets : la liste dépend du profil (Femme, Homme, ou les deux sans profil) et l’indice reste dans la liste', () => {
-  const s = L.DEF(); eq(L.vlist(s).length, 57); s.profile = { g: 'F' }; eq(L.vlist(s).length, 28); s.profile = { g: 'M' }; eq(L.vlist(s).length, 29)
-  for (const i of [0, 27, 28, 29, 56, 57, 1000, 99999]) { s.verse = { d: L.today(), i }; yes(L.curVerse(s) === L.VM[i % 29], 'verset attendu : indice ' + (i % 29) + ' pour i=' + i) }
+  const s = L.DEF(); eq(L.vlist(s).length, 83); s.profile = { g: 'F' }; eq(L.vlist(s).length, 28); s.profile = { g: 'M' }; eq(L.vlist(s).length, 55); s.profile = { g: 'N' }; eq(L.vlist(s).length, 83); s.profile = { g: 'M' }
+  for (const i of [0, 27, 28, 29, 56, 57, 1000, 99999]) { s.verse = { d: L.today(), i }; yes(L.curVerse(s) === L.VH[i % 55], 'verset attendu : indice ' + (i % 55) + ' pour i=' + i) }
 })
 await T('Accueil guidé : état neuf = à faire ; ancienne version (v1) ou profil déjà rempli = déjà fait ; l’indicateur est conservé à l’enregistrement', () => {
   mem.clear(); eq(L.load().s.ui.onboard, false); eq(L.DEF().ui, { onboard: false, verseDay: null, covers: false })

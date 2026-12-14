@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { dayPct, today } from './lib'
 import type { State } from './lib'
 import { InfoButton } from './components/ui/kit'
+import { Lion } from './components/ui/Lion'
 import { MODES, askAI, errText, setCode } from './ai'
 import type { Mode, Msg as AMsg } from './ai'
 import { canSay, say } from './ui'
@@ -54,7 +55,7 @@ export default function AIPage({ S, upd }: P) {
         <div key={i} className={'bub ' + x.role}><p>{x.content}</p>
           {x.role === 'assistant' && <small className="mut">Conseil du Compagnon ({mdl || 'Gemini'}). Ne remplace pas un professionnel. {canSay && <button className="chip" onClick={() => say(x.content)}>Écouter</button>}</small>}</div>
       ))}
-      {busy && <p className="mut" role="status">Compagnon Believe réfléchit…</p>}
+      {busy && <div className="thinking"><Lion state="working" size={96} decorative /><p className="mut" role="status">Compagnon Believe réfléchit…</p></div>}
       {er && <p className="ko" role="alert">{errText(er)} {last?.role === 'user' && er !== 'not_configured' && <button className="chip" onClick={() => send(last.content, ms.slice(0, -1))}>Réessayer</button>}</p>}
       {er === 'code' && <div className="row"><input type="password" aria-label="Code d’accès" placeholder="Code d’accès" value={cd} onChange={e => setCd(e.target.value)} style={{ flex: '1 1 160px', width: 'auto' }} /><button className="btn" onClick={() => { setCode(cd.trim()); setEr(null) }}>Enregistrer le code</button></div>}
       <textarea rows={3} maxLength={MAX_Q} aria-label="Votre question" placeholder="Votre question" value={inp} onChange={e => setInp(e.target.value)} />

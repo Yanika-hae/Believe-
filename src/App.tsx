@@ -15,9 +15,11 @@ import { Lion, setLionName } from './components/ui/Lion'
 import { LionMoment, celebrateLevel, setLionStage } from './components/ui/LionMoment'
 import { MiniPlayer, setPlayerUser } from './features/media/player'
 import { lionNameOf, stageOf, xpFrom } from './features/lioness/growth'
+import { gender, grammar, setGender } from './features/gender/gender'
 import { Hub } from './features/hubs/Hubs'
 import { applyStarters } from './features/habits/habits'
 import { useHabitNudges } from './features/habits/useHabitNudges'
+import { useAtelierReminder } from './features/ateliers/useAtelierReminder'
 import { useEntitlement } from './features/billing/useEntitlement'
 import { Paywall } from './features/billing/Paywall'
 import type { PaywallContext } from './features/billing/plans'
@@ -51,6 +53,7 @@ const PG: Record<string, ReturnType<typeof L>> = {
   1: L(() => import('./Profil')), 3: L(() => import('./AIPage')), 5: L(() => import('./DataPage')), 6: L(() => import('./Habits')), 7: L(() => import('./Sport')),
   8: L(() => import('./Sante')), 9: L(() => import('./Pro')), 10: L(() => import('./MediaPage')), 11: L(() => import('./Notes')), 12: L(() => import('./Library')), 13: L(() => import('./Academy')), legal: L(() => import('./LegalPage')),
   recettes: L(() => import('./features/shopping/RecipesPage')), shopping: L(() => import('./features/shopping/ShoppingPage')), scanner: L(() => import('./features/scanner/ScannerPage')), admin: L(() => import('./features/admin/AdminPage')),
+  ateliers: L(() => import('./features/ateliers/AteliersPage')),
   elegance: L(() => import('./features/academy/ElegancePage')), langues: L(() => import('./features/academy/LanguagesPage')),
   evolution: L(() => import('./features/share/EvolutionPage')),
   amis: L(() => import('./features/social/FriendsPage')), messages: L(() => import('./features/social/MessagesPage')), defis: L(() => import('./features/social/ChallengesPage'))
@@ -105,7 +108,7 @@ const MAIN = ['4', 'academie', 'lifestyle', 'communaute']
 /** Les 4 piliers fixes de la barre du bas (cahier des charges 6.2). */
 const NB: [string, LucideIcon, 'nav.home' | 'nav.academy' | 'nav.lifestyle' | 'nav.community'][] = [['4', HomeIcon, 'nav.home'], ['academie', GraduationCap, 'nav.academy'], ['lifestyle', Gem, 'nav.lifestyle'], ['communaute', Users, 'nav.community']]
 /** Rubriques rattachées à chaque pilier : le pilier reste signalé comme actif quand on ouvre l'une d'elles. */
-const PILLAR_OF: Record<string, string> = { 4: '4', 6: '4', elegance: 'academie', langues: 'academie', 12: 'academie', 13: 'academie', 10: 'academie', 7: 'lifestyle', 8: 'lifestyle', 9: 'lifestyle', 11: 'lifestyle', recettes: 'lifestyle', shopping: 'lifestyle', scanner: 'lifestyle', 5: 'communaute', evolution: 'communaute', amis: 'communaute', messages: 'communaute', defis: 'communaute' }
+const PILLAR_OF: Record<string, string> = { 4: '4', 6: '4', elegance: 'academie', ateliers: 'academie', langues: 'academie', 12: 'academie', 13: 'academie', 10: 'academie', 7: 'lifestyle', 8: 'lifestyle', 9: 'lifestyle', 11: 'lifestyle', recettes: 'lifestyle', shopping: 'lifestyle', scanner: 'lifestyle', 5: 'communaute', evolution: 'communaute', amis: 'communaute', messages: 'communaute', defis: 'communaute' }
 
 /** L'application entière partage un client de requêtes avec cache hors ligne (IndexedDB). */
 export default function App() {
@@ -159,10 +162,12 @@ function Shell() {
   useEffect(() => { if (pomo.finished) { pomo.finished = false; upd(s => { s.pomos[today()] = (s.pomos[today()] ?? 0) + 1 }, 'Pomodoro terminé : prenez une pause.') } })
   const rem = useReminders(S, upd, locked)
   const hn = useHabitNudges(S, upd, locked)
+  useAtelierReminder(S, locked)
   // Croissance de la lionne : un nouveau palier est célébré une fois ; le premier calcul (utilisateur existant) est enregistré sans célébration.
   const stage = stageOf(xpFrom(S))
   setLionStage(stage)
   setLionName(lionNameOf(S))
+  setGender(gender(S), grammar(S))
   useEffect(() => {
     if (!S.ui.onboard) return
     const seen = S.ui.lionStage

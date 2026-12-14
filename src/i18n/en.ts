@@ -14,6 +14,7 @@ export const en: Messages = {
       media: { t: 'Momentum, Worship & Podcasts', d: 'Worship, dance, podcasts, careers, debates and news' },
       elegance: { t: 'Elegance & Care', d: 'Today’s lesson: etiquette, table manners, style' },
       languages: { t: 'Languages & Vocabulary', d: 'From A1 to C2, at your own pace' },
+      workshops: { t: 'Workshops', d: 'Music, cooking, sewing, sign language: your choice' },
     },
     lifestyle: {
       title: 'Lifestyle', lead: 'Everyday life, cared for in every detail.',
@@ -32,6 +33,10 @@ export const en: Messages = {
       friends: { t: 'Friends & Stories', d: 'Your loved ones and their daily stories, visible for 24 hours' },
       messages: { t: 'Messages', d: 'Private conversations and groups between friends' },
       challenges: { t: 'Games & Challenges', d: '7-day challenges and two-player quizzes' },
+      evolution_m: 'Your progress card to share, and 14 free Pro days for you and a friend',
+      messages_m: 'Private conversations and groups between friends',
+      evolution_n: 'Your progress card to share, and 14 free Pro days for you and a friend',
+      messages_n: 'Private conversations and groups between friends',
       soon: 'Coming soon',
     },
   },
@@ -47,6 +52,7 @@ export const en: Messages = {
     soft_encouragement: '{{name}} gently encourages you.', focus_academy: '{{name}} is focused with you.',
     rest_evening: '{{name}} is resting: have a lovely evening.',
     dance: '{{name}} is dancing for joy.', love: '{{name}} is sending you love.', surprised: '{{name}} is surprised.', proud: '{{name}} is proud of you.', wink: '{{name}} winks at you.',
+    working: '{{name}} is thinking with you.', focus_academy_m: '{{name}} is focused with you.', surprised_m: '{{name}} is surprised.', proud_m: '{{name}} is proud of you.',
     greet: { morning: 'Good morning', afternoon: 'Good afternoon', evening: 'Good evening' },
     line: {
       idle_welcome: 'One more day to move forward, step by step.',

@@ -1,4 +1,4 @@
-import { BOOK_HOSTS, CATS, DH, NOTE_CATS, QCATS, ROLES, ROLE_PREFIX, SHARE_KEYS, VF, VM } from './data'
+import { BOOK_HOSTS, CATS, DH, NOTE_CATS, QCATS, ROLES, ROLE_PREFIX, SHARE_KEYS, VF, VH, VM } from './data'
 import type { NoteCat, QCat, Role, Verse } from './data'
 import type { Meal } from './health'
 import type { Task } from './cal'
@@ -7,7 +7,7 @@ export * from './data'
 
 export type Lv = 'S' | 'I' | 'A'
 export interface Habit { id: string; n: string; c: string; k?: Role }
-export interface Profile { g: 'F' | 'M'; name: string; age: number; h: number; w: number; t: number; ws: number; lv: Lv; sx: 'F' | 'M' }
+export interface Profile { g: 'F' | 'M' | 'N'; name: string; age: number; h: number; w: number; t: number; ws: number; lv: Lv; sx: 'F' | 'M' }
 export interface Archive { week: string; start: string; rate: number; n: number; per: Record<string, number> }
 export interface Workout { d: string; act: string; km: number; sec: number; kcal: number; gain: number | null }
 export interface Note { id: string; cat: NoteCat; t: string; b: string; c: string; u: string }
@@ -67,6 +67,8 @@ export interface State {
   libKept?: string[]
   /** « Ma liste » : produits du shop gardés pour plus tard (aucun prix ni donnée de paiement). */
   wish?: { id: string; t: string; m: string }[]
+  /** Ateliers au choix : choisi ou non, jours de pratique validés (conservés même si l'atelier est retiré). */
+  ateliers?: Record<string, { on: boolean; days: string[] }>
   /** Liste de courses (Espace Courses) : gardée sur l'appareil. */
   groceries?: { id: string; t: string; done: boolean }[]
   v: 2; profile: Profile | null; habits: Habit[]; checks: Record<string, string[]>; weekStart: string | null
@@ -77,7 +79,7 @@ export interface State {
   notes: Note[]; prompter: Prompter; prayers: Prayer[]; books: MyBook[]; pages: Record<string, number>; course: Course
   quiz: Quiz; exo: Exo; impro: Impro; cycle: Cycle
   /** ui.covers : afficher les couvertures de livres hébergées par des sites tiers (désactivé par défaut : ces sites verraient l'adresse IP). */
-  share: { vis: Record<string, boolean> }; settings: Settings; ui: { onboard: boolean; verseDay: string | null; covers: boolean; goal?: Goal; /** Dernière étape de la lionne déjà célébrée (0 à 4). */ lionStage?: number; /** Nom donné à la lionne. */ lionName?: string; /** Jour où la jauge quotidienne a été vue, et points à ce moment. */ growSeen?: string; growXp?: number }
+  share: { vis: Record<string, boolean> }; settings: Settings; ui: { onboard: boolean; verseDay: string | null; covers: boolean; goal?: Goal; /** Dernière étape de la lionne déjà célébrée (0 à 4). */ lionStage?: number; /** Nom donné à la lionne. */ lionName?: string; /** Jour où la jauge quotidienne a été vue, et points à ce moment. */ growSeen?: string; growXp?: number; /** Si la personne préfère ne pas préciser son genre : mascotte choisie (m = crinière fauve, f = crinière dorée). */ mascot?: 'm' | 'f' }
 }
 
 /** Clé de l'état courant (v2). L'ancienne clé v1 est lue une fois pour migrer, puis retirée : un retour à une ancienne version ne peut pas écraser les données v2. */
@@ -137,7 +139,7 @@ const genQ = V.obj({ id: V.str(40, 1), c: V.lit(...QCATS), q: V.str(300, 5), o: 
 const shareKey = new RegExp('^(' + SHARE_KEYS.join('|') + ')$')
 const schema = V.obj({
   v: V.lit(2),
-  profile: V.nul(V.obj({ g: V.lit('F', 'M'), name: V.str(100), age: fin, h: fin, w: fin, t: fin, ws: fin, lv: V.opt(V.lit('S', 'I', 'A')), sx: V.lit('F', 'M') })),
+  profile: V.nul(V.obj({ g: V.lit('F', 'M', 'N'), name: V.str(100), age: fin, h: fin, w: fin, t: fin, ws: fin, lv: V.opt(V.lit('S', 'I', 'A')), sx: V.lit('F', 'M') })),
   habits: V.arr(V.obj({ id: V.str(80, 1), n: V.str(200), c: V.lit(...CATS), k: V.opt(V.lit(...ROLES)) }), 500),
   checks: V.rec(V.arr(V.str(80), 500)),
   weekStart: V.nul(V.str(20)),
@@ -170,8 +172,9 @@ const schema = V.obj({
   cycle: V.obj({ mode: V.lit('off', 'cycle', 'recup'), starts: V.arr(V.day, 400), rec: V.rec(tri, 4000, DAYKEY), en: V.rec(V.int(1, 5), 4000, DAYKEY) }),
   share: V.obj({ vis: V.rec(V.bool, 20, shareKey) }),
   settings: V.obj({ theme: V.lit('auto', 'light', 'dark', 'oled'), motion: V.lit('auto', 'reduced'), haptics: V.bool, sounds: V.bool, remind: V.lit(0, 10, 30, 60, 120) }),
-  ui: V.obj({ onboard: V.bool, verseDay: V.nul(V.day), covers: V.bool, goal: V.opt(V.lit('elegance', 'discipline', 'sport', 'spiritualite')), lionStage: V.opt(V.int(0, 4)), lionName: V.opt(V.pat(/^[\p{L}][\p{L} '’-]{0,19}$/u, 20)), growSeen: V.opt(V.day), growXp: V.opt(V.int(0, 10_000_000)) }),
+  ui: V.obj({ onboard: V.bool, verseDay: V.nul(V.day), covers: V.bool, goal: V.opt(V.lit('elegance', 'discipline', 'sport', 'spiritualite')), lionStage: V.opt(V.int(0, 4)), lionName: V.opt(V.pat(/^[\p{L}][\p{L} '’-]{0,19}$/u, 20)), growSeen: V.opt(V.day), growXp: V.opt(V.int(0, 10_000_000)), mascot: V.opt(V.lit('m', 'f')) }),
   calm: V.opt(V.arr(V.day, 400)),
+  ateliers: V.opt(V.rec(V.obj({ on: V.bool, days: V.arr(V.day, 400) }), 100, /^[a-z]{2,30}$/)),
   eleg: V.opt(V.obj({ done: V.rec(V.day, 500, /^[0-9a-f-]{36}$/) })),
   bodyHair: V.opt(V.obj({ skin: V.lit('seche', 'mixte', 'grasse', 'sensible', 'normale'), hair: V.lit('raides', 'ondules', 'boucles', 'crepus'), goal: V.lit('eclat', 'hydratation', 'pousse', 'simplicite') })),
   lang: V.opt(V.obj({ target: V.lit('en', 'fr'), done: V.rec(V.day, 2000, /^[0-9a-f-]{36}$/) })),
@@ -216,7 +219,7 @@ export function convert(o: unknown): { s: State | null; err: string | null } {
   if (o.calm !== undefined) out.calm = o.calm
   if (o.nudge !== undefined) out.nudge = o.nudge
   if (o.groceries !== undefined) out.groceries = o.groceries
-  for (const k of ['eleg', 'bodyHair', 'lang', 'srs', 'libUnlock', 'wish', 'libKept'] as const) if (o[k] !== undefined) out[k] = o[k] // champ facultatif (absent de DEF) : conservé tel quel, validé par le schéma
+  for (const k of ['eleg', 'bodyHair', 'lang', 'srs', 'libUnlock', 'wish', 'libKept', 'ateliers'] as const) if (o[k] !== undefined) out[k] = o[k] // champ facultatif (absent de DEF) : conservé tel quel, validé par le schéma
   for (const k of NEST) if (V.isObj(o[k])) out[k] = { ...(base[k] as object), ...(o[k] as object) }
   if (o.v === 1 || V.isObj(out.profile)) out.ui = { ...(out.ui as object), onboard: true } // données existantes (ancienne version, import, profil déjà rempli) : pas d'accueil guidé
   if (Array.isArray(out.habits)) out.habits = JSON.parse(JSON.stringify(out.habits)) // copie : le document d'origine n'est jamais modifié
@@ -295,7 +298,7 @@ export function streak(s: State, id: string) {
   return n
 }
 /** Versets proposés : ceux du profil choisi, ou la liste complète tant qu'aucun profil n'est renseigné. */
-export const vlist = (s: State): readonly Verse[] => (s.profile ? (s.profile.g === 'F' ? VF : VM) : [...VF, ...VM])
+export const vlist = (s: State): readonly Verse[] => (s.profile ? (s.profile.g === 'F' ? VF : s.profile.g === 'M' ? VH : [...VF, ...VH]) : [...VF, ...VH])
 export const curVerse = (s: State) => {
   const l = vlist(s), i = s.verse && s.verse.d === today() ? s.verse.i : dayIdx()
   return l[i % l.length]

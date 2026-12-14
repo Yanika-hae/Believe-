@@ -36,7 +36,7 @@ Lis d'abord `CLAUDE.md` à la racine : il contient les règles non négociables,
 ### Genre, mascotte et peu de texte
 - Règle de produit (voir « Parcours selon le genre » dans `CLAUDE.md`, **pas encore implémentée**) : si la personne s'identifie comme un homme, toute l'interface, la mascotte (un lion, prénom par défaut = le prénom de l'utilisateur) et les versets (grands hommes de la Bible) s'adaptent. Un seul point de bascule, jamais de copie d'écran ; ne devine jamais le genre.
 - **Peu de texte à l'écran** : toute nouvelle explication va dans un (i) (`InfoButton`) ; ne laisse visibles que le titre, les actions et les états. Avant de livrer un écran, supprime chaque phrase d'aide qui n'est pas indispensable.
-- Parcours masculin en 5 étapes (Joseph, Josué, David, Salomon, Daniel), Jésus présent à chaque étape ; `Stage` reste 0–4. Shop homme : orienté homme d'affaires. Ateliers au choix (langue des signes, instruments, chant, cuisine, ateliers créatifs…) ouverts à tous : jamais de contenu inventé, seulement des ressources légales et vérifiées.
+- Parcours masculin CODÉ (`src/features/gender/`) : lion, 5 étapes (Joseph, Josué, David, Salomon, Daniel), Jésus à chaque étape (`VJ`, Segond 1910 contrôlé mot pour mot par `npm run verify:verses`), `gender(S)` = chemin, `grammar(S)` = accords (`tr()` applique `accord()`), option « Préférer ne pas préciser » (`g = 'N'`, `ui.mascot`). Ateliers (`#/ateliers`, état facultatif `ateliers`, rappel 18 h) : jamais de cours ni de vidéo inventés, seulement un lien de recherche YouTube. Reste à faire : shop homme.
 - Versets : domaine public (Segond 1910), toujours référencés, jamais inventés.
 
 ### Invitations et liens

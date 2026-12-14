@@ -4,11 +4,12 @@
 // Elle grandit au fil du chemin (5 étapes : Ruth → Marthe et Marie → Débora → la femme vertueuse → Esther, couronnée 👑) : sa taille
 // et sa crinière s'étoffent à chaque étape. 5 humeurs. Le moteur de rendu est isolé : un fichier d'illustrateur pourra la remplacer.
 import type { ReactNode } from 'react'
-import { useId } from 'react'
+import { useEffect, useId, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
+import { currentGender } from '../../features/gender/gender'
 
 /** 5 humeurs du cahier des charges + 5 émotions pour la rendre vivante (danse, amour, surprise, fierté, clin d'œil). */
-export type LionState = 'idle_welcome' | 'success_habit' | 'soft_encouragement' | 'focus_academy' | 'rest_evening' | 'dance' | 'love' | 'surprised' | 'proud' | 'wink'
+export type LionState = 'idle_welcome' | 'success_habit' | 'soft_encouragement' | 'focus_academy' | 'rest_evening' | 'dance' | 'love' | 'surprised' | 'proud' | 'wink' | 'working'
 export const LION_STATES: readonly LionState[] = ['idle_welcome', 'success_habit', 'soft_encouragement', 'focus_academy', 'rest_evening']
 export const LION_EMOTIONS: readonly LionState[] = ['dance', 'love', 'surprised', 'proud', 'wink']
 export type Stage = 0 | 1 | 2 | 3 | 4
@@ -35,6 +36,8 @@ const C = {
   ear: '#F1A08F', pink: '#F29C93', nose: '#E07A6E', iris: '#8A4B1E', irisLight: '#E5A448', pupil: '#2A140A', blush: '#F7A4A0',
   gold: '#F6C643', goldDark: '#C9921B', ruby: '#E0283E', sapphire: '#2F6FE0', emerald: '#2FA36B', heart: '#E5344E', leaf: '#3E9B57',
 }
+/** Crinière plus sombre et plus fauve pour le parcours masculin. */
+const MALE_MANE = { mane: '#8A4519', maneMid: '#B5622A', maneLight: '#D98A3E' }
 /** Taille selon l'étape : le lionceau est petit, la reine occupe tout le cadre. */
 const SCALE: Record<Stage, number> = { 0: 0.8, 1: 0.86, 2: 0.91, 3: 0.96, 4: 1 }
 /** La crinière s'étoffe à chaque étape. */
@@ -117,15 +120,17 @@ function Foot({ x, flip }: { x: number; flip?: boolean }) {
 const spark = (x: number, y: number, r: number) => `M${x} ${y - r} Q${x + r * 0.18} ${y - r * 0.18} ${x + r} ${y} Q${x + r * 0.18} ${y + r * 0.18} ${x} ${y + r} Q${x - r * 0.18} ${y + r * 0.18} ${x - r} ${y} Q${x - r * 0.18} ${y - r * 0.18} ${x} ${y - r}Z`
 const heartAt = (x: number, y: number, k: number) => `M${x} ${y + 4 * k} C${x - 6 * k} ${y} ${x - 4 * k} ${y - 5 * k} ${x} ${y - 2 * k} C${x + 4 * k} ${y - 5 * k} ${x + 6 * k} ${y} ${x} ${y + 4 * k}Z`
 
-export function Lion({ state, size = 120, decorative = false, stage = 0 }: { state: LionState; size?: number; decorative?: boolean; stage?: Stage }) {
+export function Lion({ state, size = 120, decorative = false, stage = 0, look }: { look?: 'm' | 'f'; state: LionState; size?: number; decorative?: boolean; stage?: Stage }) {
   const { t } = useTranslation()
   const id = useId().replace(/[^a-zA-Z0-9]/g, '')
   const g = (n: string) => n + id
   const sleep = state === 'rest_evening', cheer = state === 'success_habit', dance = state === 'dance', love = state === 'love', surprised = state === 'surprised', proud = state === 'proud', wink = state === 'wink'
-  const soft = state === 'soft_encouragement', focus = state === 'focus_academy'
+  const soft = state === 'soft_encouragement', focus = state === 'focus_academy', working = state === 'working'
+  const male = (look ?? currentGender()) === 'm'
+  const mc = male ? MALE_MANE : C
   /** happy : les deux bras en l'air ; raised : bras droit levé ; hug : bras replié sur le cœur. */
   const happy = cheer || dance
-  const k = SCALE[stage], m = MANE[stage]
+  const k = SCALE[stage], m = MANE[stage] * (male ? 1.1 : 1)
   const raised = state === 'idle_welcome' || happy || wink
   const hug = soft || love
   const joyEyes = happy || proud
@@ -134,15 +139,34 @@ export function Lion({ state, size = 120, decorative = false, stage = 0 }: { sta
   const swingL = still || !happy ? null : dance ? <Swing cx={SHOULDER.L[0]} cy={SHOULDER.L[1]} amp={26} dur=".55s" /> : <Swing cx={SHOULDER.L[0]} cy={SHOULDER.L[1]} amp={8} dur=".7s" />
   const deco = size >= 80 // étoiles et cœurs seulement quand la mascotte est assez grande pour qu'on les voie
   const armFill = `url(#${g('body')})`
+  // Le regard suit le doigt ou la souris (seulement pour les grandes mascottes, jamais en mouvement réduit).
+  const svg = useRef<SVGSVGElement>(null)
+  useEffect(() => {
+    if (still || !deco) return
+    const look = (e: PointerEvent) => {
+      const el = svg.current
+      if (!el) return
+      const r = el.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height * 0.4), d = Math.hypot(dx, dy) || 1, f = Math.min(1, d / 160)
+      el.style.setProperty('--lx', ((dx / d) * 3 * f).toFixed(1) + 'px'); el.style.setProperty('--ly', ((dy / d) * 2.5 * f).toFixed(1) + 'px')
+    }
+    // Elle réagit à ce que tu fais : un hochement quand tu écris, un petit sursaut quand on la touche.
+    let t = 0
+    const react = (cls: string, ms: number) => { const el = svg.current; if (!el) return; el.classList.add(cls); clearTimeout(t); t = window.setTimeout(() => el.classList.remove(cls), ms) }
+    const typed = (e: Event) => { if (e.target instanceof HTMLTextAreaElement || e.target instanceof HTMLInputElement) react('lion-nod', 420) }
+    const poke = (e: PointerEvent) => { look(e); if (e.target instanceof Node && svg.current?.contains(e.target)) react('lion-poke', 520) }
+    addEventListener('pointermove', look, { passive: true }); addEventListener('pointerdown', poke, { passive: true }); addEventListener('input', typed, true)
+    return () => { removeEventListener('pointermove', look); removeEventListener('pointerdown', poke); removeEventListener('input', typed, true); clearTimeout(t) }
+  }, [still, deco])
+  const labelKey = male && (focus || surprised || proud) ? `${state}_m` : state
   return (
-    <svg className={'lion lion--' + state + ' stage-' + stage} width={size} height={Math.round(size * 1.125)} viewBox="0 0 160 180"
-      role={decorative ? undefined : 'img'} aria-hidden={decorative || undefined} aria-label={decorative ? undefined : t(`lion.${state}`, { name: lionName })}>
+    <svg ref={svg} className={'lion lion--' + state + ' stage-' + stage} width={size} height={Math.round(size * 1.125)} viewBox="0 0 160 180"
+      role={decorative ? undefined : 'img'} aria-hidden={decorative || undefined} aria-label={decorative ? undefined : t(`lion.${labelKey}` as 'lion.wink', { name: lionName })}>
       <defs>
         <radialGradient id={g('face')} cx="50%" cy="38%" r="70%"><stop offset="0" stopColor="#FBDC9A" /><stop offset=".65" stopColor={C.fur} /><stop offset="1" stopColor={C.furDark} /></radialGradient>
         <linearGradient id={g('body')} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={C.fur} /><stop offset="1" stopColor={C.furDark} /></linearGradient>
-        <radialGradient id={g('mane')} cx="50%" cy="45%" r="60%"><stop offset="0" stopColor={C.maneLight} /><stop offset=".6" stopColor={C.maneMid} /><stop offset="1" stopColor={C.mane} /></radialGradient>
+        <radialGradient id={g('mane')} cx="50%" cy="45%" r="60%"><stop offset="0" stopColor={mc.maneLight} /><stop offset=".6" stopColor={mc.maneMid} /><stop offset="1" stopColor={mc.mane} /></radialGradient>
         <radialGradient id={g('iris')} cx="50%" cy="72%" r="65%"><stop offset="0" stopColor={C.irisLight} /><stop offset=".6" stopColor={C.iris} /><stop offset="1" stopColor={C.pupil} /></radialGradient>
-        <linearGradient id={g('ruff')} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={C.mane} /><stop offset=".55" stopColor={C.maneMid} /><stop offset="1" stopColor={C.maneLight} /></linearGradient>
+        <linearGradient id={g('ruff')} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={mc.mane} /><stop offset=".55" stopColor={mc.maneMid} /><stop offset="1" stopColor={mc.maneLight} /></linearGradient>
         <radialGradient id="footG" cx="50%" cy="40%" r="70%"><stop offset="0" stopColor="#FFF4E2" /><stop offset="1" stopColor="#F4D7AE" /></radialGradient>
       </defs>
       {deco && (
@@ -191,7 +215,7 @@ export function Lion({ state, size = 120, decorative = false, stage = 0 }: { sta
           {/* tête : crinière, oreilles, visage */}
           <g className="lion-head">
             <g transform={`translate(${80 - 80 * m} ${64 - 64 * m}) scale(${m})`}>
-              <path d={fluff(80, 64, 60, 57, 18, 0.13, 0.1)} fill={C.mane} stroke={C.line} strokeWidth="1.8" strokeLinejoin="round" />
+              <path d={fluff(80, 64, 60, 57, 18, 0.13, 0.1)} fill={mc.mane} stroke={C.line} strokeWidth="1.8" strokeLinejoin="round" />
               <path d={fluff(80, 66, 52, 49, 15, 0.12, 0.35)} fill={`url(#${g('mane')})`} />
               {/* collerette sous le menton, qui repose sur le poitrail (aucun vide au cou) */}
               <path d={fluff(80, 98, 36, 32, 11, 0.16, 0, 0.12, Math.PI - 0.12) + ' Z'} fill={`url(#${g('ruff')})`} stroke={C.line} strokeWidth="1.5" strokeLinejoin="round" />
@@ -204,7 +228,7 @@ export function Lion({ state, size = 120, decorative = false, stage = 0 }: { sta
             {/* visage rond */}
             <path d="M46 70 C45 48 60 36 80 36 C100 36 115 48 114 70 C114 92 99 104 80 104 C61 104 46 92 46 70 Z" fill={`url(#${g('face')})`} stroke={C.line} strokeWidth="1.8" />
             {/* sourcils */}
-            <g fill="none" stroke={C.line} strokeWidth="2" strokeLinecap="round">
+            <g fill="none" stroke={C.line} strokeWidth={male ? 3 : 2} strokeLinecap="round">
               <path d={surprised ? 'M55 49 Q62 44 69 48' : soft ? 'M55 55 Q62 51 69 55' : focus ? 'M55 57 L69 55' : 'M55 54 Q62 50 69 53'} />
               <path d={surprised ? 'M105 49 Q98 44 91 48' : soft ? 'M105 55 Q98 51 91 55' : focus ? 'M105 57 L91 55' : 'M105 54 Q98 50 91 53'} />
             </g>
@@ -221,17 +245,19 @@ export function Lion({ state, size = 120, decorative = false, stage = 0 }: { sta
               <g className="lion-eyes">
                 {(wink ? [62] : [62, 98]).map(cx => (
                   <g key={cx}>
-                    <ellipse cx={cx} cy="71" rx="11.5" ry={focus ? 9.5 : 13} fill={C.pupil} />
-                    <ellipse cx={cx} cy="72" rx="9.8" ry={focus ? 8 : 11.2} fill={`url(#${g('iris')})`} />
-                    <ellipse cx={cx} cy="73" rx="5" ry={focus ? 4.5 : 6.5} fill={C.pupil} />
-                    <circle cx={cx + 3.8} cy="65.5" r="4.3" fill="#fff" />
-                    <circle cx={cx - 3.8} cy="77" r="2" fill="#fff" />
-                    <circle cx={cx + 4} cy="76" r="1" fill="#FFE9B8" /><circle cx={cx - 5} cy="70" r=".9" fill="#FFE9B8" />
+                    <ellipse cx={cx} cy="71" rx="11.5" ry={focus || working ? 9.5 : male ? 11.5 : 13} fill={C.pupil} />
+                    <g className="lion-gaze">
+                      <ellipse cx={cx} cy="72" rx="9.8" ry={focus || working ? 8 : male ? 9.8 : 11.2} fill={`url(#${g('iris')})`} />
+                      <ellipse cx={cx} cy="73" rx="5" ry={focus || working ? 4.5 : male ? 5.5 : 6.5} fill={C.pupil} />
+                      <circle cx={cx + 3.8} cy="65.5" r="4.3" fill="#fff" />
+                      <circle cx={cx - 3.8} cy="77" r="2" fill="#fff" />
+                      <circle cx={cx + 4} cy="76" r="1" fill="#FFE9B8" /><circle cx={cx - 5} cy="70" r=".9" fill="#FFE9B8" />
+                    </g>
                   </g>
                 ))}
                 {wink && <path d="M88 72 Q98 64 108 72" fill="none" stroke={C.line} strokeWidth="3" strokeLinecap="round" />}
                 {/* cils au coin extérieur */}
-                <path d="M51 64 l-5 -3 M51.5 67.5 l-5 -1 M109 64 l5 -3 M108.5 67.5 l5 -1" stroke={C.pupil} strokeWidth="1.8" strokeLinecap="round" />
+                {!male && <path d="M51 64 l-5 -3 M51.5 67.5 l-5 -1 M109 64 l5 -3 M108.5 67.5 l5 -1" stroke={C.pupil} strokeWidth="1.8" strokeLinecap="round" />}
               </g>
             )}
             {/* joues rosées et paillettes */}
@@ -274,6 +300,15 @@ export function Lion({ state, size = 120, decorative = false, stage = 0 }: { sta
               <path d="M62 148 L76 151 M62 154 L76 157 M84 151 L98 148 M84 157 L98 154" stroke="#9AA0B5" strokeWidth="1.4" strokeLinecap="round" />
             </g>
           )}
+          {working && (
+            <g className="lion-desk">
+              <path d="M46 146 H114 L120 166 H40 Z" fill="#2B2F4A" stroke={C.line} strokeWidth="1.8" strokeLinejoin="round" />
+              <path d="M54 152 H106 M50 159 H110" stroke="#9AA0C8" strokeWidth="2.4" strokeDasharray="5 3" strokeLinecap="round" />
+              <ellipse className="lion-type L" cx="66" cy="150" rx="9" ry="6.5" fill={C.cream} stroke={C.line} strokeWidth="1.5" />
+              <ellipse className="lion-type R" cx="94" cy="150" rx="9" ry="6.5" fill={C.cream} stroke={C.line} strokeWidth="1.5" />
+            </g>
+          )}
+          {working && <g className="lion-think" fill="#8B7BD8"><circle cx="124" cy="30" r="3.5" /><circle cx="136" cy="22" r="4.2" /><circle cx="150" cy="14" r="5" /></g>}
           {sleep && <g className="lion-z" fill="none" stroke="#8B7BD8" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M124 22 h10 l-10 10 h10" /><path d="M138 6 h7 l-7 7 h7" /></g>}
         </g>
       </g>

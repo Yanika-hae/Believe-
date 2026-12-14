@@ -6,7 +6,8 @@ import { bilanOf } from '../../bilan'
 import { streak, today } from '../../lib'
 import type { State } from '../../lib'
 import i18n from 'i18next'
-import { DOMAINS, STAGES, domainXp, lionNameOf, nextStep, xpFrom } from '../lioness/growth'
+import { DOMAINS, domainXp, lionNameOf, nextStep, stagesFor, xpFrom } from '../lioness/growth'
+import { gender } from '../gender/gender'
 import type { Stage } from '../lioness/growth'
 
 export const CW = 1080, CH = 1920
@@ -19,6 +20,7 @@ export interface Evolution {
 }
 
 export function evolutionOf(s: Readonly<State>, day = today()): Evolution {
+  const STAGES = stagesFor(gender(s))
   const xp = xpFrom(s), n = nextStep(xp), st = STAGES[n.stage], dx = domainXp(s)
   const max = Math.max(1, ...Object.values(dx))
   return {

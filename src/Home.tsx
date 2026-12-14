@@ -93,7 +93,7 @@ export default function Home({ S, upd, m, sub }: P) {
   return (
     <>
       <h1>{p ? 'Bonjour ' + p.name : 'Bienvenue'}</h1>
-      <p className="mut">{p ? 'Prêt' + (p.g === 'F' ? 'e' : '') + ' pour aujourd’hui ?' : 'Renseignez votre profil pour recevoir des versets adaptés.'}</p>
+      <p className="mut">{p ? p.g === 'N' ? 'On avance, aujourd’hui ?' : 'Prêt' + (p.g === 'F' ? 'e' : '') + ' pour aujourd’hui ?' : 'Renseignez votre profil pour recevoir des versets adaptés.'}</p>
       <LionHero S={S} upd={upd} />
       <Flash m={m} />
       <div className="story" aria-label="Indicateurs du jour">
